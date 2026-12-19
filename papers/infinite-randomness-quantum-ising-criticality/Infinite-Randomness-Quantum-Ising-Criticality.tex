@@ -1,0 +1,1668 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\hh}{\mathcal{H}}
+\newcommand{\rr}{\mathcal{R}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+
+\numberwithin{equation}{section}
+
+\title{Infinite-Randomness Quantum Ising Criticality:\\
+Golden-Ratio Bulk Exponents, Thermal Robin Spectra,\\
+Refael--Moore Entanglement, Brownian Surviving Measures,\\
+and Kibble--Zurek Scaling}
+
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a unified, unconditional mathematical-physics theory of infinite-randomness criticality for the one-dimensional random transverse-field Ising chain and the two-dimensional layered McCoy--Wu Ising plane with bounded independent identically distributed disorder, without assuming any strong-disorder renormalization-group flow. Starting from exact finite-volume Jordan--Wigner free-fermion representations, we prove five main theorems:
+(A) Fisher's golden-ratio bulk scaling dimension $x=(3-\sqrt{5})/4$, equal-time $k$-spin exponent $kx$, logarithmic-time autocorrelation exponent $\nu=2x=(3-\sqrt{5})/2$, spontaneous magnetization exponent $\nu$, disordered-phase quenched and moment decay rates together with the stretched-exponential $r^{1/3}$ correction $-\frac{3}{2}(\pi^2\Lambda''(\theta)\theta^2 r)^{1/3}$, and complete transfer to the McCoy--Wu plane at finite lattice spacing;
+(B) thermal spatial decay rates across the entire disorder-moment crossover, governed by a doubly reflected Brownian motion and a Sturm--Liouville Robin eigenvalue $\lambda(q)$ interpolating from the typical rate $\sigma^2/(2\log\beta)$ to the fixed-moment saturation rate $\pi^2\sigma^2/(8\log^2\beta)$, together with a full large-deviation principle;
+(C) Refael--Moore entanglement entropy scaling $\E S_\alpha(I)=\frac{\log 2}{12}\log n+O(1)$ at a boundary cut and $\E S_\alpha(I)=\frac{\log 2}{6}\log n+O(1)$ for a bulk interval across all R\'enyi orders $\frac{1}{2}\le \alpha<\infty$, accompanied by a Gaussian central limit theorem with explicit renewal variances $(\log 2)^2\frac{7}{216}\log n$ and $(\log 2)^2\frac{7}{108}\log n$;
+(D) the intrinsic continuum surviving measure $\mu_h$ on the fractal set $E_h$ of Brownian positive $h$-slopes via an exact backward fragmentation branching process and golden-ratio martingale $e^{-\phi t}(N+\phi Z)$, establishing exact Hausdorff dimension $\phi/2=(1+\sqrt{5})/4$, almost-sure recovery from surviving Lebesgue length, and quantitative $L^2$ exponential averaging of arbitrary small-scale marks; and
+(E) activated Kibble--Zurek defect scaling $\rho(\tau)\asymp \sigma^2/(\log\tau)^2$ for slow linear quantum sweeps, both on finite activated boxes (including exact binomial statistics in the absence of intervening mergers and births) and in the thermodynamic-volume-first infinite chain with universal explicit positive lower and upper constants built from the Brownian flux integral $I_*=\pi^2/36-1/6$.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} random transverse-field Ising chain, McCoy--Wu model, infinite-randomness fixed point, Fisher golden-ratio exponent, Refael--Moore entanglement entropy, Robin boundary condition, Neveu--Pitman slopes, Brownian fragmentation, Kibble--Zurek mechanism.
+
+\medskip
+\noindent\textbf{MSC 2020:} 82B44, 82B20, 82C10, 60J65, 60F10, 60G57.
+
+\tableofcontents
+
+\section{Introduction, Prior Art, and Main Results}
+
+\subsection{Models and historical context}
+
+The one-dimensional random transverse-field Ising chain and its two-dimensional classical counterpart, the layered Ising plane of McCoy and Wu~\cite{mccoywu}, are the paradigmatic exactly solvable models of quenched disorder at a quantum or anisotropic classical phase transition. In a series of landmark papers, Fisher~\cite{fisher1992,fisher1995} introduced the strong-disorder renormalization group (SDRG) and predicted that the critical point is governed by an infinite-randomness fixed point exhibiting activated dynamical scaling $\log\tau\sim L^{1/2}$, an extreme separation between typical and disorder-averaged correlations, and the golden-ratio bulk scaling dimension
+\[
+  \phi=\frac{1+\sqrt{5}}{2},\qquad
+  \nu=2-\phi=\frac{3-\sqrt{5}}{2},\qquad
+  x=\frac{\nu}{2}=\frac{3-\sqrt{5}}{4}.
+\]
+Subsequent work by Igl\'oi and Rieger~\cite{ir}, Fisher and Young~\cite{fisher-young}, and Igl\'oi and Monthus~\cite{im} extended the SDRG and random-walk analysis to off-critical fluctuations, surface and bulk moments, and finite-temperature crossovers. Refael and Moore~\cite{rm} applied the SDRG to ground-state quantum entanglement and predicted that the von Neumann entropy of a contiguous block of length $n$ grows logarithmically as $\frac{\log 2}{6}\log n$ (half as much, $\frac{\log 2}{12}\log n$, at a single boundary cut), corresponding to an effective central charge $c_{\mathrm{eff}}=\frac{\log 2}{2}$ in place of the clean Ising value $c=\frac{1}{2}$. For non-equilibrium linear quantum sweeps across the critical point of duration $\tau$, Dziarmaga~\cite{dziarmaga} and Caneva, Fazio, and Santoro~\cite{cfs} predicted an activated Kibble--Zurek defect density scaling as $(\log\tau)^{-2}$ rather than a power law in $\tau$.
+
+While the SDRG yields an extraordinarily coherent physical picture, justifying its predictions directly from the microscopic Hamiltonian or transfer matrix has remained a subtle mathematical-physics challenge: decimation steps drop higher-order perturbations across exponentially many scales, and rare atypical realizations with anomalously strong correlations dominate disorder averages. The purpose of this monograph is to establish all five pillars of infinite-randomness Ising criticality—bulk and off-critical correlation exponents, thermal Robin spectra and large deviations, Refael--Moore entanglement entropy and its Gaussian fluctuations, the continuum Brownian surviving measure of golden-ratio dimension, and activated Kibble--Zurek defect scaling—\emph{unconditionally} and directly from exact finite-volume free-fermion representations, ferromagnetic correlation inequalities~\cite{griffiths,ghs}, Lieb--Robinson locality~\cite{lr}, Koml\'os--Major--Tusn\'ady (KMT) strong approximation~\cite{kmt}, and Brownian excursion and renewal theory~\cite{np,dz}. No SDRG decimation flow is assumed anywhere.
+
+We work throughout with two zero-field ferromagnetic spin models whose site-wise coupling pairs are independent and identically distributed (i.i.d.), supported in a fixed compact subrectangle $[a_0,A_0]^2\subset(0,\infty)^2$ ($0<a_0<A_0<\infty$). Dependence between the two couplings at the same site and purely atomic (e.g., binary) distributions are permitted without restriction.
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Random transverse-field Ising chain.} On a finite or infinite subset of $\Z$, with Pauli matrices $X_k$ (flip) and $Z_k$ (sign), the Hamiltonian is
+\begin{equation}\label{eq:intro-chain}
+  \cH=-\frac{1}{2}\sum_k \bigl(h_k X_k + j_k Z_k Z_{k+1}\bigr),
+  \qquad W_k=\log(j_k/h_k).
+\end{equation}
+\item \emph{Classical layered McCoy--Wu plane.} On $\Z^2$ (or on a cylinder $\Z\times(\Z/\beta\Z)$ of integer circumference $\beta\ge 3$), vertical bonds in column $k$ have coupling $J_k$ and horizontal bonds between columns $k$ and $k+1$ have coupling $b_k$, constant along each column, with
+\begin{equation}\label{eq:intro-plane}
+  W_k=2J_k+\log\tanh b_k.
+\end{equation}
+\end{enumerate}
+At criticality we assume $\E W_k=0$ and $\Var W_k=\sigma^2>0$. In the quantum chain time is imaginary (Euclidean) except in Sections~\ref{sec:ramp} and~\ref{sec:kibble}, where real-time Schr\"odinger evolution governs the Kibble--Zurek sweep; in the McCoy--Wu model the vertical lattice coordinate plays the role of imaginary time. Throughout, $\av{\cdot}$ denotes quantum ground-state or thermal expectation at fixed disorder, and $\E$ and $\PP$ denote expectation and probability over the disorder.
+
+\subsection{Statement of main results}
+
+All five headline theorems below are unconditional.
+
+\begin{maintheorem}[Golden-ratio bulk exponents, off-critical decay, and the McCoy--Wu plane]\label{thm:A}
+Consider either the random transverse-field Ising chain~\eqref{eq:intro-chain} or the classical McCoy--Wu plane~\eqref{eq:intro-plane} with i.i.d.\ bounded positive coupling pairs and $\Var W_k=\sigma^2>0$. Write $\phi=(1+\sqrt{5})/2$, $\nu=2-\phi=(3-\sqrt{5})/2$, and $x=\nu/2=(3-\sqrt{5})/4$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Fixed-end bulk magnetization at criticality.} Suppose $\E W_k=0$. On sites $1,\ldots,n$ with right endpoint pinned to $Z_n=+1$ (or fixed plus column $n$ in the strip), let $m_i=\av{Z_i}$. For every $p>0$ and $0<\epsilon<1/2$, uniformly for $\epsilon n\le i\le (1-\epsilon)n$,
+\[
+  \E m_i^p = n^{-x+o(1)} \qquad (n\to\infty).
+\]
+\item \emph{Free-line correlations and autocorrelations at criticality.} Suppose $\E W_k=0$, and let $C_{ij}(t)=\av{Z_i e^{-t(\cH-E_0)}Z_j}$ in the full-line free ground state (or vertical displacement $t\in\N$ in the McCoy--Wu plane). For every $p>0$,
+\[
+  \E C_{00}(t)^p = (\log t)^{-\nu+o(1)} \quad (t\to\infty),
+  \qquad
+  \E C_{0r}(0)^p = r^{-2x+o(1)} \quad (r\to\infty).
+\]
+More generally, for fixed even $k\ge 2$ and $k$ sites with successive spacings in $[cr,Cr]$ ($0<c<C<\infty$),
+\[
+  \E\Bigl\langle \prod_{m=1}^k Z_{i_m}\Bigr\rangle^p = r^{-kx+o(1)} \qquad (r\to\infty).
+\]
+\item \emph{Spontaneous bulk magnetization.} Starting from a critical law, shift $h_k\mapsto e^{-\mu}h_k$ (or $J_k\mapsto J_k+\mu/2$ within the positive range) so that increments become $W_k+\mu$, and let $m^+(\mu)$ be the full-line magnetization at site $0$ with plus pins sent to $\pm\infty$. Then almost surely $m^+(\mu)=0$ for $\mu\le 0$ and $m^+(\mu)>0$ for $\mu>0$, and for every $p>0$,
+\[
+  \E m^+(\mu)^p = \mu^{\nu+o(1)} \qquad (\mu\downarrow 0).
+\]
+\item \emph{Disordered-phase fluctuations and stretched-exponential saturation.} Suppose $\E W_k<0$, let $\Lambda(s)=\log\E e^{sW_1}$, and let $\theta=\arg\min_{s\ge 0}\Lambda(s)$ ($\theta=\infty$ if $W_1\le 0$ a.s.). Write $C_r=C_{0r}(0)$ on the full line. Then almost surely
+\[
+  \log C_r = \sum_{k=0}^{r-1} W_k + O(\log r) \qquad (r\to\infty),
+\]
+and for every $p>0$,
+\[
+  \lim_{r\to\infty}\frac{1}{r}\log\E C_r^p = \Lambda(\min(p,\theta)).
+\]
+Moreover, if $\theta<\infty$ and $p>\theta$, then
+\[
+  \log\E C_r^p = r\Lambda(\theta) - \frac{3}{2}\bigl(\pi^2\Lambda''(\theta)\theta^2 r\bigr)^{1/3} + o(r^{1/3}) \qquad (r\to\infty).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:A} is proved in Sections~\ref{sec:bulk-fixed} and~\ref{sec:bulk-free} (Theorems~\ref{thm:fixed-end}, \ref{thm:freeexp}, \ref{thm:beta}, \ref{thm:decay}, and~\ref{thm:classical}).
+
+\begin{maintheorem}[Thermal correlation lengths, Robin spectrum, and large deviations]\label{thm:B}
+Consider either the quantum chain~\eqref{eq:intro-chain} at inverse temperature $\beta\ge 3$ or the classical cylinder~\eqref{eq:intro-plane} of integer circumference $\beta\ge 3$, and set $H=\log\beta$. Allow the i.i.d.\ coupling law to vary with $\beta$ within a fixed compact positive rectangle so that
+\[
+  H\E W_k \longrightarrow \alpha\in\R, \qquad \Var W_k \longrightarrow \sigma^2>0 \qquad (\beta\to\infty).
+\]
+Let $C_r$ be the full-line free equal-time spin correlation at distance $r$, and define the typical and $p$-th moment inverse correlation lengths
+\[
+  \ell_{\mathrm{typ}}=\lim_{r\to\infty}\frac{-\log C_r}{r},
+  \qquad
+  \ell(p)=\lim_{r\to\infty}\frac{-\log\E C_r^p}{r} \quad (p\in\R).
+\]
+Let $\lambda(q)$ denote the lowest eigenvalue on $[0,1]$ of the Sturm--Liouville operator
+\[
+  -\cL f = -\frac{1}{2}\sigma^2 f'' + \alpha f',
+  \qquad f'(0)=0,\qquad f'(1)+qf(1)=0,
+\]
+with $q=\infty$ denoting the Dirichlet condition $f(1)=0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Both limits $\ell_{\mathrm{typ}}$ and $\ell(p)$ exist at every fixed $\beta$ ($\ell_{\mathrm{typ}}$ almost surely and deterministically), and as $\beta\to\infty$,
+\begin{align*}
+  H\ell_{\mathrm{typ}} &\longrightarrow \frac{\alpha}{e^{2\alpha/\sigma^2}-1}, \\
+  H^2\ell(p_H) &\longrightarrow \lambda(q) && \text{if } Hp_H\to q\in\R, \\
+  H^2\ell(p_H) &\longrightarrow \lambda(\infty) && \text{if } Hp_H\to+\infty,\; p_H=O(1).
+\end{align*}
+At $\alpha=0$, the first limit equals $\sigma^2/2$, and for $0\le q<\infty$ we have $\lambda(q)=\sigma^2 k^2/2$ where $k\in[0,\pi/2)$ solves $k\tan k=q$; in particular $\lambda(\infty)=\pi^2\sigma^2/8$.
+\item In any joint limit with $H\to\infty$ and $r/H^2\to\infty$, the random variables $\frac{H}{r}\log(1/C_r)$ satisfy a large-deviation principle with speed $r/H^2$ and good convex rate function
+\[
+  I(z)=\sup_{q\in\R}\{\lambda(q)-qz\}, \qquad I(0)=\lambda(\infty).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:B} is proved in Section~\ref{sec:thermal} (Theorems~\ref{thm:thermal-rates} and~\ref{thm:thermal-ldp}).
+
+\begin{maintheorem}[Refael--Moore entanglement entropy and Gaussian CLT]\label{thm:C}
+Consider the critical random transverse-field Ising chain~\eqref{eq:intro-chain} with i.i.d.\ bounded positive pairs satisfying $\E\log(h_k/j_k)=0$ and $\Var\log(h_k/j_k)=\sigma^2>0$. For an interval $I$ let $\rho_I$ be the reduced ground-state density matrix and let $S_\alpha(I)=(1-\alpha)^{-1}\log\tr(\rho_I^\alpha)$ denote the R\'enyi entanglement entropy (with natural logarithms and von Neumann limit at $\alpha=1$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Boundary cut.} Fix $0<\epsilon<1/2$, $\epsilon n\le m\le (1-\epsilon)n$, and $I=[1,m]$ in the free chain on $[1,n]$. For every fixed $\frac{1}{2}\le \alpha<\infty$,
+\[
+  \E S_\alpha(I)=\frac{\log 2}{12}\log n + O(1),
+  \qquad
+  \frac{S_\alpha(I)-\frac{\log 2}{12}\log n}{(\log 2)\sqrt{(7/216)\log n}}
+  \ \Longrightarrow\ \mathcal{N}(0,1)
+\]
+as $n\to\infty$.
+\item \emph{Bulk interval.} In the full-line ground state (limit of increasing free chains), for an interval $I$ of length $n$ and every fixed $\frac{1}{2}\le \alpha<\infty$,
+\[
+  \E S_\alpha(I)=\frac{\log 2}{6}\log n + O(1),
+  \qquad
+  \frac{S_\alpha(I)-\frac{\log 2}{6}\log n}{(\log 2)\sqrt{(7/108)\log n}}
+  \ \Longrightarrow\ \mathcal{N}(0,1)
+\]
+as $n\to\infty$.
+\item \emph{Universal R\'enyi coupling.} In both geometries, for any two fixed orders $\alpha,\alpha'\in[\frac{1}{2},\infty)$, $\E|S_\alpha(I)-S_{\alpha'}(I)|=O(1)$ uniformly in $n$ (and in $m$ for the boundary cut).
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:C} is proved in Section~\ref{sec:entropy} (Theorems~\ref{thm:ent-one} and~\ref{thm:ent-two}).
+
+\begin{maintheorem}[Brownian surviving measure, fragmentation, and golden-ratio dimension]\label{thm:D}
+Let $B$ be two-sided Brownian motion of variance rate $\sigma^2>0$ with $B(0)=0$. For $0<a<h$, let $E_{a,h}$ be the closed union of positive $a$-slopes whose containing Neveu--Pitman slopes remain positive at every intermediate regular scale in $[a,h]$, and set $E_h=\bigcap_{a<h}E_{a,h}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Exact backward fragmentation.} Under the Palm law of a positive $h$-slope conditioned on its excess $z=H/h-1$, passing to scale $a=he^{-t}$ and keeping the two positive children at each split produces an independent-particle branching process in which each excess evolves by $\dot z=1+z$ between splits and splits at rate $z$ into $(Uz,(1-U)z)$ with $U\sim\mathrm{Unif}[0,1]$.
+\item \emph{Intrinsic measure and Hausdorff dimension.} The count $N(t)$ and total excess $Z(t)$ yield an additive martingale limit $W_z=\lim_{t\to\infty}e^{-\phi t}(N(t)+\phi Z(t))>0$ a.s.\ with $\E W_z=1+\phi z$. Assigning mass $m(J)=h^\phi W_z(J)$ to each positive $h$-slope defines a measurable, translation-covariant, locally finite, almost surely atomless random measure $\mu_h$ with exact support $E_h$ and exact Hausdorff dimension $\dim_{\mathrm{H}}(E_h\cap J)=\phi/2=(1+\sqrt{5})/4$ on every positive $h$-slope $J$. Along $a=h2^{-k}\downarrow 0$, almost surely in the vague topology,
+\[
+  a^{-\nu}\1_{E_{a,h}}\,\dd x \longrightarrow \frac{1+2\phi}{3\sigma^2(1+\phi^2)}\,\mu_h.
+\]
+The spatial intensity of $\mu_h$ is $\frac{1}{2}\sigma^2(1+\phi)h^{-\nu}$, and
+\[
+  \lim_{a\downarrow 0}(h/a)^\nu\,\PP(0\in E_{a,h})=\frac{(1+2\phi)(1+\phi)}{6(1+\phi^2)}.
+\]
+\item \emph{Quantitative exponential averaging of small-scale marks.} Given the height history through $t$, assign independent weights $V_i$ to particles $z_i(t)$ with conditional mean $f(z)$ and $D^2=\int_0^\infty e^{-z}\E[V^2\mid z]\,\dd z<\infty$. With $a(z)=1+\phi z$, $b(z)=z(z+2\phi-2)(1+z)^{-\phi}$, and $\pi(f)=\av{b,f}_{L^2(e^{-z}\dd z)}/\av{b,a}_{L^2(e^{-z}\dd z)}$, there exist absolute constants $C,c>0$ such that
+\[
+  \Bigl\|e^{-\phi t}\sum_i V_i - \pi(f)W_{z(0)}\Bigr\|_{L^2(\PP_{\mathrm{Palm}})} \le C D e^{-ct}.
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:D} is proved in Section~\ref{sec:support} (Theorems~\ref{thm:branch}, \ref{thm:measure}, \ref{thm:marks}, and Corollary~\ref{cor:mean}), together with the drifted Palm renewal Lemma~\ref{lem:drift-palm} used in Sections~\ref{sec:ramp} and~\ref{sec:kibble}.
+
+\begin{maintheorem}[Activated Kibble--Zurek defect scaling]\label{thm:E}
+Consider the linear quantum sweep of the critical random transverse-field Ising chain,
+\[
+  K(s)=-\frac{1}{2}\sum_i\bigl((1-s)h_i X_i + s j_i Z_i Z_{i+1}\bigr),
+  \qquad i\partial_s\psi=\tau K(s)\psi,\quad 0\le s\le 1,
+\]
+initialized in the transverse product ground state at $s=0$, with domain-wall operator $\cN=\sum_i (I-Z_i Z_{i+1})/2$ at $s=1$. Set $H=\log\tau$, $I_*=\pi^2/36-1/6$, and $R_*=\frac{1}{2}-4I_*=\frac{7}{6}-\frac{\pi^2}{9}>0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Finite activated boxes.} On $n=1+\lfloor L H^2/\sigma^2\rfloor$ sites ($L>0$ fixed), couple the rescaled potential to standard Brownian motion $B$ on $[0,L]$, and let $m$ be the number of maximizing unit-profit intervals of $B$ at tilt $a=0$, $d$ the number of mergers (deaths) for $a<0$, $b$ the number of births for $a>0$, and $r=(m-1-2d-2b)_+$. Almost surely on the coupling,
+\[
+  \sum_{j=1}^r \sin^2\frac{\pi j}{2m}
+  \ \le\ \liminf_{H\to\infty}\av{\cN}
+  \ \le\ \limsup_{H\to\infty}\av{\cN}
+  \ \le\ m-1+d+b,
+\]
+and when $d=b=0$ the full final quantum measurement law of $\cN$ converges to $\operatorname{Bin}(m-1,\tfrac{1}{2})$. Consequently, there exist absolute constants $0<c<C<\infty$ with
+\[
+  \lim_{L\to\infty}\liminf_{\tau\to\infty}\PP\{cL\le \av{\cN}\le CL\}=1.
+\]
+\item \emph{Thermodynamic limit first.} In the infinite chain, let $\rho(\tau)=\E\av{(I-Z_i Z_{i+1})/2}$ be the final disorder-averaged (and almost-sure spatial) wall density. Then
+\[
+  0<\frac{R_*}{2}-\frac{\sin(2\pi R_*)}{4\pi}
+  \ \le\ \liminf_{\tau\to\infty}\frac{(\log\tau)^2\rho(\tau)}{\sigma^2}
+  \ \le\ \limsup_{\tau\to\infty}\frac{(\log\tau)^2\rho(\tau)}{\sigma^2}
+  \ \le\ \frac{1}{2}+2I_*.
+\]
+Numerically, $\frac{R_*}{2}-\frac{\sin(2\pi R_*)}{4\pi}\approx 0.00112$ and $\frac{1}{2}+2I_*\approx 0.71498$.
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:E} is proved in Sections~\ref{sec:ramp} and~\ref{sec:kibble} (Theorem~\ref{thm:ramp-finite}, Corollary~\ref{cor:ramp-density}, and Theorem~\ref{thm:kibble-main}).
+
+\subsection{Overview of proof ideas and architecture}
+
+A single mathematical architecture unifies all five theorems: exact Jordan--Wigner reductions convert spin observables, entanglement spectra, and real-time quantum sweeps into spectral functionals of an upper bidiagonal hopping matrix $D$ whose logarithmic coupling ratios form a random walk $W_k$. Because no strong-disorder decimation is invoked, the central technical challenge in every part is to control rare configurations where attenuation fails across an entire continuum of energy scales simultaneously. Table~\ref{tab:summary} collects the universal exponents and constants established across the paper.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of unconditional exponents and universal constants proved in Theorems~\ref{thm:A}--\ref{thm:E}.}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Observable / geometric quantity & Exact value / law & Reference \\
+\midrule
+Bulk scaling dimension $x$ & $(3-\sqrt{5})/4$ & Theorem~\ref{thm:A}(1)--(2) \\
+Log-time and spontaneous-order exponent $\nu=2x$ & $(3-\sqrt{5})/2=2-\phi$ & Theorem~\ref{thm:A}(2)--(3) \\
+Disordered-phase $p>\theta$ subexponential constant & $\frac{3}{2}(\pi^2\Lambda''(\theta)\theta^2)^{1/3}$ & Theorem~\ref{thm:A}(4) \\
+Critical typical thermal inverse length & $\sigma^2/(2\log\beta)$ & Theorem~\ref{thm:B}(1) \\
+Critical fixed-moment thermal inverse length & $\pi^2\sigma^2/(8\log^2\beta)$ & Theorem~\ref{thm:B}(1) \\
+Critical thermal Robin dispersion & $\lambda(q)=\frac{1}{2}\sigma^2 k^2,\; k\tan k=q$ & Theorem~\ref{thm:B}(1) \\
+Boundary / bulk entanglement mean coefficient & $\frac{\log 2}{12}\log n$ / $\frac{\log 2}{6}\log n$ & Theorem~\ref{thm:C}(1)--(2) \\
+Boundary / bulk entanglement CLT variance & $(\log 2)^2\frac{7}{216}\log n$ / $(\log 2)^2\frac{7}{108}\log n$ & Theorem~\ref{thm:C}(1)--(2) \\
+Hausdorff dimension of surviving set $E_h$ & $\phi/2=(1+\sqrt{5})/4$ & Theorem~\ref{thm:D}(2) \\
+Kibble--Zurek Brownian flux integral $I_*$ & $\pi^2/36-1/6$ & Theorem~\ref{thm:E}(2) \\
+Thermodynamic KZ bounds on $(\log\tau)^2\rho(\tau)/\sigma^2$ & $\bigl[\frac{R_*}{2}-\frac{\sin(2\pi R_*)}{4\pi},\,\frac{1}{2}+2I_*\bigr]$ & Theorem~\ref{thm:E}(2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We briefly highlight the key conceptual step in each theorem.
+
+\begin{enumerate}[label=(\Alph*)]
+\item \emph{One-mode substitution and two-range persistence (Sections~\ref{sec:bulk-fixed}--\ref{sec:bulk-free}).} With the right spin pinned to $+1$, the bulk magnetization is $m_i=\det B$ where $B=A_R^{1/4}[A_*^{-1/2}]_{RR}A_R^{1/4}$ is a compression of the polar factor of $D$. Using the integral representation $A^{-1/2}=\frac{2}{\pi}\int_0^\infty (A+\omega^2 I)^{-1}\,\dd\omega$ and a rank-one Schur complement, every frequency contributes a loss governed by the single scalar product $R(\omega)=h_i^2 g_L(\omega)g_R(\omega)$ of left and right boundary Green functions. Substituting an auxiliary one-mode system at any single frequency $\Omega$ gives the elementary upper bound $\det B\le 2/\sqrt{1+R(\Omega)}$ (Lemma~\ref{lem:loss}), while a variational resistor-network bound sandwiches $R(e^{-\Gamma})$ between $n^{\pm 2}e^{-2Y(\Gamma)}$ where $Y(\Gamma)=A_{\mathrm{f}}(S^L,\Gamma)+A_{\mathrm{p}}(S^R,\Gamma)-\Gamma$ combines two independent outward random-walk range maxima (Lemma~\ref{lem:green}). Under KMT coupling, the rescaled Brownian range process $(s,z)$ with $z(\tau)=(Y_B(\Gamma)+b)/\Gamma$ is a three-state piecewise-deterministic Markov process whose generator admits an explicit positive eigenfunction $(f_+,f_0,f_-)$ with eigenvalue $-\nu$ precisely because $\nu^2-3\nu+1=0$ (Lemma~\ref{lem:survive}). Removing the pin relies on a locally constructed almost-stationary Majorana state $\xi_i$ whose overlap determinant obeys the same Schur-complement comparison (Lemma~\ref{lem:overlap}), while the classical McCoy--Wu plane replaces $x^{-1/2}$ by the integral kernel $[x(1+x)]^{-1/2}=\frac{2}{\pi}\int_0^1 (1-\omega^2)^{-1/2}(x+\omega^2)^{-1}\,\dd\omega$.
+
+\item \emph{Exterior-power minor optimization and doubly reflected diffusion (Section~\ref{sec:thermal}).} Pinning both endpoints of an interval to be constant columns reduces the thermal correlation $C_r$ (up to $e^{\pm K(1+H)}$) to $P_\beta(M)=\prod_{l=1}^r \tanh(\beta\varphi(s_l(M))/2)$ for a lower bidiagonal matrix $M$. Because the inverse $M^{-1}$ is lower triangular with rank-one factorized entries on the lower triangle, its $m\times m$ minors vanish unless row and column indices strictly interlace, so $-\sum_{l\le m}\log s_l(M)$ matches the maximum sum of $m$ disjoint walk increments. Consequently $-\log C_r$ is sandwiched by the upward truncated variation $U_{(1\pm\eta)H}(r)$, which coincides identically with the upper regulator of a random walk doubly reflected on $[0,b]$. Passing to doubly reflected Brownian motion $Y=B+L-U$ on $[0,h]$, It\^o's formula on $e^{\lambda_h(q)t-qU(t)}f(Y(t))$ immediately identifies the moment-generating rate with the lowest Robin eigenvalue $\lambda_h(q)$ (because the upper boundary term $-f'(h)-qf(h)$ vanishes), and G\"artner--Ellis yields the large-deviation principle.
+
+\item \emph{Rank-one cut integrals and opposite-path band localization (Section~\ref{sec:entropy}).} Every R\'enyi entropy $S_\alpha(I)$ ($\alpha\ge\frac{1}{2}$) is controlled within $O_\alpha(\|C\|_1-\|C\|_2^2)$ of $(\log 2)\|C\|_2^2$ for the off-diagonal polar block $C=U_{I,I^c}$. Detaching the chain at the cut expresses $C$ as an integral $\int_{\R} w(u) v_1^+(v_2^+)^T\,\dd\Gamma$ of rank-one matrices with $w(u)=(\pi\cosh u)^{-1}$, where $u\approx y(\Gamma)=(x_1(\Gamma)+x_2(\Gamma))/2$ averages the two independent boundary responses. Each upward zero-crossing of $y$ contributes $1$ to both $\|C\|_1$ and $\|C\|_2^2$, and the intermediate singular values are controlled in $L^1$ by conditioning on one half-chain and using the smooth density of the independent opposite path to localize the derivative deficit $\delta_a=1-x_a'\ell_a'$ inside a narrow logarithmic band (Lemma~\ref{lem:ent-count}). The renewal spacing $T$ between successive crossings has exact Laplace transform $\E e^{-qT}=(q^2+3q+1)^{-1}$ (mean $3$, variance $7$), immediately delivering $\frac{\log 2}{12}\log n$ (and $\frac{\log 2}{6}\log n$ for two independent bulk cuts) with $O(1)$ mean error and exact Gaussian CLT variances.
+
+\item \emph{Neveu--Pitman slope fragmentation and golden-ratio martingale (Section~\ref{sec:support}).} The simultaneous survival condition $Y_x(h)>0$ characterizes interiors of positive Neveu--Pitman $h$-slopes (Lemma~\ref{lem:support-geometry}). Disintegrating a positive $h$-slope into finer $a$-slopes under the Palm renewal law reveals an exact independent-particle branching process of excess heights with growth $\dot z=1+z$, split rate $z$, and uniform binary division (Theorem~\ref{thm:branch}). The linear combination $Q=N+\phi Z$ solves $\dd Q=\phi Q\,\dd t+\dd M$, yielding the $L^p$-convergent martingale $W_z$ and atomless measure $\mu_h$ of dimension $\phi/2$. A Hilbert--Schmidt Duhamel decomposition establishes a spectral gap for the first-moment semigroup $T_t$ on $L^2(e^{-z}\dd z)$ with explicit left eigenfunction $b(z)=z(z+2\phi-2)(1+z)^{-\phi}$, proving exponential $L^2$ averaging of arbitrary small-scale marks (Theorem~\ref{thm:marks}).
+
+\item \emph{Anticommutator adiabaticity, dimerization angles, and two-scale localization (Sections~\ref{sec:ramp}--\ref{sec:kibble}).} The linear sweep hopping matrix satisfies the exact anticommutator derivative identity $\dot\hh=\cA\hh+\hh\cA$, gaining a full power of energy in adiabatic transport down to the activated cutoff $t=H^{100}e^{-H}$ (Lemma~\ref{lem:adiabatic}). Across the sweep, births and deaths of unit-profit intervals of the tilted Brownian potential $B(x)+ax$ transport rank-one positive projections; at criticality, the past and future vacua impose opposite Majorana dimerizations $p_i=(u_i+v_i)/\sqrt{2}$ and $q_j=(u_{j+1}-v_j)/\sqrt{2}$ whose overlap matrix has exact squared singular values $\sin^2(\pi j/(2m))$. Singular-value interlacing absorbs all exceptional mergers and births whose densities are bounded by the exact Brownian flux integral $I_*=\pi^2/36-1/6$. To take the thermodynamic limit first at fixed $\tau$, a Lieb--Robinson truncation reduces to $n=\lceil e^{3H}\rceil$ sites, and a tridiagonal resolvent barrier estimate (Lemma~\ref{lem:kibble-barrier}) localizes the adiabatic commutator on windows of radius $H^8$ and the spectral residual on buffered polylogarithmic windows, recovering the same universal constants uniformly in volume.
+\end{enumerate}
+
+\section{Free-Fermion Spin Determinants and Two-Walk Persistence}\label{sec:bulk-fixed}
+
+In this section we establish the fixed-end bulk scaling exponent of Theorem~\ref{thm:A}(1) for the random transverse-field Ising chain. On sites $1,\ldots,n$ with right spin fixed to $Z_n=+1$, the Hamiltonian is
+\[
+  \cH=-\frac{1}{2}\sum_{k=1}^{n-1}(h_k X_k + j_k Z_k Z_{k+1}),\qquad Z_n=+1,
+\]
+and we write $m_i=\av{Z_i}$ in its ground state. The i.i.d.\ pairs $(h_k,j_k)$ are supported in $[a_0,A_0]^2\subset(0,\infty)^2$ with $\E\log(j_k/h_k)=0$ and $\Var\log(j_k/h_k)=\sigma^2>0$.
+
+\begin{theorem}\label{thm:fixed-end}
+For every $p>0$ and every $0<\epsilon<1/2$, uniformly for $\epsilon n\le i\le (1-\epsilon)n$,
+\[
+  \E m_i^p = n^{-x+o(1)} \qquad (n\to\infty),
+\]
+where $\nu=(3-\sqrt{5})/2$ and $x=\nu/2=(3-\sqrt{5})/4$.
+\end{theorem}
+
+\subsection{A frequency-by-frequency comparison for the spin determinant}
+
+Let $D$ be the $(n-1)\times n$ upper bidiagonal matrix with $D_{kk}=h_k$, $D_{k,k+1}=-j_k$, and all other entries zero, and let $U=(DD^T)^{-1/2}D$ be its rectangular polar factor. We first verify the exact spin determinant identity
+\begin{equation}\label{eq:bulk-spin}
+  m_i = \bigl|\det U_{[i,n-1],[i+1,n]}\bigr|.
+\end{equation}
+Equivalently, $m_i=\lim_{h_n\downarrow 0}\av{Z_i Z_n}$ in the spin-flip symmetric ground state obtained by adding $-h_n X_n/2$. Indeed, at $h_n=0$ the two eigenspaces $Z_n=\pm 1$ each have a unique ground state by positivity of the heat kernel $e^{-t\cH}$ within each sector, and the global flip $P=\prod_{k=1}^n X_k$ interchanges them, so $\av{Z_i Z_n}$ takes the same value in both sectors with zero off-diagonal element. Nonnegativity follows from the classical ferromagnetic Ising representation obtained via the Trotter product formula and the zero-temperature limit.
+
+For positive $h_n$, append row $h_n e_n^T$ to $D$ to obtain the square matrix $D_*$. Introduce the real Majorana operators
+\begin{equation}\label{eq:majorana}
+  \gamma_{2k-1}=X_1\cdots X_{k-1} Z_k, \qquad
+  \gamma_{2k}=\gamma_{2k-1} X_k \qquad (1\le k\le n).
+\end{equation}
+In odd-then-even coordinate order, the linear combination $\gamma(v)=\sum_{k=1}^n (v_k^{\mathrm{o}}\gamma_{2k-1}+v_k^{\mathrm{e}}\gamma_{2k})$ satisfies
+\[
+  \{\gamma(v),\gamma(w)\}=2v^T S w\,I,
+  \qquad \gamma(v)^T=\gamma(Sv),
+  \qquad S=\operatorname{diag}(I,-I).
+\]
+Since $\gamma_{2k-1}\gamma_{2k}=X_k$ and $\gamma_{2k}\gamma_{2k+1}=Z_k Z_{k+1}$, direct commutation with $-\cH_*$ (the augmented Hamiltonian) acts on coefficient vectors $v$ by
+\[
+  \begin{pmatrix}0 & -D_*^T \\ -D_* & 0\end{pmatrix}.
+\]
+For each singular triple $D_* u_\ell=d_\ell v_\ell$, $D_*^T v_\ell=d_\ell u_\ell$ with orthonormal bases and $d_\ell>0$, the operator $c_\ell=\gamma((u_\ell,-v_\ell))/2$ lowers energy by $d_\ell$ and therefore annihilates the unique ground state. These operators satisfy the canonical anticommutation relations $\{c_\ell,c_k\}=0$ and $\{c_\ell,c_k^T\}=\delta_{\ell k}I$. Consequently, two-point ground-state contractions of distinct generators within the same parity vanish, and even-odd contractions form the matrix $-\sum_\ell v_\ell u_\ell^T=-U_*$, where $U_*=(D_*D_*^T)^{-1/2}D_*$ is the square polar factor of $D_*$. Commuting the annihilation part of the leftmost factor to the right (its transpose annihilates the bra) recursively produces the signed sum over pairings (Wick's theorem). Applied to
+\[
+  Z_i Z_n = \prod_{k=i}^{n-1}\gamma_{2k}\gamma_{2k+1},
+\]
+this gives $\av{Z_i Z_n}=|\det (U_*)_{[i,n-1],[i+1,n]}|$. As $h_n\downarrow 0$, any orthogonal subsequential limit $U_0$ of $U_*$ satisfies $D_*=(D_*D_*^T)^{1/2}U_0$ in the limit, forcing its first $n-1$ rows to agree with $U=(DD^T)^{-1/2}D$ since $DD^T$ is invertible. This proves~\eqref{eq:bulk-spin}.
+
+Now split $D$ after row $i-1$ and column $i$:
+\begin{equation}\label{eq:bulk-split}
+  D=\begin{pmatrix}D_L & 0 \\ h_i e_R e_L^T & D_R\end{pmatrix},
+  \qquad A_*=DD^T,
+  \qquad A_R=D_R D_R^T,
+\end{equation}
+where $e_L$ is the last basis vector of the left column space $\R^i$ and $e_R$ is the first basis vector of the right row space $\R^{n-i}$. Since $D_R$ is square, lower bidiagonal in reversed ordering (upper bidiagonal with nonzero diagonal $-j_k$), and invertible, multiplying $U_{[i,n-1],[i+1,n]}=[A_*^{-1/2}]_{RR}D_R$ on the left and right by $A_R^{1/4}$ and $D_R^{-1}A_R^{1/4}$ gives
+\begin{equation}\label{eq:bulk-detB}
+  m_i = \det B, \qquad B = A_R^{1/4}[A_*^{-1/2}]_{RR}A_R^{1/4}.
+\end{equation}
+For $\omega>0$, define the boundary Green functions and coupling ratio
+\begin{align*}
+  g_L(\omega)&=\omega e_L^T(D_L^T D_L+\omega^2 I)^{-1}e_L,
+  & g_R(\omega)&=\omega e_R^T(A_R+\omega^2 I)^{-1}e_R, \\
+  R(\omega)&=h_i^2 g_L(\omega)g_R(\omega),
+  & K(\omega)&=h_i^2\omega g_L(\omega).
+\end{align*}
+
+\begin{lemma}\label{lem:loss}
+Assume only the block form~\eqref{eq:bulk-split} and invertibility of $D_R$ and $A_*$. Write $R_*=\sup_{\omega>0}R(\omega)$. Then
+\begin{align}
+  (1+R_*)^{-1}I &\le B \le I, \label{eq:bulk-order} \\
+  \tr(I-B) &\le n\sup_{0<\omega<b}R(\omega)
+    +\frac{1}{\pi}\int_b^\infty \frac{R(\omega)}{1+R(\omega)}\,\frac{\dd\omega}{\omega}
+    && (b>0), \label{eq:bulk-trace} \\
+  \det B &\le \frac{2}{\sqrt{1+R(\Omega)}} && (\Omega>0). \label{eq:bulk-lossupper}
+\end{align}
+In particular, $-\log m_i\le (1+\log(1+R_*))\tr(I-B)$.
+\end{lemma}
+
+\begin{proof}
+Set $F=(A_R+\omega^2 I)^{-1}$ and $r=e_R^T F e_R$, so $R(\omega)=K(\omega)r(\omega)$. By the Schur complement for $A_*+\omega^2 I$ (using $I - D_L^T(D_L D_L^T+\omega^2 I)^{-1}D_L = \omega^2(D_L^T D_L+\omega^2 I)^{-1}$),
+\[
+  [(A_*+\omega^2 I)^{-1}]_{RR}
+  = (F^{-1}+K e_R e_R^T)^{-1}
+  = F - \frac{K F e_R e_R^T F}{1+R}.
+\]
+Using the integral representation $A^{-1/2}=\frac{2}{\pi}\int_0^\infty (A+\omega^2 I)^{-1}\,\dd\omega$, we obtain
+\[
+  I - B = \frac{2}{\pi}\int_0^\infty \frac{K(\omega)}{1+R(\omega)} A_R^{1/4} F e_R e_R^T F A_R^{1/4}\,\dd\omega.
+\]
+Since $F e_R e_R^T F \le (e_R^T F e_R) F = r F$ in positive semidefinite order, at every frequency the rank-one correction lies between $0$ and $\frac{R}{1+R}A_R^{1/4}FA_R^{1/4}$. Integrating over $\omega\in(0,\infty)$ yields~\eqref{eq:bulk-order} and the low-frequency term $n\sup_{0<\omega<b}R(\omega)$ of~\eqref{eq:bulk-trace} (since $\tr(I)=n-i\le n$). For $\omega\ge b$, using $\lambda^{1/2}/(\lambda+\omega^2)^2 \le 1/(2\omega(\lambda+\omega^2))$ for all $\lambda>0$ gives $F A_R^{1/2} F \le F/(2\omega)$, so
+\[
+  \tr\bigl(A_R^{1/4}F e_R e_R^T F A_R^{1/4}\bigr) = e_R^T F A_R^{1/2} F e_R \le \frac{r(\omega)}{2\omega},
+\]
+which integrates to the second term of~\eqref{eq:bulk-trace}. For the logarithm bound, convexity of $-\log u$ on $[(1+R_*)^{-1},1]$ gives $-\log u \le \frac{\log(1+R_*)}{1-(1+R_*)^{-1}}(1-u) = \frac{1+R_*}{R_*}\log(1+R_*)(1-u)\le (1+\log(1+R_*))(1-u)$, because $\log(1+R_*)\le R_*$; summing over eigenvalues of $B$ yields $-\log m_i\le (1+\log(1+R_*))\tr(I-B)$.
+
+For~\eqref{eq:bulk-lossupper}, observe that $K(\omega)=h_i^2\omega^2 e_L^T(D_L^T D_L+\omega^2 I)^{-1}e_L$ is nondecreasing in $\omega$ while $K(\omega)/\omega^2$ is nonincreasing. Hence for every $\omega,\Omega>0$,
+\[
+  K(\omega) \ge K(\Omega)\frac{\omega^2}{\Omega^2+\omega^2}.
+\]
+Substituting this smaller function in the integral representation increases $B$ in positive semidefinite order and hence increases $\det B$. The substituted operator corresponds exactly to the square matrix
+\[
+  D' = \begin{pmatrix}\Omega & 0 \\ \sqrt{K(\Omega)}\,e_R & D_R\end{pmatrix}.
+\]
+Its polar factor $U'=D'(D'^T D')^{-1/2}$ is orthogonal, so by Jacobi's complementary-minor identity the absolute determinant of its lower-right block equals the absolute value of its $(1,1)$ entry. By the first-coordinate Schur complement of $D'^T D'+\omega^2 I$, using $I-D_R(D_R^T D_R+\omega^2 I)^{-1}D_R^T=\omega^2 F$, this $(1,1)$ entry is
+\[
+  \frac{2}{\pi}\int_0^\infty \frac{\Omega\,\dd\omega}{\Omega^2+\omega^2+K(\Omega)\omega^2 r(\omega)}.
+\]
+On $\omega\le \Omega$ we have $r(\omega)\ge r(\Omega)$, so the denominator is at least $\Omega^2+(1+R(\Omega))\omega^2$; on $\omega\ge\Omega$ we have $\omega^2 r(\omega)\ge \Omega^2 r(\Omega)$, so the denominator is at least $\Omega^2(1+R(\Omega))+\omega^2$. Extending each resulting elementary integral to $(0,\infty)$ yields
+\[
+  \det B \le \frac{2}{\pi}\int_0^\infty \frac{\Omega\,\dd\omega}{\Omega^2+(1+R(\Omega))\omega^2}
+  + \frac{2}{\pi}\int_0^\infty \frac{\Omega\,\dd\omega}{\Omega^2(1+R(\Omega))+\omega^2}
+  = \frac{2}{\sqrt{1+R(\Omega)}}. \qedhere
+\]
+\end{proof}
+
+\subsection{Outward random-walk ranges and Green-function bounds}
+
+For a continuous path $S$ on $[0,m]$ with $S_0=0$, write $M_t=\max_{0\le s\le t}S_s$ and $L_t=\min_{0\le s\le t}S_s$. For $\Gamma\ge 0$, let $T$ be the first time at which $M_t-L_t=\Gamma$, stopped at $m$ if the range never reaches $\Gamma$, and define the free and pinned range maxima
+\[
+  A_{\mathrm{f}}(S,\Gamma)=M_T, \qquad A_{\mathrm{p}}(S,\Gamma)=\Gamma+L_T.
+\]
+They coincide once $M_m-L_m\ge\Gamma$; in general $A_{\mathrm{f}}\le A_{\mathrm{p}}$, and both satisfy the minimax identities
+\begin{equation}\label{eq:bulk-minimax}
+  A_{\mathrm{p}}(S,\Gamma)=\min_{0\le t\le m}\max\{M_t,\Gamma+S_t\},
+  \qquad A_{\mathrm{f}}(S,\Gamma)=\min\{A_{\mathrm{p}}(S,\Gamma),M_m\}.
+\end{equation}
+Indeed, if the range $\Gamma$ is attained at $T$, then for $t\le T$ we have $\Gamma+S_t\ge\Gamma+L_T=M_T$, while for $t\ge T$ we have $M_t\ge M_T$, with equality attained at any minimizer of $S$ on $[0,T]$; if no hit occurs, equality is attained at an overall minimizer on $[0,m]$. In particular, both $A_{\mathrm{f}}$ and $A_{\mathrm{p}}$ are $1$-Lipschitz in the uniform norm on $S$ and in $\Gamma$. For the linear interpolation of a discrete walk, the minimum in~\eqref{eq:bulk-minimax} is attained at an integer time (using the next integer in a descending hit and a prior integer minimizer in an ascending hit). Extending a path weakly increases $A_{\mathrm{f}}$ and weakly decreases $A_{\mathrm{p}}$.
+
+Put $W_k=\log(j_k/h_k)$ and define the independent outward nominal walks from site $i$:
+\[
+  S_k^L=\sum_{\ell=1}^k W_{i-\ell} \quad (0\le k\le i-1),
+  \qquad
+  S_k^R=\sum_{\ell=1}^k W_{i+\ell-1} \quad (0\le k\le n-i-1),
+\]
+interpolated linearly, and set
+\[
+  Y(\Gamma)=A_{\mathrm{f}}(S^L,\Gamma)+A_{\mathrm{p}}(S^R,\Gamma)-\Gamma.
+\]
+
+\begin{lemma}\label{lem:green}
+There exists a constant $C>0$ depending only on $[a_0,A_0]$ such that uniformly for $\Gamma\ge 0$ and $\omega=e^{-\Gamma}$,
+\[
+  C^{-1}n^{-2}e^{-2Y(\Gamma)} \le R(\omega) \le C n^2 e^{-2Y(\Gamma)}.
+\]
+If both nominal walks attain range $\Gamma$ within their first $s$ steps, the factor $n^2$ in the upper bound may be replaced by $(s+1)^2$. For $\omega\ge 1$, $R(\omega)\le A_0^2/\omega^2$.
+\end{lemma}
+
+\begin{proof}
+For either half-chain, the variational representation of the inverse diagonal entry of a positive definite matrix yields
+\[
+  \frac{\omega}{g(\omega)}=\min_{v_0=1}\Biggl\{
+    \sum_{k=0}^{m-1} d_k^2 e^{2S_k}(v_k-v_{k+1})^2
+    + \1_{\mathrm{p}}\, d_m^2 e^{2S_m} v_m^2
+    + \omega^2 \sum_{k=0}^m e^{2S_k} v_k^2
+  \Biggr\}.
+\]
+On the left ($m=i-1$, free end $\1_{\mathrm{p}}=0$), substituting coordinates $e^{S_k}v_k$ in reverse order into $\|D_L u\|^2+\omega^2\|u\|^2$ gives $S=S^L$ and $d_k=j_{i-1-k}$. On the right ($m=n-i-1$, pinned end $\1_{\mathrm{p}}=1$), substituting $e^{S_k}v_k$ into $\|D_R^T u\|^2+\omega^2\|u\|^2$ gives $d_k=j_{i+k}$ and
+\[
+  S_k = \sum_{\ell=1}^k \log(j_{i+\ell-1}/h_{i+\ell}) = S_k^R + \log h_i - \log h_{i+k},
+\]
+which differs from $S_k^R$ by a uniformly bounded term. Thus all estimates up to constant factors may use the nominal walks, even on prefixes.
+
+Let $A_\partial$ denote $A_{\mathrm{f}}$ or $A_{\mathrm{p}}$ as appropriate. We claim the variational minimum lies between $c(m+1)^{-1}e^{2A_\partial-2\Gamma}$ and $C(m+1)e^{2A_\partial-2\Gamma}$. For the upper bound, take $v_k=1$ through a minimizing integer $t$ in~\eqref{eq:bulk-minimax} and $v_k=0$ beyond (taking $v\equiv 1$ in the free case when $M_m<A_{\mathrm{p}}$). For the lower bound, let $\ell+1$ be the first index where $|v_{\ell+1}|\le 1/2$ (with $v_{m+1}=0$ in the pinned case). Then the mass term is at least $\frac{1}{4}\omega^2 e^{2M_\ell}=\frac{1}{4}e^{2M_\ell-2\Gamma}$, while Cauchy--Schwarz gives a gradient energy of at least
+\[
+  \frac{(v_0-v_{\ell+1})^2}{\sum_{k=0}^\ell d_k^{-2} e^{-2S_k}} \ge \frac{c}{m+1} e^{2L_\ell}.
+\]
+Evaluating~\eqref{eq:bulk-minimax} at a minimizer of $S$ on $[0,\ell]$ yields $A_\partial\le \max(M_\ell,\Gamma+L_\ell)$, so $\max(e^{2M_\ell-2\Gamma},e^{2L_\ell})\ge e^{2A_\partial-2\Gamma}$. If no such index $\ell$ exists in the free case, the mass term alone is at least $\frac{1}{4}e^{2M_m-2\Gamma}\ge \frac{1}{4}e^{2A_{\mathrm{f}}-2\Gamma}$. Consequently, $g(\omega)$ lies within factors $C(m+1)$ of $e^{\Gamma-2A_\partial}$. Multiplying left and right gives the main bounds. Dropping positive energy terms beyond step $s$ yields a free-prefix upper bound on $g$, and once range $\Gamma$ is attained on the prefix both $A_{\mathrm{f}}$ and $A_{\mathrm{p}}$ agree with the full walk. Finally, $g(\omega)\le 1/\omega$ by positivity of the matrices, giving $R(\omega)\le A_0^2/\omega^2$.
+\end{proof}
+
+\subsection{Exact persistence eigenfunction for two Brownian ranges}
+
+Consider two independent standard Brownian motions of variance rate $\sigma^2$, extended indefinitely, with common range maxima $A_1(\Gamma),A_2(\Gamma)$ (allowing an initial segment of attained range $\Gamma_0>0$ ending at one of its extrema, followed by fresh independent Brownian motions). For $\Gamma\ge\Gamma_0$ and any constant $b\in\R$, set
+\[
+  Y_B(\Gamma)=A_1(\Gamma)+A_2(\Gamma)-\Gamma,
+  \qquad \tau=\log(\Gamma/\Gamma_0),
+  \qquad z(\tau)=\frac{Y_B(\Gamma)+b}{\Gamma}.
+\]
+Starting at an upper extremum of attained range $\Gamma_0$, stop the Brownian motion when it first hits the opposite running endpoint (which remains fixed until then). By the standard Brownian exit formula, the probability of reaching range $u>\Gamma_0$ before switching orientation is $\Gamma_0/u$. By the strong Markov property, each path carries a two-state orientation switching at rate $1$ in $\tau$, with $\dd A_j/\dd\Gamma=1$ in the upper orientation and $0$ in the lower orientation, and $A_j$ continuous across switches. Hence $s(\tau)=\dd Y_B/\dd\Gamma\in\{-1,0,+1\}$ is a continuous-time Markov chain with jump rates
+\[
+  q_{-,0}=q_{+,0}=2, \qquad q_{0,-}=q_{0,+}=1, \qquad \frac{\dd z}{\dd\tau}=s-z.
+\]
+
+\begin{lemma}\label{lem:survive}
+Start $(s,z)$ with $0<z_0\le 2$ and kill the process at the first time $z(\tau)=0$. For all $T\ge 2$,
+\[
+  c f_{s_0}(z_0)e^{-\nu T}
+  \le \PP\bigl\{\text{alive at }T,\; s(T)=+,\; z(T)\ge 1/2\bigr\}
+  \le \PP\{\text{alive at }T\}
+  \le C f_{s_0}(z_0)e^{-\nu T},
+\]
+where $\nu=(3-\sqrt{5})/2$ and
+\begin{align*}
+  f_+(z)&=(1+z)^\nu, \\
+  f_0(z)&=(1+z)^{\nu-1}(1-\nu+z), \\
+  f_-(z)&=(1+z)^{\nu-2}\bigl(2(1-\nu)z+z^2\bigr).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Using $\nu^2-3\nu+1=0$ (so $2\nu-1=\nu^2-\nu=-\nu(1-\nu)$ and $2(\nu-1)^2-2+2\nu=-2\nu(1-\nu)$), direct differentiation verifies the exact eigenvalue equation
+\begin{equation}\label{eq:persistence-eigen}
+  (s-z)f_s'(z)+\sum_{r\ne s} q_{sr}\bigl(f_r(z)-f_s(z)\bigr) = -\nu f_s(z)
+  \qquad (s\in\{+,0,-\}).
+\end{equation}
+Explicitly, for $s=+$ we obtain $(1+z)^{\nu-1}[\nu(1-z)-2\nu]=-\nu(1+z)^\nu$; for $s=0$, the coefficient of $(1+z)^{\nu-2}$ is $(2\nu-1)+(\nu^2-2\nu)z-\nu z^2 = -\nu(1+z)(1-\nu+z)$; and for $s=-$, the coefficient of $(1+z)^{\nu-2}$ is $[-2(\nu-1)(1-\nu)-2+2\nu]z-\nu z^2 = -\nu(2(1-\nu)z+z^2)$.
+
+Killing occurs only in state $s=-$ at $z=0$, where $f_-(0)=0$ (a simultaneous jump at $z=0$ has probability zero), and $z(\tau)\le 2$ prior to killing because $z'\le 1-z$. Hence $e^{\nu\tau}f_{s(\tau)}(z(\tau))\1_{\{\text{alive at }\tau\}}$ is a bounded martingale, yielding
+\[
+  \E\bigl[f_{s(t)}(z(t))\1_{\{\text{alive at }t\}}\bigr] = e^{-\nu t} f_{s_0}(z_0) \qquad (t\ge 0).
+\]
+Over the final $2$ time units, survival from $(s,z)$ has probability at most $C f_s(z)$: in state $-$, the trajectory reaches $0$ in time $\log(1+z)\le\log 3$, so surviving requires a jump before $\log(1+z)$, which has probability $1-(1+z)^{-2}\le 2z=O(f_-(z))$, whereas $f_0$ and $f_+$ are bounded away from $0$. Conversely, from state $-$ requiring a jump to $0$ by $\min(\frac{1}{4},\frac{1}{2}\log(1+z))$ (probability $\ge cz$), from $0$ requiring a jump to $+$ within $\frac{1}{2}$ unit, and then staying in $+$ for the remaining time (at least $\frac{5}{4}$ units, sending $z$ above $1-e^{-5/4}>1/2$) produces the terminal event $\{s(T)=+, z(T)\ge 1/2\}$ with probability at least $c f_s(z)$. Applying the Markov property and the martingale identity at time $T-2$ completes the proof.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:fixed-end}}
+
+By the Koml\'os--Major--Tusn\'ady strong approximation~\cite{kmt} for bounded i.i.d.\ increments, for any fixed $K>3$ we may couple each walk up to $n$ steps with a Brownian motion of variance rate $\sigma^2$ so that the uniform error of the linear interpolations is at most $C_K\log n$ except on an event of probability at most $n^{-K}$ (combining the integer-time exponential tail with the Gaussian bridge bound on unit intervals). Set
+\[
+  G=\sqrt{\frac{n}{D\log n}},
+\]
+with $D$ large enough that a Brownian motion fails to reach range $G$ in $\epsilon n/2$ steps with probability at most $n^{-K}$ (via independent blocks of length $G^2$).
+
+\emph{Upper bound.} Couple the two nominal walks independently to infinite Brownian motions. Outside probability $O(n^{-K})$, both Brownian ranges reach $G$ within their respective lengths, and $|Y(\Gamma)-Y_B(\Gamma)|\le 2C_K\log n$ for all $\Gamma\in[0,G]$ by~\eqref{eq:bulk-minimax}. If $Y_B(\Gamma)\le -d\log n$ for some $\Gamma\in[B,G]$, then Lemmas~\ref{lem:green} and~\ref{lem:loss} give $m_i\le C n^{1+2C_K-d}$; choosing $d$ large enough in terms of $K,p$ makes $m_i^p\le n^{-K}$. Otherwise, with $b=d\log n$ and initial range $B=2d\log n$ (ensuring $z_0=(Y_B(B)+b)/B\le 2$), the shifted process stays positive on $[B,G]$. By the strong Markov property at the range-$B$ hits and Lemma~\ref{lem:survive}, this survival event has probability at most $C(B/G)^\nu$. Therefore
+\[
+  \E m_i^p \le C n^{-K} + C(B/G)^\nu = n^{-\nu/2+o(1)} = n^{-x+o(1)}.
+\]
+
+\emph{Lower bound.} Take $B=2d\log n$ with $d>2C_K+5$ large (adjusting $C_K$ for bounded overshoots). First require each nominal walk to reach $B$ before dropping below $0$, within $\lfloor B^4\rfloor$ steps. Conditioning on a first step above a fixed $\eta>0$ and applying optional stopping to the bounded martingale at exit from $[0,B)$ shows upper exit has probability at least $c/B$, while late exit beyond $\lfloor B^4\rfloor$ steps has probability $O(e^{-cB^2})$ by blocks of length $\lceil B^2\rceil$. On these two successes, $Y(\Gamma)=\Gamma$ for $0\le\Gamma\le B$, so Lemma~\ref{lem:green} gives
+\begin{equation}\label{eq:bulk-early}
+  R(e^{-\Gamma})\le C B^8 e^{-2\Gamma} \qquad (0\le\Gamma\le B).
+\end{equation}
+After these upper exits, independently couple the fresh remaining walks to fresh Brownian motions starting at $B$ with preloaded extrema $0,B$. Replacing the initial segment by a straight line from $0$ to its exit value leaves all range functions unchanged and differs from the preloaded segment by at most the bounded overshoot, so the uniform path error is at most $C_K\log n$ outside conditional probability $O(n^{-K})$.
+
+On the infinite Brownian extensions, impose
+\[
+  Y_B(\Gamma) > d\log n \quad (B\le\Gamma\le G), \qquad Y_B(G)\ge G/2.
+\]
+By Lemma~\ref{lem:survive} with $b=-d\log n$, $s_0=+$, and $z_0=1/2$, this event has probability at least $c(B/G)^\nu$. Require both ranges $G$ to be reached within the remaining walk lengths (losing at most $2n^{-K}$), and require the right Brownian motion after hitting range $G$ to stay above its running minimum minus $G/4$ for the next $n$ time units; by the reflection principle and strong Markov property, this costs an independent factor at least $cG/\sqrt{n}$. On the intersection of these events, for $\Gamma\ge G$ the finite left maximum is at least $A_1(G)$ and the finite right minimum is at least $A_2(G)-G-G/4$, so
+\[
+  Y(\Gamma)\ge
+  \begin{cases}
+    (d-2C_K)\log n, & B\le\Gamma\le G, \\
+    G/4 - 2C_K\log n, & \Gamma\ge G.
+  \end{cases}
+\]
+The total probability is at least $cB^{-2}(c'(B/G)^\nu G/\sqrt{n}-O(n^{-K}))=n^{-x+o(1)}$. On this event, Lemma~\ref{lem:green} gives $R(e^{-\Gamma})\le n^{-4}$ on $[B,G]$ and $R(e^{-\Gamma})\le e^{-cG}$ for $\Gamma\ge G$, while~\eqref{eq:bulk-early} and $R(\omega)\le A_0^2/\omega^2$ give $R_*\le C B^8$. Choosing $b=e^{-G}$ in~\eqref{eq:bulk-trace} yields
+\[
+  \tr(I-B) \le n e^{-cG} + O(1) + \frac{1}{\pi}\int_0^B \min(1,CB^8 e^{-2\Gamma})\,\dd\Gamma + \frac{1}{\pi}G n^{-4} = O(\log B).
+\]
+By Lemma~\ref{lem:loss}, $m_i\ge \exp[-C(\log B)^2]=n^{-o(1)}$, proving $\E m_i^p\ge n^{-x+o(1)}$ and completing Theorem~\ref{thm:fixed-end}. \qed
+
+\section{Free Chains, Spontaneous Order, Disordered-Phase Decay, and the McCoy--Wu Plane}\label{sec:bulk-free}
+
+We now complete the proof of Theorem~\ref{thm:A} by removing the fixed end, analyzing spontaneous magnetization and disordered-phase decay, and transferring all arguments to the classical layered McCoy--Wu plane.
+
+\subsection{Free chains and locally constructed slow states}
+
+On a finite free chain of $n$ sites (with positive $h_n$), let $\psi$ be the normalized ground state, $E_0$ its energy, and $C_{ij}(t)=\av{Z_i e^{-t(\cH-E_0)}Z_j}$ ($t\ge 0$). By the Trotter product formula on a periodic imaginary-time circle of mesh $\delta$, the quantum chain maps to a classical ferromagnetic Ising model with spatial bonds $\delta j_k/2$ and temporal bonds $\frac{1}{2}\log\coth(\delta h_k/2)$. Sending $\delta\downarrow 0$ and then the temporal period to infinity transfers Griffiths' first and second inequalities~\cite{griffiths} and the Griffiths--Hurst--Sherman (GHS) concavity inequality~\cite{ghs} to the quantum ground state; in particular, all equal-time even spin correlations and $C_{ij}(t)$ increase monotonically under spatial extension, so the full-line free ground-state limits exist.
+
+\begin{theorem}\label{thm:freeexp}
+For the full-line critical chain and every $p>0$,
+\[
+  \E C_{00}(t)^p = (\log t)^{-\nu+o(1)} \quad (t\to\infty),
+  \qquad
+  \E C_{0r}(0)^p = r^{-2x+o(1)} \quad (r\to\infty).
+\]
+More generally, for fixed even $k\ge 2$ and $k$ sites with successive spacings in $[cr,Cr]$ ($0<c<C<\infty$), the $p$-th disorder moment of $\av{\prod_{m=1}^k Z_{i_m}}$ is $r^{-kx+o(1)}$.
+\end{theorem}
+
+To build lower bounds without a pin, split the square matrix $D_*$ at site $i$ as
+\[
+  D_* = \begin{pmatrix}D_L & 0 \\ h_i e_R e_L^T & F_R\end{pmatrix},
+\]
+where $F_R$ has $n-i+1$ rows and $n-i$ columns. The unit vector $v\in\ker(F_R^T)$ (extended by zero before $i$) has right entries
+\[
+  v_{i+k}=\frac{e^{S_k}}{\bigl(\sum_{\ell=0}^{n-i} e^{2S_\ell}\bigr)^{1/2}},
+  \qquad S_k=\sum_{\ell=1}^k \log(j_{i+\ell-1}/h_{i+\ell}).
+\]
+Define the real unit vector $\xi_i=\gamma((0,v))\psi$, orthogonal to $\psi$ by flip parity. By the commutation relation of Section~\ref{sec:bulk-fixed},
+\begin{equation}\label{eq:bulk-quasi}
+  \|(\cH-E_0)\xi_i\| = \|D_*^T v\| = h_i v_i.
+\end{equation}
+
+\begin{lemma}\label{lem:overlap}
+The absolute overlap $|\av{\psi,Z_i\xi_i}|$ is a determinant of the form in Lemma~\ref{lem:loss}, with associated function $R'(\omega)$ satisfying
+\[
+  R'(\omega) \le h_i^2 g_L(\omega)\bigl[\omega e_R^T(F_R F_R^T+\omega^2 I)^{-1}e_R - v_i^2/\omega\bigr].
+\]
+In particular, the free-prefix upper bound of Lemma~\ref{lem:green} applies whenever both nominal prefixes attain range $\Gamma$, and for every $\Gamma\ge G$,
+\begin{equation}\label{eq:bulk-longR}
+  R'(e^{-\Gamma}) \le C n^2 \exp\Bigl[-2\Bigl(A_{\mathrm{f}}(S^L,G)+\min_{0\le k\le n-i} S_k^R\Bigr)\Bigr],
+\end{equation}
+where $S^R$ now includes the final step to length $n-i$.
+\end{lemma}
+
+\begin{proof}
+Since $P\psi=\psi$, $Z_i P=\gamma_{2i}\gamma_{2i+1}\cdots\gamma_{2n}$, and $P\gamma((0,v))=-\gamma((0,v))P$, rotating the even coordinates $\{i,\ldots,n\}$ to an orthonormal basis ending with $v$ cancels the last even generator up to sign. Hence $|\av{\psi,Z_i\xi_i}|$ equals the absolute determinant of the polar factor $U_*$ compressed to right rows orthogonal to $v$ and columns $i+1,\ldots,n$. Moving the row in direction $v$ into the left block appends row $h_i v_i e_L^T$ to $D_L$, which can only decrease $g_L(\omega)$. The remaining right block is the invertible restriction of $F_R$ to $v^\perp$, coupled via the orthogonal projection $e_R-v_i v$, whose resolvent entry is precisely the bracket in the statement. Applying Lemma~\ref{lem:loss} (normalizing $e_R-v_i v$ and absorbing its norm into $h_i$) proves the first claim, and dropping $-v_i^2/\omega$ gives the free-prefix bound.
+
+For~\eqref{eq:bulk-longR}, expanding in singular vectors of $F_R$ bounds the bracket by $\omega\|u\|^2$ where $F_R u=e_R-v_i v$. Indexing $u$ from $0$, multiplying the row equations by $e^{S_k}$, and summing through $k$ gives
+\[
+  -j_{i+k} e^{S_k} u_k = 1 - \frac{\sum_{\ell=0}^k e^{2S_\ell}}{\sum_{\ell=0}^{n-i} e^{2S_\ell}} \in [0,1].
+\]
+Thus $\|u\|^2\le C n \exp(-2\min S^R)$. Combining this with the left free-prefix estimate of Lemma~\ref{lem:green} and monotonicity of $A_{\mathrm{f}}$ yields~\eqref{eq:bulk-longR}.
+\end{proof}
+
+All deterministic cut formulas hold identically upon reflecting the chain (reading nominal increments $W_k$ in reversed bond order, which changes actual sums by at most a bounded telescoping term).
+
+\subsection{Interior-spin transmission, common mode, and proof of Theorem~\ref{thm:freeexp}}
+
+Set $H=\sqrt{n}$, with $B,G$ as in Section~\ref{sec:bulk-fixed} (adjusting $D$ to the shortest block of length at least $\epsilon n$). Partition the $n-1$ bonds into finitely many blocks of length at least $\epsilon n$, and at a site $i$ separating an interior block from an exterior block (reflecting if the interior points left), define the transmission event:
+\begin{enumerate}[label=(\arabic*)]
+\item Each outward nominal path satisfies the initial $B$-success of Section~\ref{sec:bulk-fixed}, attains range $G$ within its block, and satisfies $Y(\Gamma)>(d-2C_K)\log n$ on $[B,G]$.
+\item $A_{\mathrm{f}}(S^{\mathrm{out}},G)+\min S^{\mathrm{in}}\ge G/4$, where the minimum is over the entire interior block.
+\item Throughout its block, $|S^{\mathrm{out}}|\le H/32$, while $S^{\mathrm{in}}$ stays within $H/32$ of a nondecreasing continuous function running from $0$ to $H$.
+\end{enumerate}
+We verify that this event has probability at least $n^{-x+o(1)}$. Couple the post-$B$ walks to Brownian motions as in Section~\ref{sec:bulk-fixed}, imposing $Y_B(\Gamma)>d\log n$ on $[B,G]$, $Y_B(G)\ge G/2$, and both orientations $+$ at $G$ (probability $\ge c(B/G)^\nu$ by Lemma~\ref{lem:survive}), with both hits occurring before half of each block (losing $O(n^{-K})$). After the hits, confine the remaining exterior increments to $[-H/64,H/64]$ with terminal increment in $[H/256,H/128]$ (uniformly positive probability, guaranteeing nominal range attainment $G$). On the remaining interior length $L\in[\epsilon n/2,n]$, require the path first to exit $[-G/8,\alpha H]$ at the top by time $\alpha L$ (probability $\ge cG/H$ for small fixed $\alpha>0$ by exit probability $(G/8)/(\alpha H+G/8)$ and Markov's inequality on mean exit time $\alpha HG/(8\sigma^2)$), and then to track the line of slope $H/L$ within $\alpha H/2$ (uniformly positive probability by Brownian scaling). This yields probability at least $cB^{-2}(c'(B/G)^\nu G/H - O(n^{-K}))=n^{-x+o(1)}$.
+
+Whenever the entire chain extending beyond the interior block never falls below the minimum in~(2), Lemma~\ref{lem:overlap} and the trace bound of Section~\ref{sec:bulk-fixed} yield
+\begin{equation}\label{eq:bulk-good}
+  |\av{\psi,Z_i\xi_i}| \ge \exp[-C(\log B)^2],
+  \qquad h_i v_i \le C e^{-31H/32}
+\end{equation}
+(improving to $Ce^{-bH}$ if the extended interior path reaches $bH$).
+
+\emph{Lower bound for $C_{00}(t)$.} Take two comparable blocks centered at site $i$, with $n=\lceil 4(\log t)^2\rceil$ and $Q=\cH-E_0\ge 0$. Then
+\[
+  C_{ii}(t)^{1/2} = \|e^{-tQ/2}Z_i\psi\| \ge |\av{\psi,Z_i\xi_i}| - \|(I-e^{-tQ/2})\xi_i\| \ge |\av{\psi,Z_i\xi_i}| - \frac{t}{2}h_i v_i.
+\]
+By~\eqref{eq:bulk-quasi} and~\eqref{eq:bulk-good}, $C_{ii}(t)\ge n^{-o(1)}$ on the transmission event. Monotonicity under spatial extension and averaging yield $\E C_{00}(t)^p\ge (\log t)^{-\nu+o(1)}$.
+
+\emph{Lower bound for $C_{0r}(0)$ and $k$-spin correlations.} Take sites $i<j$ at distance $r$, flanked by exterior blocks of length comparable to $r$, and split the $r$ intervening bonds in half. Impose independent transmission events at $i$ (rightward interior) and $j$ (leftward interior), with combined probability $\ge r^{-2x+o(1)}$. The total interior sum is at least $31H/16$, and reading the opposite interior block backwards adds at least $-H/16$, while the opposite exterior adds at least $-H/32$; hence neither extended interior falls below its own block minimum, and~\eqref{eq:bulk-good} gives both residual energies at most $Ce^{-31H/16}$. Setting $T_b=\sum_{k=1}^b W_k$, every drop $T_a-T_b$ ($a<b$) is at most $H/4$. Since $(D_*^{-1})_{ab}=\1_{a\le b}e^{T_{b-1}-T_{a-1}}/h_b$, dropping the indicator leaves a rank-one matrix plus an operator error of norm at most $Cne^{H/4}$, while $|(D_*^{-1})_{ij}|\ge c e^{31H/16}$. Thus the two smallest excitation energies satisfy
+\[
+  d_1 \le C e^{-31H/16}, \qquad d_2 \ge c n^{-1} e^{-H/4}.
+\]
+Because products of distinct creation operators $c_\ell^T$ acting on $\psi$ form an orthonormal eigenbasis of $\cH$, the first excited state $\psi_1$ is simple and all higher excitation energies are at least $d_2$. By~\eqref{eq:bulk-quasi}, both $\xi_i$ and $\xi_j$ lie within $e^{-cH}$ of $\pm\psi_1$, so $|\av{\psi,Z_k\psi_1}|\ge n^{-o(1)}$ for $k=i,j$. Their product is positive by nonnegativity of $C_{ij}(t)$ as $t\to\infty$. At $t=e^H$, $e^{-td_1}\to 1$ while higher states contribute at most $e^{-td_2}$, giving $C_{ij}(t)\ge n^{-o(1)}$ and $C_{jj}(t)\ge n^{-o(1)}$. By Griffiths' second inequality applied to $Z_i(0)Z_j(t)$ and $Z_j(t)Z_j(0)$,
+\[
+  C_{ij}(0)\ge C_{ij}(t)C_{jj}(t)\ge n^{-o(1)}.
+\]
+Averaging gives $\E C_{0r}(0)^p\ge r^{-2x+o(1)}$. For even $k$ well-separated sites, pair consecutive sites on disjoint finite chains and restore intervening bonds by Griffiths' inequality.
+
+\emph{Matching upper bounds.} Fixing any set of spins to $+1$ increases correlations and decouples the chain into independent intervals. On an interval of length comparable to $r$ with both endpoints pinned to $+1$, the magnetization at the center is bounded above by the sum of the two single-end magnetizations (with the opposite endpoint deleted): pinned spins act as positive longitudinal fields on their neighbors, and the GHS inequality~\cite{ghs} asserts nonpositive mixed second derivatives in nonnegative fields, giving subadditivity by integration from zero field. Hence Theorem~\ref{thm:fixed-end} bounds every positive moment of the two-pinned magnetization $m_{\mathrm{both}}$ by $r^{-x+o(1)}$. Disjoint pinned intervals around $k$ separated sites factorize independently, giving the spatial upper bound $r^{-kx+o(1)}$.
+
+For the temporal upper bound, set $L=\log t$ and take a centered interval of length $n=\lfloor L^2/(D\log L)\rfloor$ with both endpoints fixed plus ($h_1=h_n=0$). The nonzero singular values of $D_*$ are those of the $(n-1)\times(n-1)$ lower bidiagonal matrix $M$ with diagonal $-j_1,\ldots,-j_{n-1}$ and subdiagonal $h_2,\ldots,h_{n-1}$. The ground space has dimension $2$ with equal fixed signs (if unequal signs had lower energy, the zero-field ground mixture would have $\av{Z_1 Z_n}=-1$, contradicting ferromagnetic positivity), so the spectral gap in the plus-plus sector is at least $\|M^{-1}\|^{-1}$. Its entries are bounded by $C\exp(2\max_{b\le n-1}|T_b|)$. By the exponential maximal inequality for bounded centered walks, $\max|T_b|\le L/8$ outside probability $C\exp(-cL^2/n)\le L^{-3}$ for large $D$, on which $\|M^{-1}\|\le Cne^{L/4}$. Hence the pinned autocorrelation satisfies
+\[
+  C_{00}(t) \le m_{\mathrm{both}}^2 + \exp\bigl[-t/(Cne^{L/4})\bigr],
+\]
+whose $p$-th disorder moment is at most $(\log t)^{-\nu+o(1)}$. This completes Theorem~\ref{thm:freeexp}. \qed
+
+\subsection{Spontaneous magnetization through the transition}
+
+Returning to a critical law and replacing $h_k$ by $e^{-\mu}h_k$ shifts the increments to $W_k+\mu$. Let $m^+(\mu)$ denote the ground-state magnetization at site $0$ obtained by sending plus pins on both sides to infinity (existing by ferromagnetic monotonicity).
+
+\begin{theorem}\label{thm:beta}
+Almost surely, $m^+(\mu)=0$ for all $\mu\le 0$ and $m^+(\mu)>0$ for all $\mu>0$. For every $p>0$,
+\[
+  \E\, m^+(\mu)^p = \mu^{\nu+o(1)} \qquad (\mu\downarrow 0).
+\]
+\end{theorem}
+
+\begin{proof}
+Vanishing at $\mu\le 0$ follows from the two-ended upper bound in Section~\ref{sec:bulk-free} and monotonicity in $\mu$. For $\mu>0$, even the surface magnetization from a single right pin at distance $n-1$ equals the first coordinate of a unit null vector of $D$ (by completing $U$ to an orthogonal matrix in~\eqref{eq:bulk-spin} and taking cofactors), which is explicitly
+\[
+  \Biggl(\sum_{k=0}^{n-1}\exp\Bigl[-2\sum_{\ell=1}^k(W_\ell+\mu)\Bigr]\Biggr)^{-1/2}.
+\]
+By the strong law of large numbers this limit is strictly positive almost surely for $\mu>0$; restoring the left half only increases $m^+(\mu)$. Taking a countable dense set of $\mu$ yields the simultaneous almost-sure statement.
+
+Set $n=\lceil\mu^{-2}\rceil$. For the upper bound, truncate to two pins at distance of order $n$ and apply GHS subadditivity. In each one-pin estimate, couple to Brownian motions of drift $\mu$ by adding the deterministic linear drift to the critical KMT coupling. The persistence test on $[B,G]$ depends only on two paths of total length $O(n)$. On length $O(n)$, the Cameron--Martin Radon--Nikodym derivative of drift $\mu$ relative to drift $0$ has $L^q$ norm $\exp(O(q\mu^2 n))=\exp(O(q))$ for $q>1$. H\"older's inequality with $q=\sqrt{\log n}$ bounds the persistence probability by $n^{o(1)}(C(B/G)^\nu)^{1-1/q}=n^{-x+o(1)}=\mu^{\nu+o(1)}$.
+
+For the lower bound, refine the low-frequency term of~\eqref{eq:bulk-trace} in Lemma~\ref{lem:loss} to
+\begin{equation}\label{eq:bulk-tail}
+  \frac{1}{2}K(b)\,r(0), \qquad r(0)=e_R^T A_R^{-1} e_R = \sum_{k=0}^m d_k^{-2} e^{-2S_k},
+\end{equation}
+using $K(\omega)/(1+R(\omega))\le K(b)$ for $\omega\le b$, $\frac{2}{\pi}\int_0^\infty \sqrt{\lambda}(\lambda+\omega^2)^{-2}\,\dd\omega=\frac{1}{2\lambda}$, and the series-resistance formula at $\omega=0$ (attained by Cauchy--Schwarz when voltage drops are proportional to $d_k^{-2}e^{-2S_k}$). Also $R(\omega)\le K(b)r(0)$ on $(0,b]$. On critical nominal walks of length $n$ on each side, impose the Section~\ref{sec:bulk-fixed} lower-bound event together with the interior-tube displacement $4C_K\log n$ after both upper hits at $G$ (probability $n^{-x+o(1)}$), ensuring $A_{\mathrm{f}}(S^L,G)+\min_{k\le n}S_k^R\ge G/4-2C_K\log n$ and free-prefix attainment of range $G$ on both sides. All range-maximum bounds up to $G$ persist upon adding drift $\mu>0$ by~\eqref{eq:bulk-minimax}. Independently, on the right increments beyond $n$, require $S_{n+k}^R-S_n^R+\mu k \ge -G/8+\mu k/2$ for all $k\ge 0$. For sufficiently small fixed $c_0>0$, $\E\exp[-c_0\mu(W+\mu/2)]\le 1$, so the exponential supermartingale bounds the failure probability by $e^{-c_0\mu G/8}$, leaving probability at least $c\mu G=n^{-o(1)}$. On this joint event, for any arbitrarily distant right pin,
+\[
+  r(0)\le C(n+\mu^{-1})\exp\Bigl(-2\min_{k\le n}S_k^R + G/4\Bigr),
+  \qquad
+  K(e^{-G})\le C n\exp\bigl(-2A_{\mathrm{f}}(S^L,G)\bigr),
+\]
+so $K(e^{-G})r(0)\le e^{-cG}$. By~\eqref{eq:bulk-tail} and the trace bound for $\omega\ge e^{-G}$, the magnetization with the left chain cut free at $n$ is at least $\exp[-C(\log B)^2]$ uniformly in the distant right pin. Restoring the left half and letting the pins tend to infinity gives $\E m^+(\mu)^p\ge n^{-x+o(1)}=\mu^{\nu+o(1)}$.
+\end{proof}
+
+\subsection{Spatial decay in the disordered phase}
+
+Now allow any bounded i.i.d.\ law with $\E W_1<0$, and put $\Lambda(s)=\log\E e^{sW_1}$ and $\theta=\arg\min_{s\ge 0}\Lambda(s)$ ($\theta=\infty$ if $W_1\le 0$ a.s.; otherwise $0<\theta<\infty$ is unique with $\Lambda'(\theta)=0$ and $\Lambda''(\theta)>0$). Write $C_r=C_{0r}(0)$ on the full line,
+\[
+  T_b=\sum_{k=0}^{b-1} W_k, \qquad
+  D_r=\max_{0\le a\le b\le r}(T_b-T_a),
+\]
+and define the almost surely finite, mutually independent exterior variables
+\[
+  X_-^2=1+\sum_{\ell\ge 1}\exp\Bigl(2\sum_{k=-\ell}^{-1} W_k\Bigr),
+  \qquad
+  X_+^2=1+\sum_{\ell\ge 1}\exp\Bigl(2\sum_{k=r}^{r+\ell-1} W_k\Bigr).
+\]
+
+\begin{lemma}\label{lem:excursion}
+There exist deterministic constants $c,C>0$ depending only on $[a_0,A_0]$ such that
+\[
+  c(r+1)^{-3/2} e^{T_r-D_r} \le C_r \le C X_- X_+ e^{T_r-D_r}.
+\]
+\end{lemma}
+
+\begin{proof}
+For the lower bound, restrict to the free interval $[0,r]$. By the contraction determinant and Jacobi cofactors, the end-to-end correlation is the absolute lower-left entry of $U_*=(D_* D_*^T)^{-1/2}D_*$, namely
+\[
+  \frac{2}{\pi}\frac{e^{T_r}}{h_r}\int_0^\infty \prod_{\ell=1}^{r+1}(1+\omega^2/d_\ell^2)^{-1}\,\dd\omega,
+\]
+because the opposite-corner cofactor of the tridiagonal matrix $D_* D_*^T+\omega^2 I$ is independent of $\omega$ and at $\omega=0$ the entry is $(D_*^{-1})_{0r}=e^{T_r}/h_r$. Restricting to $[0,d_1/\sqrt{r+1}]$ bounds the integral below by $c d_1/\sqrt{r+1}$, and $\|D_*^{-1}\|\le C(r+1)e^{D_r}$ gives $d_1\ge c e^{-D_r}/(r+1)$. Spatial extension yields the lower bound.
+
+For the upper bound, select a maximizing pair $0\le a\le b\le r$ with $T_b-T_a=D_r$ and pin spins $a$ and $b$ to $+1$. By ferromagnetic monotonicity and decoupling at pins, $C_r$ is bounded by the product of the one-pin magnetization at $0$ with right pin at $a$ and the reflected magnetization at $r$ with left pin at $b$. Sending $\Omega\downarrow 0$ in~\eqref{eq:bulk-lossupper} bounds the left factor by $C X_- e^{T_a}$: on any finite left extension, $\lim_{\omega\downarrow 0}\omega g_L(\omega)$ is the squared weight of the normalized null vector at $0$, which is at least $X_-^{-2}$, while $\lim_{\omega\downarrow 0} g_R(\omega)/\omega=r(0)\ge c e^{-2T_a}$ by the terminal term of~\eqref{eq:bulk-tail} (trivial if $a=0$). Reflection gives $C X_+ e^{T_r-T_b}$ on the right; multiplying proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:decay}
+With $\E W_1<0$, almost surely $\log C_r=\sum_{k=0}^{r-1} W_k + O(\log r)$. For every $p>0$,
+\[
+  \lim_{r\to\infty}\frac{1}{r}\log\E C_r^p = \Lambda(\min(p,\theta)).
+\]
+If $\theta<\infty$ and $p>\theta$, then
+\[
+  \log\E C_r^p = r\Lambda(\theta) - \frac{3}{2}\bigl(\pi^2\Lambda''(\theta)\theta^2 r\bigr)^{1/3} + o(r^{1/3}).
+\]
+\end{theorem}
+
+\begin{proof}
+Whenever $s>0$ satisfies $\Lambda(s)<0$, $\E X_\pm^s<\infty$ (by subadditivity of $u\mapsto u^{s/2}$ for $s\le 2$ and Minkowski's inequality for $s>2$). Hence Borel--Cantelli gives $\log X_+=O(\log r)$ and $D_r=O(\log r)$ a.s., proving the quenched assertion from Lemma~\ref{lem:excursion}. Writing $\E_s$ for the exponentially tilted law with density $\exp(sT_r-r\Lambda(s))$, for $p\le\theta$ we have $\Lambda(p)<0$, so Lemma~\ref{lem:excursion} gives $\E C_r^p\le C e^{r\Lambda(p)}$, while the lower bound costs $(r+1)^{-3p/2}\E_p e^{-pD_r}$ where $D_r/r\to 0$ in probability under $\PP_p$ (since $\Lambda'(p)\le 0$).
+
+Now suppose $\theta<\infty$ and $p>\theta$. Pick $p'\in(\theta,p]$ with $\Lambda(p')<0$. Applying the upper bound of Lemma~\ref{lem:excursion} to $C_r^{p'}\ge C_r^p$ and the lower bound to $C_r^p$ gives
+\[
+  c(r+1)^{-3p/2} J_{p-\theta}(r) \le e^{-r\Lambda(\theta)}\E C_r^p \le C J_{p'-\theta}(r),
+  \qquad J_a(r)=\E_\theta\bigl[e^{-\theta D_r - a(D_r-T_r)}\bigr].
+\]
+Under $\PP_\theta$, the walk is centered with variance $v=\Lambda''(\theta)>0$. Set $N=r^{1/3}$ and $\kappa=\pi^2 v/2$. Dividing $r$ into $m=\lfloor N/A\rfloor$ blocks of length $\sim AN^2$ and applying the functional invariance principle together with the Dirichlet heat kernel on $(0,w)$,
+\[
+  \frac{2}{w}\sum_{k\ge 1} e^{-k^2\kappa A/w^2}\sin(\pi k x/w)\sin(\pi k y/w),
+\]
+shows that the log probability of remaining in a strip of width $wN$ throughout $r$ steps is at most $-(\kappa/w^2+o(1))N$ uniformly in the starting point, and at least $-(\kappa/w^2+o(1))N$ when starting and ending in prescribed interior subintervals. The same upper bound holds across any fixed number of consecutive strips of width $wN$ with arbitrary switching times (discarding the bounded number of blocks containing switches and taking a polynomial union bound).
+
+For the lower bound on $J_a(r)$, fix $w>0$ and $0<\eta<w/4$, and confine the walk to $[-\eta N,(w-\eta)N]$ with endpoint in $((w-2\eta)N,(w-\eta)N)$, so $D_r\le wN$ and $D_r-T_r\le 2\eta N$, yielding $\liminf N^{-1}\log J_a(r)\ge -\theta w - 2a\eta - \kappa/w^2$. For the upper bound, discard $\{D_r>MN\}\cup\{D_r-T_r>MN\}$ at cost at most $2e^{-\min(\theta,a)MN}$. On the remaining paths, the running minimum $L_b=\min_{k\le b}T_k$ stays in $[-MN,0]$. Grouping $D_r/N$ into mesh intervals $[d,d+\eta]$ and partitioning time at changes of $\lfloor -L_b/(\eta N)\rfloor$ (at most $1+M/\eta$ pieces, each confined to a strip of width $(d+2\eta)N$) bounds each group by $\exp[-N(\theta d+\kappa/(d+2\eta)^2+o(1))]$. Sending $M\to\infty$ and $\eta\downarrow 0$ gives
+\[
+  \lim_{r\to\infty}-\frac{1}{N}\log J_a(r) = \inf_{w>0}\Bigl\{\theta w+\frac{\kappa}{w^2}\Bigr\}
+  = \frac{3}{2}(\pi^2 v\theta^2)^{1/3},
+\]
+attained at $w=(2\kappa/\theta)^{1/3}=(\pi^2 v/\theta)^{1/3}$. This proves Theorem~\ref{thm:decay}.
+\end{proof}
+
+\subsection{Transfer to the McCoy--Wu plane at finite lattice spacing}\label{sec:bulk-mccoywu}
+
+Consider the classical Ising model on $\Z^2$ with vertical coupling $J_k$ in column $k$, horizontal coupling $b_k$ between columns $k$ and $k+1$, i.i.d.\ bounded positive pairs $(J_k,b_k)$, and $W_k=2J_k+\log\tanh b_k$. On $n$ columns set $b_0=b_n=0$ and $\tanh a_k=e^{-2J_k}$. Up to a scalar, the symmetric transfer matrix is
+\begin{equation}\label{eq:mw-transfer}
+  \cT = \exp\Bigl(\frac{1}{2}\sum_{k=1}^{n-1} b_k Z_k Z_{k+1}\Bigr)
+        \exp\Bigl(\sum_{k=1}^n a_k X_k\Bigr)
+        \exp\Bigl(\frac{1}{2}\sum_{k=1}^{n-1} b_k Z_k Z_{k+1}\Bigr),
+\end{equation}
+normalized to top eigenvalue $1$ with positive unit eigenvector $\psi$.
+
+\begin{theorem}\label{thm:classical}
+Theorems~\ref{thm:fixed-end}, \ref{thm:freeexp}, \ref{thm:beta}, and~\ref{thm:decay} hold identically for the McCoy--Wu plane~\eqref{eq:intro-plane} with column separation $r$, vertical integer displacement $t$, ordered shift $J_k\mapsto J_k+\mu/2$, and $W_k=2J_k+\log\tanh b_k$.
+\end{theorem}
+
+\begin{proof}
+Let $H(u)=\bigl(\begin{smallmatrix}\cosh u & \sinh u \\ \sinh u & \cosh u\end{smallmatrix}\bigr)$. Conjugation by $\cT$ acts on the Majorana coordinates~\eqref{eq:majorana} by $Q=\cP^T\cP$, where $\cP=VB_0$, with $B_0$ applying $H(b_k)$ to (even $k$, odd $k+1$) and $V$ applying $H(-a_k)$ to (odd $k$, even $k$). Both preserve $S=\operatorname{diag}(I,-I)$. Writing the bottom block row of $\cP$ as $[-D_*,G]$, the matrix $D_*$ is upper bidiagonal with diagonal $h_k=\sinh a_k\cosh b_{k-1}$ and negative superdiagonal $-j_k=-\cosh a_k\sinh b_k$, while $G$ is lower bidiagonal with diagonal $\cosh a_k\cosh b_k$ and subdiagonal $-\sinh a_k\sinh b_{k-1}$ in row $k$. Preservation of $S$ gives
+\[
+  GG^T = I+A \quad (A=D_* D_*^T), \qquad
+  \log(j_k/h_k) = W_k + \log\cosh b_k - \log\cosh b_{k-1}.
+\]
+Hence every walk agrees with sums of $W_k$ up to a bounded telescoping endpoint term (also under reflection). Moreover, $Q$ has odd-odd block $I+2D_*^T D_*$ and even-odd block $-2G^T D_*$. For each singular pair $D_* u_\ell=d_\ell v_\ell$, $D_*^T v_\ell=d_\ell u_\ell$, setting $w_\ell=G^T v_\ell/\sqrt{1+d_\ell^2}$ yields an orthonormal even basis on which $Q$ acts on $\operatorname{span}\{(u_\ell,0),(0,w_\ell)\}$ by $H(-E_\ell)$ with $E_\ell=2\operatorname{arsinh}d_\ell$. Thus the creation operators yield excitation energies $E_\ell$ of $-\log\cT$, and the spin contraction matrix is the orthogonal matrix
+\[
+  U_{\mathrm{cl}} = G^T f(A) D_*, \qquad f(x)=[x(1+x)]^{-1/2}.
+\]
+Sending $a_n\downarrow 0$ fixes column $n$ to a constant sign; at $a_n=0$, the last row of $D_*$ vanishes and $G$ splits off a last entry $1$, so deleting the last row of $D_*$ and last row and column of $G$ gives $A=DD^T$ on $n-1$ rows.
+
+Cutting at column $i$, upper triangularity of $G^T$ isolates the suffix block $G_R$, and the Schur complement of $I+A=GG^T$ gives
+\[
+  G_R G_R^T = I + A_R + K(1)e_R e_R^T,
+\]
+since $h_i^2(1-e_L^T D_L^T(I+D_L D_L^T)^{-1}D_L e_L)=h_i^2 e_L^T(D_L^T D_L+I)^{-1}e_L=K(1)$. By the matrix determinant lemma, $(\det G_R)^2=\det(I+A_R)(1+R(1))$, so the spin minor has absolute determinant
+\[
+  m_i = \det G_R \cdot \det[f(A)]_{RR}\cdot |\det D_R| = \sqrt{1+R(1)}\det B_f,
+  \qquad B_f = f(A_R)^{-1/2}[f(A)]_{RR}f(A_R)^{-1/2}.
+\]
+Using the positive integral representation (via $\omega=\sin u$)
+\[
+  f(x)=\frac{2}{\pi}\int_0^1 \frac{\dd\omega}{\sqrt{1-\omega^2}(x+\omega^2)},
+\]
+the order bounds~\eqref{eq:bulk-order} hold verbatim for $B_f$, and since $f(A_R)^{-1}\le C A_R^{1/2}$ on the bounded spectrum, the trace bounds~\eqref{eq:bulk-trace} and~\eqref{eq:bulk-tail} hold up to constants for $b\le 1/2$ (the tail $\omega\in[1/2,1]$ contributes $O(1)$). For the upper bound, substituting the smaller one-mode function $K(\Omega)\omega^2/(\Omega^2+\omega^2)$ increases $\det B_f$; letting $G'$ be the lower Cholesky factor of $I+A'$ ($A'=D'D'^T$), $G'^T f(A')D'$ is orthogonal and its lower-right minor equals the substituted $\det B_f$ times a factor at least $1$. By cofactors it is bounded by its $(1,1)$ entry, which for $0<\Omega\le 1$ differs by $O(\Omega)$ from the $(1,1)$ entry of the ordinary polar factor of $D'$ (because the first column of $G'$ is $(\sqrt{1+\Omega^2},\,\Omega\sqrt{K(\Omega)}e_R/\sqrt{1+\Omega^2})^T$ within $C\Omega$ of $e_1$, and $\|((I+A')^{-1/2}-I)e_1\|\le\Omega$). Since $R(\Omega)\le C/\Omega^2$, this gives $m_i\le C/\sqrt{1+R(\Omega)}$ for all $0<\Omega\le 1$.
+
+In a free strip, define the even vector $w_R=G_R^T v/\|G_R^T v\|$ (zero-extended on the left to $w$). Because $G_R G_R^T = I+F_R F_R^T + K(1)e_R e_R^T$, $\|G_R^T v\|$ is bounded above and away from zero, and $\xi_i=\gamma((0,w))\psi$ satisfies
+\[
+  \|(-\log\cT)\xi_i\| \le 2\|D_*^T G w\| \le C v_i,
+\]
+using $2\operatorname{arsinh}d/\sqrt{1+d^2}\le 2d$ and $Gw\propto v+K(1)v_i e_R$. The map $G_R$ sends $w_R^\perp$ onto $v^\perp$ with absolute determinant $\det G_R/\|G_R^T v\|$, so the absolute overlap equals $\det B_f$ for the rotated block problem times $\det G_R/(\|G_R^T v\|\sqrt{\det(I+F_R F_R^T)})\ge c>0$. Since $2\operatorname{arsinh}d\asymp d$ on the bounded spectrum, all free-strip, spontaneous-order, and disordered-phase estimates transfer unchanged (with the end-to-end cofactor in Lemma~\ref{lem:excursion} integrating over $[0,\min(1/2,d_1/\sqrt{r+1})]$). This proves Theorem~\ref{thm:classical} and completes Theorem~\ref{thm:A}.
+\end{proof}
+
+\section{Thermal Correlation Lengths, Robin Spectra, and Large Deviations}\label{sec:thermal}
+
+We now prove Theorem~\ref{thm:B}. Consider either the quantum chain~\eqref{eq:intro-chain} at inverse temperature $\beta\ge 3$ or the classical cylinder~\eqref{eq:intro-plane} of integer circumference $\beta\ge 3$, with $H=\log\beta$. Allow the i.i.d.\ coupling law to vary with $\beta$ in a fixed compact positive rectangle so that $H\E W_k\to\alpha\in\R$ and $\Var W_k\to\sigma^2>0$. Write $C_r$ for the full-line free equal-time correlation at distance $r$, and $\ell_{\mathrm{typ}}$, $\ell(p)$, and $\lambda(q)$ as in Theorem~\ref{thm:B}.
+
+\begin{theorem}\label{thm:thermal-rates}
+Both limits $\ell_{\mathrm{typ}}$ and $\ell(p)$ exist at every fixed $\beta$, with $\ell_{\mathrm{typ}}$ almost surely deterministic. As $\beta\to\infty$,
+\begin{align*}
+  H\ell_{\mathrm{typ}} &\longrightarrow \frac{\alpha}{e^{2\alpha/\sigma^2}-1}, \\
+  H^2\ell(p_H) &\longrightarrow \lambda(q) && (Hp_H\to q\in\R), \\
+  H^2\ell(p_H) &\longrightarrow \lambda(\infty) && (Hp_H\to+\infty,\; p_H=O(1)).
+\end{align*}
+At $\alpha=0$, $H\ell_{\mathrm{typ}}\to\sigma^2/2$, $\lambda(q)=\sigma^2 k^2/2$ where $k\in[0,\pi/2)$ solves $k\tan k=q$, and $\lambda(\infty)=\pi^2\sigma^2/8$.
+\end{theorem}
+
+\begin{theorem}\label{thm:thermal-ldp}
+In any joint limit with $H\to\infty$ and $r/H^2\to\infty$, the sequence $(H/r)\log(1/C_r)$ obeys a large-deviation principle with speed $r/H^2$ and good rate function $I(z)=\sup_{q\in\R}\{\lambda(q)-qz\}$; in particular, $I(0)=\lambda(\infty)$.
+\end{theorem}
+
+\subsection{Thermal spin product between constant endpoints}
+
+Work on $n=r+1$ sites $1,\ldots,n$ with upper bidiagonal $D$ having diagonal $d_k$ and superdiagonal $-u_k$, where $(d_k,u_k)=(h_k,j_k)$ in the chain and $(d_k,u_k)=(\sinh a_k\cosh b_{k-1},\cosh a_k\sinh b_k)$ ($\tanh a_k=e^{-2J_k}$, $b_0=b_n=0$) on the cylinder. In both models, uniformly on intervals,
+\begin{equation}\label{eq:therm-ratios}
+  \sum_{k=l}^m \log(u_k/d_k) = \sum_{k=l}^m W_k + O(1).
+\end{equation}
+Constraining both endpoint columns to be constant (setting $h_1=h_n=0$ or $a_1=a_n=0$) zeros the first column and last row of $D$; deleting them yields the $r\times r$ lower bidiagonal matrix $M$ with diagonal $-\widetilde u_k$ and subdiagonal $d_k$ (where $\widetilde u_k=u_k$ except $\widetilde u_1=\sinh b_1$ on the cylinder). Write $s_l(B)$ for the singular values of a matrix $B$, set $\varphi(s)=s$ (chain) or $\varphi(s)=2\operatorname{arsinh}s$ (cylinder), and define
+\[
+  P_\beta(M) = \prod_{l=1}^r \tanh\Bigl(\frac{\beta\varphi(s_l(M))}{2}\Bigr).
+\]
+
+\begin{lemma}\label{lem:therm-pin}
+The thermal correlation between two constant endpoint spins (with free signs) is identically $P_\beta(M)$. There exists a uniform constant $K>0$ such that
+\[
+  e^{-K(1+H)} P_\beta(M) \le C_r \le P_\beta(M).
+\]
+The lower bound holds already on the free interval $[1,n]$, and the upper bound holds also for unequal imaginary times.
+\end{lemma}
+
+\begin{proof}
+Using the Majorana operators~\eqref{eq:majorana} and the orthogonal matrix $O=I$ (chain) or $O=G^T(I+DD^T)^{-1/2}$ (cylinder) from Section~\ref{sec:bulk-mccoywu}, each singular pair $Dx_l=s_l y_l$, $D^T y_l=s_l x_l$ defines canonical annihilation and creation operators $c_l=\gamma((x_l,-Oy_l))/2$ and $c_l^T$ of excitation energy $\varphi(s_l)$. In the normalized thermal trace with weight $e^{-\beta\cH}$ or $\cT^\beta$, commuting $c_l$ or $c_l^T$ past the remaining odd number of generators and cycling through the thermal weight multiplies it by $-e^{-\beta\varphi(s_l)}$ or $-e^{\beta\varphi(s_l)}$ respectively. This yields thermal Wick contractions $\av{c_l c_l^T}=(1+e^{-\beta\varphi(s_l)})^{-1}$, $\av{c_l^T c_l}=1-\av{c_l c_l^T}$, and zero between distinct modes. Hence same-parity contractions of distinct generators vanish, and even-odd contractions form $-U_\beta$ where
+\[
+  U_\beta = O\sum_{l=1}^n y_l x_l^T \tanh\Bigl(\frac{\beta\varphi(s_l)}{2}\Bigr),
+\]
+including zero singular values with arbitrary orthonormal singular bases. Because $Z_1 Z_n$ equals $\prod_{k=1}^{n-1}\gamma_{2k}\gamma_{2k+1}$, its expectation is the absolute determinant of the minor of $U_\beta$ on rows $1,\ldots,n-1$ and columns $2,\ldots,n$.
+
+When both endpoints are constrained constant, the last row of $D$ vanishes and $O$ preserves its orthogonal complement (as $a_n=0$ splits off the last entry of $G$), so the minor equals $P_\beta(M)$. Exterior free extensions do not change this correlation because each exterior partition function given a fixed constant boundary spin is sign-invariant by global flip. Ferromagnetic monotonicity (taking temporal couplings on endpoints to infinity) yields $C_r\le P_\beta(M)$, even at unequal times.
+
+For the lower bound, work on the free interval $[1,n]$ with positive couplings. By cofactors, its end-to-end correlation equals
+\[
+  \prod_{l=1}^n \tanh\Bigl(\frac{\beta\varphi(s_l(D))}{2}\Bigr)\bigl|(U_\beta^{-1})_{1n}\bigr|.
+\]
+Here $U_\beta^{-1}=D^T f_\beta(A)G$ ($A=DD^T$, $G=I$ for the chain), where
+\[
+  f_\beta(x)=
+  \begin{cases}
+    x^{-1/2}\coth(\beta\sqrt{x}/2) = \dfrac{2}{\beta}\displaystyle\sum_{k\in\Z}\frac{1}{x+(2\pi k/\beta)^2}, & \text{chain}, \\[2ex]
+    [x(1+x)]^{-1/2}\coth(\beta\operatorname{arsinh}\sqrt{x}) = \dfrac{1}{\beta}\displaystyle\sum_{k=0}^{\beta-1}\frac{1}{x+\sin^2(\pi k/\beta)}, & \text{cylinder}.
+  \end{cases}
+\]
+The first partial-fraction expansion follows by logarithmic differentiation of $\sinh(\beta\sqrt{x}/2)$, and the second by summing the Fourier series of $(\cosh 2u-\cos t)^{-1}$ over the $\beta$-th roots of unity with $u=\operatorname{arsinh}\sqrt{x}$. Because $(A+cI)^{-1}$ has positive opposite corners for every $c\ge 0$ (by the tridiagonal cofactor formula) and the first row of $D^T$ and last column of $G$ are diagonal, keeping only the $k=0$ term gives
+\[
+  (U_\beta^{-1})_{1n} \ge \frac{c}{\beta}(D^{-1})_{1n}
+  = \frac{c}{\beta}\frac{\prod_{k<n} u_k}{\prod_{k\le n} d_k}.
+\]
+The function $g_\beta(s)=\tanh(\beta\varphi(s)/2)/s$ (extended continuously at $0$) is decreasing and takes values in $[c,C\beta]$ on the bounded singular range. Padding $M$ with the zero first column and last row differs from $D$ by rank at most $2$, so singular-value interlacing implies that $\sum \log g_\beta(s_l(D))$ and $\sum \log g_\beta(s_l(M))$ (plus $\log g_\beta(0)$) differ by $O(1+H)$. Since $\prod s_l(D)=\prod d_k$ and $\prod s_l(M)=\prod \widetilde u_k$ (matching $\prod u_k$ up to a uniform constant), combining these factors proves $C_r\ge e^{-K(1+H)}P_\beta(M)$.
+\end{proof}
+
+\subsection{Exterior-power optimization and doubly reflected walks}
+
+Splitting a bond list into two consecutive sublists alters $M$ relative to the direct sum by bounded rank with a uniformly bounded determinant ratio, so $\log P_\beta(M)$ is additive up to $O(1+H)$ and bounded by $O((1+H)r)$. By independence of disjoint blocks, subadditive/almost-additive block arguments and the strong law of large numbers establish the existence of $\ell_{\mathrm{typ}}$ (almost surely deterministic) and $\ell(p)$ for all $p\in\R$ at every fixed $\beta$, transferred to $C_r$ by Lemma~\ref{lem:therm-pin}.
+
+Set $X_k^{\mathrm{w}}=-W_k$, $S_j=\sum_{k=1}^j X_k^{\mathrm{w}}$ ($S_0=0$), and for $b>0$ define the upward truncated variation
+\[
+  U_b(r) = \max_{0\le l_1<t_1\le\cdots\le l_m<t_m\le r} \sum_{j=1}^m (S_{t_j}-S_{l_j}-b),
+\]
+including the empty sum ($m=0$).
+
+\begin{lemma}\label{lem:therm-opt}
+For every fixed $0<\eta<1$, there exist $c_\eta>0$ and $H_\eta$ such that for all $H\ge H_\eta$,
+\[
+  U_{(1+\eta)H}(r) - K(1+H) \le -\log C_r \le U_{(1-\eta)H}(r) + K(1+H) + r e^{-c_\eta H}.
+\]
+\end{lemma}
+
+\begin{proof}
+The lower triangular inverse $M^{-1}$ has entries
+\[
+  (M^{-1})_{ba} = -\1_{a\le b}\frac{\prod_{a<k\le b} d_k}{\prod_{a\le k\le b}\widetilde u_k},
+\]
+whose nonzero log magnitudes are $S_b-S_{a-1}+O(1)$ by~\eqref{eq:therm-ratios}, and whose factor after $-\1_{a\le b}$ separates into a function of $b$ times a function of $a$. For increasing $m$-tuples $a_1<\cdots<a_m$ and $b_1<\cdots<b_m$, subtracting each preceding row from the bottom up shows that $\det(\1_{a_i\le b_j})_{1\le i,j\le m}$ equals $1$ if and only if
+\[
+  a_1 \le b_1 < a_2 \le b_2 < \cdots < a_m \le b_m,
+\]
+and $0$ otherwise. Thus the largest absolute $m\times m$ minor of $M^{-1}$ has logarithm within $Km$ of $V_m=\max\sum_{j=1}^m(S_{t_j}-S_{l_j})$ over $m$ disjoint intervals. Since the product of the $m$ largest singular values of $M^{-1}$ is the operator norm of $\Lambda^m(M^{-1})$, which lies between the largest $m\times m$ minor and $\binom{r}{m}$ times it (via the Frobenius norm), ordering $s_1(M)\le\cdots\le s_r(M)$ and setting $L_m=-\sum_{l=1}^m \log s_l(M)$ yields
+\[
+  V_m - Km \le L_m \le V_m + Km + \log\binom{r}{m}.
+\]
+Consequently $\sum_{l=1}^r (-\log s_l(M)-b)_+ = \max_{0\le m\le r}(L_m-mb)$, where linear errors $Km$ are absorbed into the threshold $b$ and $\log\binom{r}{m}-\delta H m \le r\log(1+e^{-\delta H})$ for any $\delta>0$. Because $\varphi(s)\asymp s$ uniformly on the bounded singular range,
+\[
+  (-\log s - H - K)_+ \le -\log\tanh\Bigl(\frac{\beta\varphi(s)}{2}\Bigr)
+  \le \bigl(-\log s - (1-\eta/3)H\bigr)_+ + C e^{-c e^{\eta H/6}}
+\]
+(splitting at $\beta s = e^{\eta H/6}$ for the upper bound). Taking $\delta=\eta/3$, increasing $H_\eta$, and applying Lemma~\ref{lem:therm-pin} proves the lemma.
+\end{proof}
+
+Crucially, $U_b(r)$ coincides identically with the upper regulator of the walk doubly reflected in $[0,b]$. Define $Y_0=0$ and for $j\ge 1$,
+\[
+  V_j' = Y_{j-1} + X_j^{\mathrm{w}}, \qquad
+  Y_j = \min(b,\max(0,V_j')), \qquad
+  \Delta U_j = (V_j'-b)_+, \qquad
+  \Delta L_j = (-V_j')_+.
+\]
+Let $A_j=U_b(j)$ be the optimal value after $j$ steps, and let $B_j$ be the best value with a final open interval ending at $j$ (charged $b$ only upon closing, allowing length $0$). Then $A_j=\max(A_{j-1},B_{j-1}+X_j^{\mathrm{w}}-b)$ and $B_j=\max(A_j,B_{j-1}+X_j^{\mathrm{w}})$ with $A_0=B_0=0$. By induction, $B_j-A_j=Y_j$ and $A_j-A_{j-1}=\Delta U_j$, so $U_b(r)=\sum_{j=1}^r \Delta U_j$. Moreover, concatenating intervals and splitting at most one crossing interval at a cut gives the block sandwich
+\begin{equation}\label{eq:therm-blocks}
+  U_b(r_1)+U_b^{\mathrm{fresh}}(r_2) \le U_b(r_1+r_2) \le U_b(r_1)+U_b^{\mathrm{fresh}}(r_2)+b.
+\end{equation}
+
+\subsection{Doubly reflected Brownian motion and Robin eigenvalues}
+
+Fix $h>0$, set $b=hH$ and $m=\lfloor TH^2\rfloor$. By the triangular-array invariance principle for uniformly bounded i.i.d.\ increments, $S_{\lfloor H^2 t\rfloor}/H$ (linearly interpolated) converges in distribution on $C[0,T]$ to $B(t)=\sigma W(t)-\alpha t$. Let $Y=B+L-U$ be the Skorokhod double reflection of $B$ into $[0,h]$ starting at $0$, where $L,U$ are continuous nondecreasing regulators increasing only on $\{Y=0\}$ and $\{Y=h\}$ respectively. Constructing $Y$ sequentially by alternating one-sided reflections (only finitely many traversals of oscillation $\ge h$ occur on $[0,T]$) shows that $U(T)$ equals the continuum upward truncated variation of $B$ at threshold $h$, which is continuous in the uniform topology on $C[0,T]$ (for a sufficiently small perturbation, every positive-contribution interval requires oscillation $\ge h/2$, bounding the number of intervals uniformly). Since linear interpolation gives the discrete updates identically,
+\begin{equation}\label{eq:therm-conv}
+  U_{hH}(m)/H \Longrightarrow U(T) \qquad (H\to\infty).
+\end{equation}
+Furthermore, squaring $Y_j=Y_{j-1}+X_j^{\mathrm{w}}+\Delta L_j-\Delta U_j$ and using $Y_j\Delta U_j=b\Delta U_j$, $Y_j\Delta L_j=0$, and dropping the nonnegative terms $Y_m^2$ and $\sum (\Delta U_j)^2+(\Delta L_j)^2$ gives
+\[
+  2hH U_{hH}(m) \le 2\sum_{j=1}^m Y_{j-1} X_j^{\mathrm{w}} + \sum_{j=1}^m (X_j^{\mathrm{w}})^2.
+\]
+Dividing by $H^2$, the quadratic sum and drift term are uniformly bounded for fixed $h,T$, while the centered martingale sum has increments bounded by $C_h/H$, so the conditional Hoeffding bound guarantees uniform boundedness of all fixed exponential moments of $U_{hH}(m)/H$. Thus~\eqref{eq:therm-conv} holds with convergence of means and all fixed exponential moments.
+
+Let $\lambda_h(q)$ be the lowest eigenvalue of $-\cL f=-\frac{1}{2}\sigma^2 f''+\alpha f'$ on $[0,h]$ with $f'(0)=0$ and $f'(h)+qf(h)=0$ ($f(h)=0$ at $q=\infty$). With weight $\rho(x)=e^{-2\alpha x/\sigma^2}$, the Rayleigh quotient is
+\[
+  \lambda_h(q)=\frac{\sigma^2}{2}\inf_{f\ne 0}\frac{\int_0^h (f')^2\rho\,\dd x + q f(h)^2\rho(h)}{\int_0^h f^2\rho\,\dd x}
+\]
+over $H^1[0,h]$ (with $f(h)=0$ and no boundary term at $q=\infty$). By the one-dimensional trace inequality $|f(h)|^2\le \delta\int_0^h (f')^2 + C_\delta\int_0^h f^2$, minimizing sequences are precompact in $C[0,h]$ for every $q\in\R$. The minimizer is strictly positive on $[0,h]$ for finite $q$, unique up to scale (by the initial-value problem with $f'(0)=0$), continuous in $h>0$ by rescaling, and differentiable in $q\in\R$ (comparing minimizers at nearby $q$ as trial functions), with $\lambda_h(q)\uparrow\lambda_h(\infty)$ as $q\to+\infty$.
+
+For finite $q$ and the positive eigenfunction $f$, It\^o's formula applied to $M_t=e^{\lambda_h(q)t-qU(t)}f(Y(t))$ has zero drift and vanishing boundary terms (the upper reflection coefficient is $-f'(h)-qf(h)=0$ and the lower is $f'(0)=0$). Boundedness of $f,f'$ and the uniform exponential moment bounds make $M_t$ a true martingale; since $0<\min f\le f(Y(t))\le \max f<\infty$,
+\begin{equation}\label{eq:therm-robin}
+  -\lim_{T\to\infty}\frac{1}{T}\log\E e^{-qU(T)} = \lambda_h(q).
+\end{equation}
+For the mean rate, solving $\cL g=c_h$ with $g'(0)=0$ and $g'(h)=1$ via $(\rho g')'=2c_h\rho/\sigma^2$ yields
+\[
+  c_h = \frac{\sigma^2\rho(h)}{2\int_0^h \rho(x)\,\dd x} = \frac{\alpha}{e^{2\alpha h/\sigma^2}-1}
+\]
+(continuously $\sigma^2/(2h)$ at $\alpha=0$), and It\^o's formula on $g(Y(t))$ gives $\E U(T)=c_h T+O(1)$.
+
+For $q=\infty$, fix $0<\epsilon<h$. Starting at $\epsilon$ with only lower reflection at $0$, the probability that $Y$ remains strictly below $h$ through time $T$ and ends below $\epsilon$ is at least
+\begin{equation}\label{eq:therm-zerohit}
+  c_\epsilon e^{-\lambda_h(\infty)T}
+\end{equation}
+for all sufficiently large $T$. Indeed, the killed diffusion has generator $\cL$ with Neumann condition at $0$ and Dirichlet condition at $h$. Testing against a smooth nonnegative function bounded by $1$ supported in $(0,\epsilon)$ with positive integral, the Sturm--Liouville expansion in $L^2(\rho\,\dd x)$ has a strictly positive first-eigenfunction coefficient and a strictly faster decay rate on the orthogonal complement; reserving one unit of heat time converts $L^2$ decay on the orthogonal complement into $H^1\hookrightarrow C[0,h]$ pointwise control, proving~\eqref{eq:therm-zerohit}.
+
+\subsection{Proof of Theorems~\ref{thm:thermal-rates} and~\ref{thm:thermal-ldp}}
+
+First replace $-\log C_r$ by $U_{hH}(r)$ for fixed $h>0$. By~\eqref{eq:therm-blocks} on blocks of length $m=\lfloor TH^2\rfloor$, the limiting mean per step multiplied by $H$ differs from $(H/m)\E U_{hH}(m)$ by at most $hH^2/m$, which converges as $H\to\infty$ and then $T\to\infty$ to $c_h$ by~\eqref{eq:therm-conv}.
+
+For $H p_H\to q\in\R$, set $F_r=-\log\E\exp[-p_H U_{hH}(r)]$. Independence and~\eqref{eq:therm-blocks} give $|F_{r+s}-F_r-F_s|\le |p_H|hH$. Hence both the fixed-$H$ limit $\lim_{r\to\infty}H^2 F_r/r$ and any joint limit with $r/H^2\to\infty$ differ from $H^2 F_m/m$ by $O(1/T)+o(1)$ (the final remainder block has bounded $|F|$ by uniform exponential moments). Sending $H\to\infty$ via~\eqref{eq:therm-conv} and then $T\to\infty$ via~\eqref{eq:therm-robin} gives $\lambda_h(q)$.
+
+If $Hp_H\to+\infty$ with $p_H=O(1)$, monotonicity in $p$ yields $\liminf \ge \lambda_h(q)$ for every finite $q>0$, hence $\ge\lambda_h(\infty)$. Conversely, convergence of one-sided reflected walks gives probability at least $(c_\epsilon/2)e^{-\lambda_h(\infty)T}$ on an $m$-block for the open zero-upper-regulation event of~\eqref{eq:therm-zerohit} started at $\epsilon H$. By monotonicity of the one-sided recursion, every starting height in $[0,\epsilon H]$ satisfies the same event on those increments. Concatenating independent $m$-blocks (plus one extra block covering any remainder) yields $U_{hH}(r)=0$ with log probability at least $-(\lambda_h(\infty)+O(1/T))r/H^2$; sending $r\to\infty$, $H\to\infty$, and $T\to\infty$ proves $\limsup \le \lambda_h(\infty)$.
+
+Applying Lemma~\ref{lem:therm-opt} with $h=1\pm\eta$ (for negative $p_H$ reversing the inequalities), noting that the linear error $r e^{-c_\eta H}$ multiplied by $H$ or $H^2|p_H|$ vanishes and endpoint errors vanish in the thermodynamic and joint limits, and letting $\eta\downarrow 0$ by continuity of $c_h$ and $\lambda_h(q)$ in $h$ proves Theorem~\ref{thm:thermal-rates}. At $\alpha=0$, $f(x)=\cos(kx)$ gives $\lambda(q)=\sigma^2 k^2/2$ with $k\tan k=q$ and $\lambda(\infty)=\pi^2\sigma^2/8$.
+
+Finally, in any joint limit $H\to\infty$, $r/H^2\to\infty$, the scaled cumulant generating function of $(H/r)\log(1/C_r)$ at every $s\in\R$ exists and equals
+\[
+  \lim\frac{H^2}{r}\log\E C_r^{-s/H} = -\lambda(-s),
+\]
+which is finite and differentiable for all $s\in\R$. By the G\"artner--Ellis theorem~\cite{dz}, $(H/r)\log(1/C_r)$ obeys the large-deviation principle with speed $r/H^2$ and good rate function $I(z)=\sup_{s\in\R}\{sz+\lambda(-s)\}=\sup_{q\in\R}\{\lambda(q)-qz\}$, with $I(0)=\sup_{q\in\R}\lambda(q)=\lambda(\infty)$. This proves Theorem~\ref{thm:thermal-ldp} and completes Theorem~\ref{thm:B}. \qed
+
+\section{Ground-State Entanglement Entropy and Brownian Range Crossings}\label{sec:entropy}
+
+In this section we prove Theorem~\ref{thm:C} for the critical random transverse-field Ising chain~\eqref{eq:intro-chain}, where i.i.d.\ pairs $(h_k,j_k)$ lie in a compact positive rectangle with $\E\log(h_k/j_k)=0$ and $\Var\log(h_k/j_k)=\sigma^2>0$.
+
+\begin{theorem}\label{thm:ent-one}
+Fix $0<\epsilon<1/2$ and $\epsilon n\le m\le (1-\epsilon)n$. For $I=[1,m]$ in the free chain on $[1,n]$ and every fixed $\frac{1}{2}\le\alpha<\infty$,
+\[
+  \E S_\alpha(I)=\frac{\log 2}{12}\log n + O(1),
+  \qquad
+  \frac{S_\alpha(I)-\frac{\log 2}{12}\log n}{(\log 2)\sqrt{(7/216)\log n}}
+  \ \Longrightarrow\ \mathcal{N}(0,1),
+\]
+and all fixed orders $\alpha\in[\frac{1}{2},\infty)$ differ by $O(1)$ in $L^1$ uniformly in $n$ and $m$.
+\end{theorem}
+
+\begin{theorem}\label{thm:ent-two}
+In the full-line ground state (limit of increasing free chains), for an interval $I$ of length $n$ and every fixed $\frac{1}{2}\le\alpha<\infty$,
+\[
+  \E S_\alpha(I)=\frac{\log 2}{6}\log n + O(1),
+  \qquad
+  \frac{S_\alpha(I)-\frac{\log 2}{6}\log n}{(\log 2)\sqrt{(7/108)\log n}}
+  \ \Longrightarrow\ \mathcal{N}(0,1),
+\]
+with $O(1)$ mean absolute differences between fixed orders $\alpha\in[\frac{1}{2},\infty)$.
+\end{theorem}
+
+\subsection{Reduction to trace and Hilbert--Schmidt norms of a cut}
+
+Let $D$ be the $n\times n$ upper bidiagonal matrix with diagonal $h_k$ and superdiagonal $-j_k$, let $U=(DD^T)^{-1/2}D$ be its orthogonal polar factor, and set $C=U_{I,I^c}$. Write $\|\cdot\|_1$ and $\|\cdot\|_2$ for the trace and Hilbert--Schmidt norms. We claim that for every fixed $\frac{1}{2}\le\alpha<\infty$,
+\begin{equation}\label{eq:ent-sandwich}
+  \bigl|S_\alpha(I)-(\log 2)\|C\|_2^2\bigr| \le K_\alpha\bigl(\|C\|_1 - \|C\|_2^2\bigr).
+\end{equation}
+Indeed, for a contiguous interval $I$, the Majorana generators starting their Jordan--Wigner strings at the left endpoint of $I$ generate the same even subalgebra, and odd products have zero expectation by global flip. Applying real orthogonal transformations on the odd and even subspaces of $I$ brings the contraction submatrix $U_{I,I}$ to diagonal form with singular values $t_l\in[0,1]$. Writing $P_l$ for the product of the $l$-th paired odd and even generators, the $P_l$ are commuting symmetric involutions and
+\[
+  \rho_I = 2^{-|I|}\prod_{l=1}^{|I|}(I_{\mathrm{id}}+t_l P_l),
+\]
+because products of distinct Majorana generators form an orthogonal trace basis and this density matrix matches all Wick expectations. Hence $\rho_I$ has eigenvalues $\prod_l (1\pm t_l)/2$. By orthogonality of $U$, the singular values $s_l$ of $C=U_{I,I^c}$ (zero-padded to $|I|$) satisfy $t_l^2=1-s_l^2$, so
+\[
+  S_\alpha(I) = \sum_{l=1}^{|I|} h_\alpha\Bigl(\frac{1+\sqrt{1-s_l^2}}{2}\Bigr),
+\]
+where $h_\alpha(p)=(1-\alpha)^{-1}\log(p^\alpha+(1-p)^\alpha)$ is the binary R\'enyi entropy (and $h_1(p)=-p\log p-(1-p)\log(1-p)$). As $s\downarrow 0$, $1-\sqrt{1-s^2}=O(s^2)$, so $h_\alpha((1+\sqrt{1-s^2})/2)=O_\alpha(s^{2\alpha}\wedge s)=O_\alpha(s)$ for $\alpha\ge 1/2$ (with $O(s^2\log(1/s))=O(s)$ at $\alpha=1$); as $s\uparrow 1$, $h_\alpha=\log 2 + O_\alpha(1-s^2)$ for every finite $\alpha$. Since $s-s^2=s(1-s)$ vanishes linearly at both $0$ and $1$, subtracting $(\log 2)s^2$ proves $|h_\alpha((1+\sqrt{1-s^2})/2)-(\log 2)s^2|\le K_\alpha(s-s^2)$ on $[0,1]$ by continuity, yielding~\eqref{eq:ent-sandwich}.
+
+\subsection{Integral of rank-one operators and boundary responses}
+
+Cut the chain at bond $j=j_m$ and detach the left and right halves. In even-then-odd order write $K=\bigl(\begin{smallmatrix}0 & D \\ D^T & 0\end{smallmatrix}\bigr)$, let $K_1,K_2$ be the detached left and right matrices, and let $e_1,e_2$ be the coupled coordinates (last even on the left, first odd on the right), so the rejoining perturbation is $-j(e_1 e_2^T+e_2 e_1^T)$. For $\omega=e^{-\Gamma}$ ($\Gamma\in\R$) and $a\in\{1,2\}$, define
+\[
+  F_a=(K_a^2+\omega^2 I)^{-1}, \qquad
+  r_a=e_a^T F_a e_a, \qquad
+  \ell_a=\log(\omega r_a), \qquad
+  v_a^+=\frac{\omega F_a e_a}{\sqrt{r_a}}, \qquad
+  v_a^-=\frac{K_a F_a e_a}{\sqrt{r_a}},
+\]
+and set $u(\Gamma)=\log j+\frac{1}{2}(\ell_1(\Gamma)+\ell_2(\Gamma))$ and $w(u)=(\pi\cosh u)^{-1}$ (so $\int_{\R}w(u)\,\dd u=1$). Using $\operatorname{sign}K=\frac{2}{\pi}\int_0^\infty \operatorname{Re}(K-i\omega I)^{-1}\,\dd\omega$ and block inversion for the rank-two perturbation on detached resolvents $G_a=(K_a+i\omega I)F_a$ (which satisfy $e_a^T G_a e_a=i\omega r_a$), the off-diagonal resolvent is $j G_1 e_1 e_2^T G_2/(1+j^2\omega^2 r_1 r_2)$. Extracting the two real parity blocks (suppressing zero parity coordinates) gives
+\begin{align}
+  -U_{[1,m],[m+1,n]} &= \int_{\R} w(u)\, v_1^+(v_2^+)^T\,\dd\Gamma, \label{eq:ent-direct} \\
+  U_{[m+1,n],[1,m]}^T &= \int_{\R} w(u)\, v_1^-(v_2^-)^T\,\dd\Gamma. \label{eq:ent-reverse}
+\end{align}
+Differentiating in $\Gamma$ gives $r_a'=2\omega^2 e_a^T F_a^2 e_a$, whence
+\[
+  |\ell_a'|\le 1, \qquad \|v_a^\pm\|^2 = \frac{1\pm\ell_a'}{2}.
+\]
+By the spectral theorem, $\av{v_a^\pm(\Gamma),v_a^\pm(\Gamma')}\ge 0$ for all $\Gamma,\Gamma'$. Moreover, for $\Gamma'\le\Gamma$, since $\omega^2 F_a$ is decreasing in $\Gamma$ and commutes across scales, replacing $\omega'^2 F_a(\Gamma')$ by $\omega^2 F_a(\Gamma)$ in the numerator and tracking the log derivative $(\ell_a'-1)/2$ of $\sqrt{\omega^2 r_a}$ yields
+\begin{equation}\label{eq:ent-gram}
+  \av{v_a^+(\Gamma),v_a^+(\Gamma')} \ge \frac{1+\ell_a'(\Gamma)}{2}\exp\Bigl[-\frac{1}{2}\int_{\Gamma'}^\Gamma (1-\ell_a')\,\dd t\Bigr],
+\end{equation}
+and analogously for $v_a^-$ with $(1-\ell_a'(\Gamma'))/2$ and $\int_{\Gamma'}^\Gamma (1+\ell_a')\,\dd t$.
+
+On each half-chain of $p$ sites, read outward increments $\log(h_k/j_k)$ to form the independent nominal walks $S_0=0,\ldots,S_{p-1}$ (on the left, actual increments use $h_{k+1}$ instead of $h_k$, a bounded telescoping change). Define the range functional $A(S,\Gamma)=\Gamma+L_T=\min_{0\le t\le p-1}\max(M_t,\Gamma+S_t)$, which is $1$-Lipschitz in uniform path norm. By the variational formula of Lemma~\ref{lem:green} (now with terminal pin $f_{p}=0$ on both detached sides),
+\begin{equation}\label{eq:ent-walk}
+  \bigl|\ell_a(\Gamma)-(\Gamma-2A(S,\Gamma))\bigr| \le K + \log p,
+\end{equation}
+with $p$ replaceable by $k+1$ if range $\Gamma$ is attained within $k$ steps.
+
+Couple each infinite walk independently via KMT~\cite{kmt} to a Brownian motion $B_a$ of variance rate $\sigma^2$ (with simultaneous uniform error $\le C_K\log L$ on the first $\lceil L^4\rceil$ steps outside probability $O(L^{-K})$), restrict to $p-1$ steps, and put
+\[
+  x_a(\Gamma)=\Gamma-2A(B_a,\Gamma), \qquad y(\Gamma)=\frac{x_1(\Gamma)+x_2(\Gamma)}{2}.
+\]
+On each dyadic interval $J=[L,2L]$ ($L=2^k\ge 2$), since an infinite Brownian motion attains range $3L$ within $\lceil L^4\rceil$ steps outside probability $O(e^{-cL^2})$,~\eqref{eq:ent-walk} and the $1$-Lipschitz property give
+\begin{equation}\label{eq:ent-approx}
+  \sup_J |\ell_a - x_a| \le C_K\log L \qquad \text{except with probability } O(L^{-K}),
+\end{equation}
+using an event $\cG_a$ measurable solely in side $a$. For an infinite Brownian motion, $A(B_a,\Gamma)$ is uniform on $[0,\Gamma]$; on a finite horizon $p-1$, on no hit $A(B_a,\Gamma)=\Gamma+L_{p-1}$, whose density is $O((p-1)^{-1/2})$. Hence the density of $x_a(\Gamma)$ is bounded by
+\begin{equation}\label{eq:ent-density}
+  C\bigl(\Gamma^{-1}+(p-1)^{-1/2}\bigr).
+\end{equation}
+As in Section~\ref{sec:bulk-fixed}, $x_a(\Gamma)$ is piecewise affine with slopes $\pm 1$, switching orientation as a rate-$1$ Poisson process in $\log\Gamma$ until horizon truncation (after which $x_a'=-1$ permanently); thus its number of affine pieces $N_a$ on $J=[L,2L]$ is stochastically dominated by $2+\operatorname{Pois}(\log 2)$.
+
+\subsection{Opposite-path band localization and the renewal clock}
+
+Assume both side lengths lie in $[\epsilon n,n]$, and let $N_+$ count the upward zero-crossings of $y$ on $[2,\infty)$.
+
+\begin{lemma}\label{lem:ent-count}
+Under the independent KMT couplings on the two sides,
+\[
+  \E\bigl|\|C\|_1 - N_+\bigr| + \E\bigl|\|C\|_2^2 - N_+\bigr| \le C_\epsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+The contribution of $\Gamma\le 2$ is uniformly bounded because $w(u)\le C e^\Gamma$ there (as $r_a\le\omega^{-2}$ and $\|v_a^+\|\le 1$). We bound each dyadic interval $J=[L,2L]$ ($D=\log L$) by a summable series. For $L>\sqrt{n}\log L$, except with probability $Ce^{-c(\log L)^2}$, both Brownian suprema up to their horizons are at most $L/8$, forcing $y\le -3L/4$ on $J$ and making both the trace norm exponentially small in $L$ and the crossing count zero; exceptional events cost at most $CL$ in trace norm and $O(1)$ in $L^2$ for the count, hence are summable.
+
+Assume now $L\le\sqrt{n}\log L$, so~\eqref{eq:ent-density} is bounded by $C_\epsilon D/L$. Take $K=12$ in~\eqref{eq:ent-approx}. On $\cG_1\cap\cG_2$, $|u-y|\le c_0 D$. Define the logarithmic band $\cB=\{\Gamma\in J: |y(\Gamma)|\le d\}$ with $d=(c_0+10)D$; outside $\cB$, $w(u)\le C L^{-10}$. Put $\delta_a=1-x_a'\ell_a'\ge 0$ at differentiability points. Integrating over each affine piece of $x_a$ and using~\eqref{eq:ent-approx} at its endpoints yields
+\[
+  \1_{\cG_a}\int_J \delta_a\,\dd\Gamma \le C D N_a.
+\]
+Conditioned on side $a$, at any fixed $\Gamma\in J$ the event $\{\Gamma\in\cB\}$ requires $x_{3-a}(\Gamma)$ to lie in an interval of length $4d=O(D)$, which has probability at most $C_\epsilon D^2/L$ by~\eqref{eq:ent-density}. Integrating over $\Gamma\in J$ and applying Tonelli's theorem and Cauchy--Schwarz (with $\E|\cB|\le L\cdot C_\epsilon D^2/L = C_\epsilon D^2$) yields
+\begin{equation}\label{eq:ent-small}
+  \E\Bigl[\1_{\cG_a}\int_{\cB}\delta_a\,\dd\Gamma\Bigr] \le C_\epsilon\frac{D^3}{L},
+  \qquad
+  \E\Bigl[\1_{\cG_a}\int_{\cB}\sqrt{\delta_a}\,\dd\Gamma\Bigr] \le C_\epsilon\frac{D^{5/2}}{\sqrt{L}}.
+\end{equation}
+By the same conditioning, the expected number of affine subdivision endpoints (including dyadic endpoints) falling inside $\cB$ is at most $C_\epsilon D^2/L$.
+
+For the trace upper bound, integrate $\|v_1^+\|\,\|v_2^+\| w(u)$ in~\eqref{eq:ent-direct}. On pieces where $y'\ne 1$, at least one side has $x_a'=-1$, so $\|v_a^+\|=\sqrt{\delta_a/2}$, and the band integral is controlled by the second bound of~\eqref{eq:ent-small}. On a piece $[a,b]$ with $y'=1$, bound $\|v_a^+\|\le 1$ and let $F'=w$, $F(-\infty)=0$; then $u'=\frac{1}{2}(\ell_1'+\ell_2')=1-\frac{1}{2}(\delta_1+\delta_2)$ gives
+\[
+  \int_a^b w(u)\,\dd\Gamma = F(u(b))-F(u(a)) + \frac{1}{2}\int_a^b w(u)(\delta_1+\delta_2)\,\dd\Gamma.
+\]
+Unless an endpoint lies in $\cB$, $F(u(b))-F(u(a))$ exceeds the upward-crossing indicator by at most $O(L^{-10})$, while the integral error is bounded by~\eqref{eq:ent-small} inside $\cB$ and $O(L^{-10})$ outside. Summing over $L$ bounds $\E(\|C\|_1-N_+)_+$ by $C_\epsilon$.
+
+For the Hilbert--Schmidt lower bound, square~\eqref{eq:ent-direct} in $\av{\cdot,\cdot}_{\mathrm{HS}}$. All cross terms are nonnegative by the Gram property. For each upward crossing whose piece endpoints lie outside $\cB$, restrict the double integral to the disjoint subinterval $J_*=\{\Gamma\in[a,b]: |y(\Gamma)|\le d\}$ of length $2d$, where $\int_{J_*}w(u)\,\dd\Gamma \ge \int_{J_*}w(u)u'\,\dd\Gamma \ge 1-CL^{-10}$. By~\eqref{eq:ent-gram}, the deficit of each Gram factor $\av{v_a^+(\Gamma),v_a^+(\Gamma')}$ from $1$ is at most $\frac{1}{2}\delta_a(\Gamma\vee\Gamma')+\frac{1}{2}\int_{J_*}\delta_a$, so inserting both Gram factors costs at most $C(1+d)^2\int_{J_*}(\delta_1+\delta_2)\,\dd\Gamma$. Summing over disjoint $J_*$ and applying~\eqref{eq:ent-small} gives a summable error, bounding $\E(N_+-\|C\|_2^2)_+\le C_\epsilon$. Since $\|C\|_2^2\le\|C\|_1$ (all singular values lie in $[0,1]$), this proves the lemma.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:ent-one}.} Extend both Brownian motions indefinitely. Up to the lesser final range $R_*$, the finite and extended upward crossings coincide; beyond $R_*$, the finite $y$ has slope $\le 0$ and no further upward crossings occur. Since $R_*/\sqrt{n}$ has an upper Gaussian tail and lower tail $Ce^{-c/a^2}$ (by independent blocks of length $a^2 n$), and crossings per unit interval of $\log\Gamma$ have bounded second moment, Cauchy--Schwarz across unit log-range intervals outward from $\log\sqrt{n}$ shows that replacing $R_*$ by $\sqrt{n}$ alters $N_+$ by $O(1)$ in $L^1$.
+
+For the extended paths set $\tau=\log(\Gamma/2)$, $z=y/\Gamma$, and $s=y'\in\{-1,0,+1\}$. Then $\dd z/\dd\tau=s-z$ and $s$ is the continuous-time Markov chain of Section~\ref{sec:bulk-fixed} with rates $q_{\pm,0}=2$, $q_{0,\pm}=1$. Upward crossings occur at $(z,s)=(0,+1)$ and alternate with downward crossings at $(0,-1)$; by the strong Markov property and symmetry, successive spacings $T_1,T_2,\ldots$ between crossings are i.i.d.\ with exponential tails. To compute the Laplace transform of one spacing $T$ from $(0,+1)$ to the first return to $z=0$ (in state $-1$), set for $q\ge 0$:
+\begin{align*}
+  f_+(z)&=(1+z)^{-q}, \\
+  f_0(z)&=(1+z)^{-q-1}(1+q+z), \\
+  f_-(z)&=(1+z)^{-q-2}\bigl(1+3q+q^2+2(1+q)z+z^2\bigr).
+\end{align*}
+Direct differentiation verifies $(s-z)f_s'+\sum_{r\ne s}q_{sr}(f_r-f_s)=q f_s$ identically (note that substituting $q=-\nu$ recovers~\eqref{eq:persistence-eigen} with $1+3q+q^2=0$). Thus $e^{-q(\tau\wedge T)}f_{s(\tau\wedge T)}(z(\tau\wedge T))$ is a bounded martingale, and equating expectations at $0$ and $T$ gives $1=f_+(0)=(q^2+3q+1)\E e^{-qT}$, i.e.,
+\begin{equation}\label{eq:ent-laplace}
+  \E e^{-qT} = \frac{1}{q^2+3q+1}, \qquad \E T = 3, \qquad \Var T = 7.
+\end{equation}
+In particular $T$ is the sum of two independent exponentials of rates $(3\pm\sqrt{5})/2$. By memorylessness of these two exponential stages and Wald's identity, the total crossing count up to log-range $t=\log(\sqrt{n}/2)=\frac{1}{2}\log n+O(1)$ has mean $t/3+O(1)$ and satisfies a Gaussian CLT with variance $(\Var T/(\E T)^3)t=(7/27)t$. Since $N_+$ equals half the total crossing count up to $\pm 1$, we obtain
+\[
+  \E N_+ = \frac{1}{12}\log n + O(1), \qquad
+  \frac{N_+ - \frac{1}{12}\log n}{\sqrt{(7/216)\log n}} \Longrightarrow \mathcal{N}(0,1).
+\]
+Combining this with Lemma~\ref{lem:ent-count} and~\eqref{eq:ent-sandwich} proves Theorem~\ref{thm:ent-one}. \qed
+
+\subsection{Bulk intervals in the full line (Proof of Theorem~\ref{thm:ent-two})}
+
+Almost surely, the bounded whole-line and half-line matrices $K$ have no zero eigenvectors (a zero eigenvector obeys a first-order recursion whose log magnitude is a centered nondegenerate walk, which oscillates a.s.). Consequently, finite-section signs $\operatorname{sign}K_L$ converge strongly on the whole line, finite-interval reduced states converge by Wick moments, and~\eqref{eq:ent-sandwich} holds with $U$ the even-odd block of the whole-line sign.
+
+For a bulk interval $I$ of length $n$, the block of $U_{I,I^c}$ across the right cut is~\eqref{eq:ent-direct} with the inner vector $v_1^+$ projected onto the first $n$ sites outward from the cut; across the left cut it is~\eqref{eq:ent-reverse} with the inner vector projected onto its first $n$ sites. Since the two squared Hilbert--Schmidt norms add and the trace norm is subadditive, it suffices to analyze each projected cut separately (writing $\sigma_0=\pm$ and $P$ for the projection onto the $n$-site prefix).
+
+\emph{Spatial localization on one side.} Indexing $k\ge 0$ outward from the cut, in coordinates $u_{*,k}=(F_a e_a)_k=e^{S_k}f_k$ the resolvent equation describes a resistor network with shunts $g_k=\omega^2 e^{2S_k}$ and link conductances $c_k=d_k^2 e^{2S_k}$ fed by unit current at $0$. Thus $f_k$ is nonnegative and nonincreasing with $f_0=r_a$ and outgoing currents $c_k(f_k-f_{k+1})\in[0,1]$, so $v_a^\pm$ have entrywise fixed sign (preserving nonnegativity of Gram products after projection) and
+\begin{equation}\label{eq:ent-site}
+  |v_{a,k}^+|\le e^{S_k}\sqrt{\omega^2 r_a}, \qquad
+  |v_{a,k}^-|\le C e^{-S_k}/\sqrt{r_a}.
+\end{equation}
+Let $r_{\mathrm{pin}}$ be the diagonal resolvent on the $n$-site prefix with the last link pinned to $0$, and let $\mathcal{R}_n=\max_{k<n}S_k-\min_{k<n}S_k$. Completing the square in the variational energy gives $\|(1-P)v_a^\pm\|^2\le (r_a-r_{\mathrm{pin}})/r_a$. In the admittance recursion $Y_k=g_k+(c_k^{-1}+Y_{k+1}^{-1})^{-1}$ ($r_a=Y_0^{-1}$, $Y_n^{\mathrm{pin}}=\infty$), both admittance and resistance updates are $1$-Lipschitz and preserve multiplicative upper bounds on ratios. Comparing the difference at a minimum (bounded by $c_k$) divided by the shunt $g_j$ at an earlier maximum—or in reverse order, comparing resistance difference $1/g_j$ at the maximum against link resistance $1/c_k$ at the earlier minimum—yields
+\begin{equation}\label{eq:ent-spatial}
+  \|(1-P)v_a^\pm\|^2 \le \frac{r_a-r_{\mathrm{pin}}}{r_a} \le C\exp\bigl[-2(\mathcal{R}_n-\Gamma)\bigr].
+\end{equation}
+
+\emph{Keeping exactly the relevant crossings.} Let $L_*$ be the largest dyadic integer $\le\sqrt{n}$, and count crossings of $y$ on $[2,L_*]$ (upward for $\sigma_0=+$, downward for $\sigma_0=-$). On dyadic $L<L_*$, the trace upper bound of Lemma~\ref{lem:ent-count} applies unchanged (replacing $(u,y,\ell_a,x_a)$ by their negatives when $\sigma_0=-$). For the Hilbert--Schmidt lower bound, if $\mathcal{R}_n\ge 3L$ then~\eqref{eq:ent-spatial} alters each projected Gram factor by at most $Ce^{-2L}$, which is summable; if $\mathcal{R}_n<3L$ (probability $\le Ce^{-cn/L^2}$), dropping that interval loses at most $Ce^{-c'n/L^2}$ in expected count by Cauchy--Schwarz, also summable. For $L\ge L_*$, we need only the trace upper bound. Put $D_n=\max_{k<n}|S_k|$ and $Z(\Gamma)=A(\Gamma)$ ($\sigma_0=+$) or $\Gamma-A(\Gamma)$ ($\sigma_0=-$). By~\eqref{eq:ent-site} and~\eqref{eq:ent-approx}, on $[L,2L]$,
+\[
+  \|P v_a^{\sigma_0}\| \le C\sqrt{n}\exp\bigl(D_n + C'\log L - Z(\Gamma)\bigr).
+\]
+Outside $\{Z(L)\le D_n+C''\log L\}$, the projected trace integral is at most $CL^{-3}$. Splitting at $D_n=(L\sqrt{n})^{1/2}$ bounds the probability of this exceptional event by $C((\sqrt{n}/L)^{1/2}+(\log L)/L+e^{-cL/\sqrt{n}})$ via the uniform law of $Z(L)$ and the exponential maximal inequality; Cauchy--Schwarz against the unprojected crossing bound sums to $O(1)$ over $L\ge L_*$.
+
+\emph{Independence to bounded mean error.} Couple the four disjoint initial segments of length $\lfloor n/3\rfloor$ (two per cut) independently via KMT, and attach restarted strong approximations to the remaining rays by conditional sampling; prefix errors still add on $\lceil L^4\rceil$ steps. Replacing the Brownian continuations beyond the four initial segments by fresh independent Brownian motions renders the two cut counts independent while changing each count by $O(1)$ in $L^1$ (by the lesser-range cutoff argument of Theorem~\ref{thm:ent-one}). Adding the two independent counts and applying~\eqref{eq:ent-sandwich} proves Theorem~\ref{thm:ent-two} and completes Theorem~\ref{thm:C}. \qed
+
+\section{Brownian Surviving Measures, Exact Fragmentation, and Drifted Renewals}\label{sec:support}
+
+We now prove Theorem~\ref{thm:D} for a two-sided Brownian motion $B$ ($B(0)=0$) of variance rate $\sigma^2>0$, together with the drifted Palm renewal lemma needed in Sections~\ref{sec:ramp} and~\ref{sec:kibble}. Throughout, $\phi=(1+\sqrt{5})/2$, $\nu=2-\phi$, and $\psi=1-\phi=-1/\phi$.
+
+\subsection{Simultaneous survival and Palm renewal of Neveu--Pitman slopes}
+
+For $x\in\R$, read the outward paths $S_-(u)=B(x)-B(x-u)$ and $S_+(u)=B(x+u)-B(x)$ ($u\ge 0$), write $A(S,h)$ for the running maximum at first range $h$, and set $Y_x(h)=A(S_-,h)+A(S_+,h)-h$. Recall that an $h$-minimum is a point attaining the minimum on an interval whose endpoints both lie at least $h$ above it (and symmetrically for $h$-maxima). Consecutive $h$-extrema delimit the Neveu--Pitman $h$-slopes~\cite{np}, which almost surely alternate, are locally finite, and have distinct heights at every deterministic $h>0$.
+
+\begin{lemma}\label{lem:support-geometry}
+At any fixed regular scale $h>0$, the interiors of the positive $h$-slopes are exactly $\{x:Y_x(h)>0\}$, the negative interiors are $\{x:Y_x(h)<0\}$, and the endpoints are $\{x:Y_x(h)=0\}$.
+\end{lemma}
+
+\begin{proof}
+Let $[l_-,m_-]$ and $[l_+,m_+]$ be the value ranges on the left and right first-range-$h$ windows from $x$. Then $Y_x(h)=m_+-l_--h=l_+-l_-=m_+-m_-$. On a positive $h$-slope $[a,b]$, $B$ attains its strict minimum at $a$ and maximum at $b$ with no drawdown of $h$ between them. If both windows remain inside $[a,b]$, then $m_--l_+<h$, so $Y_x(h)>0$. If the left window extends past $a$, its minimum is $B(a)$ (since reading backwards from $a$ rises by $h$ before dipping below $B(a)$), while $l_+>B(a)$ either by interiority or because $l_+=B(b)-h>B(a)$. The other cases follow symmetrically, and at an endpoint both windows share the extremal value.
+\end{proof}
+
+\begin{lemma}\label{lem:palm}
+Under the Palm law at the starting point of a positive $h$-slope (vertically recentered), the successive slopes in both directions are independent with common law up to sign. Their absolute heights are $h(1+z)$ with $z\sim\operatorname{Exp}(1)$, and conditional on $z$ the slope length $L$ satisfies
+\begin{equation}\label{eq:support-length}
+  \E\bigl[e^{-s\sigma^2 L/h^2}\mid z\bigr]
+  = \frac{u}{\sinh u}\exp\bigl[-z(u\coth u - 1)\bigr],
+  \qquad u=\sqrt{2s}.
+\end{equation}
+The spatial intensity of positive $h$-slopes is $\sigma^2/(2h^2)$. On either side of an $h$-minimum, after the first rise of $h$ the future is fresh Brownian motion independent of the initial rise.
+\end{lemma}
+
+\begin{proof}
+Stop a Brownian motion at its first rise of $h$ above its running minimum, and split at the unique minimum before that stop. Discretizing downward excursions on a spacing-$\delta$ grid (waiting until exit from $(-\delta,h)$ and restarting at each lower exit) separates the failed pre-minimum trials from the final successful rise by the strong Markov property. With $k=\sqrt{2\lambda}/\sigma$, the lower and upper exit Laplace transforms on $(-\delta,h)$ are $\sinh(kh)/\sinh(k(h+\delta))$ and $\sinh(k\delta)/\sinh(k(h+\delta))$. Passing to $\delta\downarrow 0$ yields transform $hk/\sinh(kh)$ for the successful rise duration, and summing the geometric series over depths $l\delta$ with success probability $\delta/(h+\delta)$ yields joint transform
+\[
+  \E\bigl[e^{-\lambda D}\1_{X\in\dd x}\bigr] = h^{-1}\exp[-x k\coth(kh)]\,\dd x \qquad (x>0)
+\]
+for the failed duration $D$ and depth $X$. Alternating upward and downward stopping rules generates the exact sequence of $h$-extrema after the initial piece; each full slope combines one successful rise with the pre-turning piece of the next sign-reversed rule. Multiplying their Laplace transforms proves~\eqref{eq:support-length} and independence of relative slopes, with mean slope length $h^2/\sigma^2$. Empirical averages over long intervals and uniform integrability of normalized counts identify the two-sided Palm law and intensity $1/(2h^2/\sigma^2)=\sigma^2/(2h^2)$. Time reflection gives the backward fresh-motion assertion.
+\end{proof}
+
+\subsection{Exact backward fragmentation and the intrinsic measure}
+
+For $0<a<h$, let $E_{a,h}$ be the closed union of positive $a$-slopes whose containing slopes remain positive at every intermediate regular scale in $[a,h]$, and set $E_h=\bigcap_{a<h}E_{a,h}$. Passing to $a=he^{-t}$ retains the two positive outer children at each split of a positive slope, discarding the intervening negative slope. Assign each retained slope of height $H$ its excess coordinate $z=H/a-1$.
+
+\begin{theorem}\label{thm:branch}
+Under the Palm law of a positive $h$-slope conditioned on its initial excess $z_0$, the retained excesses form an independent-particle branching process in $t=\log(h/a)$: each particle evolves by $\dot z=1+z$ between splits, and splits at rate $z$ into $(Uz,(1-U)z)$ with $U\sim\mathrm{Unif}[0,1]$.
+\end{theorem}
+
+\begin{proof}
+Passing to coarser scales successively deletes the unique shortest slope below the threshold and merges its two same-sign neighbors (with merged height equal to the sum of outer heights minus the deleted height); ties have probability zero by joint densities of alternating sums. Disintegrating a positive $h$-slope into an odd list of $a$-slopes (starting and ending positive), the internal conditions (endpoints are the list minimum and maximum, net height $\ge h$, no internal drawdown of $h$) depend solely on the list of $a$-heights. At the two endpoints, the outside witnesses require the backward and forward fresh motions after the initial $a$-rises to reach $h$ before returning to $0$, each of probability $a/h$, independent of the internal list by Lemma~\ref{lem:palm}; the product $(a/h)^2$ cancels the intensity ratio $h^2/a^2$. Hence the joint law of the $a$-heights is the product of independent $\operatorname{Exp}(1/a)$ laws on the internal event, and conditioned on all $a$-heights the small relative paths are independent. Consequently, further refinements of distinct retained slopes are conditionally independent given their current heights, even given the history of retained heights.
+
+For a parent of height $H=h(1+z_0)$, the no-split probability on shrinking to $a=he^{-t}$ is the single-slope density ratio
+\[
+  R = \frac{h}{a} e^{-H(1/a-1/h)} = \exp\bigl[t-(1+z_0)(e^t-1)\bigr],
+\]
+giving $\dot z=1+z$ and hazard rate $z$ between splits. For a three-constituent list with heights $(u,v,H-u+v)$ ($a<v<h$, $v<u<H$), the conditional density is $R a^{-2} e^{-2(v-a)/a}\,\dd v\,\dd u$, which has total mass $z_0 t+O(t^2)$ as $t\downarrow 0$ and concentrates on uniform division $(Uz_0,(1-U)z_0)$ of the excess, while five or more constituents have probability $O(t^2)$ locally uniformly in $z_0$. Partitioning bounded $t$-intervals into small steps and restarting after each split (with no finite-time explosion by local finiteness of $a$-extrema) identifies the stated branching process.
+\end{proof}
+
+Write $N(t)$ for the particle count and $Z(t)$ for the sum of excesses. Since each split increases $N$ by $1$ and preserves $Z$, with compensated counting martingale $M$ we have
+\[
+  \dd N = Z\,\dd t + \dd M, \qquad
+  \dd Z = (N+Z)\,\dd t, \qquad
+  \dd\av{M} = Z\,\dd t.
+\]
+Hence $Q=N+\phi Z$ solves $\dd Q=\phi Q\,\dd t+\dd M$, and $Q'=N+\psi Z$ ($\psi=1-\phi=-1/\phi<0$) solves $\dd Q'=\psi Q'\,\dd t+\dd M$.
+
+\begin{lemma}\label{lem:mart}
+Starting from one particle of excess $z$, $W_z=\lim_{t\to\infty}e^{-\phi t}Q(t)$ exists almost surely and in every $L^p$ ($1\le p<\infty$), satisfies $\E W_z=1+\phi z$, $\Var W_z\le C(1+z)$, $\E W_z^p\le C_p(1+z)^p$, and $W_z>0$ almost surely. Moreover,
+\[
+  e^{-\phi t}(N(t),Z(t)) \longrightarrow \frac{W_z}{1+\phi^2}(1,\phi)
+\]
+almost surely and in $L^2$.
+\end{lemma}
+
+\begin{proof}
+Stopping $Q$ and applying Fatou gives $\E Q(t)\le Q(0)e^{\phi t}$, so $\int_0^\infty e^{-2\phi t}\E Z(t)\,\dd t\le C Q(0)$, proving $L^2$ convergence with $\E W_z=1+\phi z$ and $\Var W_z\le C(1+z)$. For integer $p\ge 2$, the drift of $Q^p$ is $p\phi Q^p + Z\sum_{k=0}^{p-2}\binom{p}{k}Q^k\le p\phi Q^p+C_p Q^{p-1}$, so induction gives $\sup_t \E(e^{-\phi t}Q(t))^p\le C_p(1+z)^p$. For $Q'$, variation of constants $Q'(t)=e^{\psi t}Q'(0)+\int_0^t e^{\psi(t-u)}\,\dd M(u)$ and the martingale maximal inequality on $[t,t+1]$ bound $\E\sup_{[t,t+1]}Q'^2\le C(Q'(0)^2 e^{2\psi t}+Q(0)e^{\phi t})$, whence $e^{-\phi t}Q'\to 0$ a.s.\ and in $L^2$, yielding the coordinate limit since $\psi=-1/\phi$. Finally, $\PP(W_z>0)\ge c>0$ uniformly in $z$ by Paley--Zygmund (second moment), and $N(t)\to\infty$ a.s.; conditioning on time $t$ bounds $\PP(W_z=0)\le \E[(1-c)^{N(t)}]\to 0$.
+\end{proof}
+
+\begin{theorem}\label{thm:measure}
+Assigning mass $m(J)=h^\phi W_z(J)$ to every positive $h$-slope $J$ defines a measurable, translation-covariant, locally finite, almost surely atomless random measure $\mu_h$ with exact support $E_h$ and $\dim_{\mathrm{H}}(E_h\cap J)=\phi/2$ on every positive $h$-slope $J$. Along $a=h2^{-k}\downarrow 0$, almost surely in the vague topology,
+\[
+  a^{-\nu}\1_{E_{a,h}}\,\dd x \longrightarrow \frac{1+2\phi}{3\sigma^2(1+\phi^2)}\,\mu_h.
+\]
+The measures $\mu_h$ are consistent under restriction as $h$ varies, and under Brownian scaling $B(x)\mapsto B(c^2 x)/c$ the measure on a rescaled set at height $h$ equals $c^{-\phi}$ times the original measure at height $ch$.
+\end{theorem}
+
+\begin{proof}
+By the Palm intensity formula and countable unions over windows and dyadic scales $a=h2^{-k}$, additivity $m(J)=\sum_{J'\subset J} m(J')$ holds simultaneously across all positive slopes. For any fixed $\delta>0$ and compact window, Borel--Cantelli on the Palm counting formula $a^{-2}\E_{\mathrm{Palm}}[(1+L)\1_{\mathrm{violation}}]$ (using exponential tails of $L/a^2$ and finite moments of $m(J)/a^\phi$ from Lemma~\ref{lem:mart}) shows that for all sufficiently small dyadic $a$: (1) every $a$-slope meeting the window has length $\le a^{2-\delta}$ and mass $\le a^{\phi-\delta}$; (2) every interval of length $a^2$ meets at most $C\log(1/a)$ such slopes (since $k$ consecutive durations fit in $a^2$ with probability $\le Ce^{-ck}$).
+
+Consistent positive weights on nested retained intervals of vanishing diameter define $\mu_h$ on each positive $h$-slope as the limit of discrete mass allocations, measurably in $B$ without choosing an origin. Bound~(1) excludes atoms and proves $\operatorname{supp}(\mu_h)=E_h$; consistency and scaling follow directly from the branching construction. On each positive $h$-slope, covering by $O(a^{-\phi})$ retained $a$-slopes of diameter $\le a^{2-\delta}$ yields $\dim_{\mathrm{H}}(E_h\cap J)\le \phi/(2-\delta)$, while~(1)--(2) give $\mu_h(I)\le C\log(1/a)\,a^{\phi-\delta}$ for every interval $I$ of length $a^2$, so the mass distribution principle yields $\dim_{\mathrm{H}}(E_h\cap J)\ge (\phi-\delta)/2$. Sending $\delta\downarrow 0$ proves $\dim_{\mathrm{H}}(E_h\cap J)=\phi/2$.
+
+For recovery from surviving length, differentiating $\log\E[e^{-s\sigma^2 L_i/a^2}\mid z_i]$ in~\eqref{eq:support-length} at $s=0$ yields $\E[\sigma^2 L_i/a^2\mid z_i]=(1+2z_i)/3$ and $\Var(\sigma^2 L_i/a^2\mid z_i)\le C(1+z_i)$. Conditional independence of retained lengths given heights implies that $a^{-\nu}\sum_i L_i - a^\phi(N+2Z)/(3\sigma^2)$ has second moment $O_h(a^\phi)$, hence vanishes a.s.\ along $a=h2^{-k}$, while Lemma~\ref{lem:mart} sends $a^\phi(N+2Z)/(3\sigma^2)$ to $\frac{1+2\phi}{3\sigma^2(1+\phi^2)}m(J)$. Approximating compactly supported continuous test functions by constants on fine retained partitions proves vague convergence.
+\end{proof}
+
+\begin{corollary}\label{cor:mean}
+The spatial intensity of $\mu_h$ is $\frac{1}{2}\sigma^2(1+\phi)h^{-\nu}$, and
+\[
+  \lim_{a\downarrow 0}(h/a)^\nu\,\PP(0\in E_{a,h}) = \frac{(1+2\phi)(1+\phi)}{6(1+\phi^2)}.
+\]
+\end{corollary}
+
+\begin{proof}
+By stationarity, the intensity equals the positive-slope intensity $\sigma^2/(2h^2)$ times $\E_{\mathrm{Palm}}[h^\phi W_z]=h^\phi\E[1+\phi z]=h^\phi(1+\phi)$, giving $\frac{1}{2}\sigma^2(1+\phi)h^{-\nu}$. The same first-moment identity for surviving length $a^{-\nu}\E[\sum L_i]$ holds for all $a\downarrow 0$ and gives the second claim.
+\end{proof}
+
+\subsection{Quantitative exponential averaging of small-scale marks}
+
+Let $\cH_{\mathrm{P}}=L^2([0,\infty),e^{-z}\dd z)$, $a(z)=1+\phi z$, $b(z)=z(z+2\phi-2)(1+z)^{-\phi}$, and $\pi(f)=\av{b,f}_{\cH_{\mathrm{P}}}/\av{b,a}_{\cH_{\mathrm{P}}}$.
+
+\begin{theorem}\label{thm:marks}
+Given the height history through $t$, assign independent weights $V_i$ to particles $z_i(t)$ via a kernel depending only on $z_i(t)$, with conditional mean $f(z)$ and $D^2=\int_0^\infty e^{-z}\E[V^2\mid z]\,\dd z<\infty$. There exist absolute constants $C,c>0$ such that
+\[
+  \Bigl\|e^{-\phi t}\sum_i V_i - \pi(f)W_{z(0)}\Bigr\|_{L^2(\PP_{\mathrm{Palm}})} \le C D e^{-ct}.
+\]
+\end{theorem}
+
+\begin{proof}
+Define the first-moment semigroup $T_t f(z)=\E_z\sum_i f(z_i(t))$, no-split operator $R_t f(z)=e^{t-(1+z)(e^t-1)}f((1+z)e^t-1)$, and splitting operator $Kf(z)=2\int_0^z f(u)\,\dd u$. Conditioning on the first split gives the Duhamel equation
+\begin{equation}\label{eq:support-duhamel}
+  T_t = R_t + \int_0^t T_{t-s} K R_s\,\dd s
+\end{equation}
+on $\cH_{\mathrm{P}}$: changing variable $y=(1+z)e^t-1$ gives $\|R_t\|^2\le e^{t-(e^t-1)}$, while the isometry $f\mapsto e^{-z/2}f$ conjugates $K$ to convolution by $2e^{-z/2}\1_{z>0}$ of norm $\le 4$. Under this isometry, $KR_s$ has kernel $2\1_{0\le v\le z}e^{-\frac{1}{2}(z-v)-\frac{1}{2}(y-v)}$ ($v=(1+y)e^{-s}-1$), whose squared Hilbert--Schmidt norm is $4\int_{e^s-1}^\infty e^{-(y-v)}\,\dd y=O(1/s)$ as $s\downarrow 0$. Integrating in Hilbert--Schmidt norm shows the integral in~\eqref{eq:support-duhamel} is compact, so the essential spectral radius of $T_t$ is $0$ (as $R_{nt}$ decays super-exponentially).
+
+By Lemma~\ref{lem:mart}, $T_t a=e^{\phi t}a$. For the adjoint, changing variable gives
+\[
+  \int_0^\infty e^{-x}b(x)R_t f(x)\,\dd x = \int_{e^t-1}^\infty e^{-z}b((1+z)e^{-t}-1)f(z)\,\dd z,
+\]
+so the adjoint generator on smooth functions vanishing at $0$ is $-(1+z)b'(z)+2\int_z^\infty b(y)e^{z-y}\,\dd y$. Direct differentiation of $e^{-z}[(1+z)b'(z)+\phi b(z)]$ using $\phi^2=\phi+1$ verifies that $b(z)=z(z+2\phi-2)(1+z)^{-\phi}$ satisfies $b(0)=0$ and $-(1+z)b'(z)+2\int_z^\infty b(y)e^{z-y}\,\dd y=\phi b(z)$, whence $T_t^* b=e^{\phi t}b$.
+
+By the analytic Fredholm theorem, every nonzero spectral point of $T_1$ is an isolated eigenvalue of finite algebraic multiplicity. For any eigenvector $T_1 g=\lambda g$, $|\lambda|\,|g|\le T_1|g|$, and pairing with $b>0$ a.e.\ gives $|\lambda|\le e^\phi$. If $|\lambda|=e^\phi$, equality holds a.e., and since the one-split kernel from $z>0$ is strictly positive on $(0,(1+z)e-1)$, $g$ must have constant complex phase; pairing with $b$ then forces $\lambda=e^\phi$, geometric simplicity (subtracting a multiple of $a$), and no Jordan block at $e^\phi$. Thus $T_t$ has a spectral gap:
+\begin{equation}\label{eq:support-gap}
+  \|e^{-\phi t}T_t f - a\pi(f)\|_{\cH_{\mathrm{P}}} \le C e^{-ct}\|f\|_{\cH_{\mathrm{P}}}.
+\end{equation}
+Writing $\mathfrak{m}(g)=\int_0^\infty e^{-z}g(z)\,\dd z$, for $g\ge 0$ we have $\mathfrak{m}(R_s g)\le\mathfrak{m}(g)$, $\mathfrak{m}(Kg)=2\mathfrak{m}(g)$, and thus $\mathfrak{m}(T_s g)\le e^{2s}\mathfrak{m}(g)$. Splitting distinct ordered particle pairs at their last common ancestor gives the exact second-moment identity
+\[
+  \E_z\Bigl(\sum_i g(z_i(t))\Bigr)^2
+  = T_t(g^2)(z) + 2\int_0^t T_s\bigl[(T_{t-s}g)*(T_{t-s}g)\bigr](z)\,\dd s,
+\]
+where $(u*v)(z)=\int_0^z u(x)v(z-x)\,\dd x$ satisfies $\mathfrak{m}(|u|*|u|)=\mathfrak{m}(|u|)^2\le\|u\|_{\cH_{\mathrm{P}}}^2$. Applying this to $g=f-a\pi(f)$ using~\eqref{eq:support-gap} and $2\phi-2>0$ bounds the averaged second moment of $e^{-\phi t}\sum_i g(z_i(t))$ by
+\[
+  C\|f\|_{\cH_{\mathrm{P}}}^2\Bigl(e^{-(2\phi-2)t}+\int_0^t e^{-(2\phi-2)s}e^{-2c(t-s)}\,\dd s\Bigr),
+\]
+which decays exponentially. The centered independent fluctuations $V_i-f(z_i(t))$ contribute only the diagonal term bounded by $CD^2 e^{-(2\phi-2)t}$, and $e^{-\phi t}\sum_i a(z_i(t))-W_{z(0)}$ has $L^2$ norm $O(e^{-\phi t/2})$ by Lemma~\ref{lem:mart}. The triangle inequality completes Theorem~\ref{thm:marks} and Theorem~\ref{thm:D}.
+\end{proof}
+
+\subsection{Drifted Palm slope renewal}
+
+For Sections~\ref{sec:ramp} and~\ref{sec:kibble}, we record the exact Palm parameters of unit slopes for a drifted standard Brownian motion $B(x)+ax$.
+
+\begin{lemma}\label{lem:drift-palm}
+For standard Brownian motion with drift $a\ge 0$ ($\sigma=1$) and threshold $h=1$, the Palm slopes of alternating signs $\epsilon\in\{+1,-1\}$ remain independent. For a positive unit slope ($\epsilon=+1$), write $1+z$ for its height and $L_s$ for its length. Its start intensity $\rho(a)$, exponential excess rate $r_+(a)$, and conditional mean length are
+\begin{align}
+  \rho(a) &= \frac{a^2}{2\sinh^2 a}, \qquad r_+(a) = a(\coth a - 1), \nonumber \\
+  \E[L_s\mid z] &= \frac{\coth a}{a}-\frac{1}{a^2} + z\Bigl(\frac{\coth a}{a}-\frac{1}{\sinh^2 a}\Bigr),
+  \label{eq:drift-palm}
+\end{align}
+extended continuously at $a=0$ ($\rho(0)=\frac{1}{2}$, $r_+(0)=1$, $\E[L_s\mid z]=\frac{1+2z}{3}$).
+\end{lemma}
+
+\begin{proof}
+By the Cameron--Martin formula at an almost surely finite stopping time, adding drift $a$ multiplies the law of each stopping piece (successful rise or failed pre-minimum process) by $\exp(a\Delta B - a^2 L/2)$. Since a slope of sign $\epsilon$ has total displacement $\epsilon(1+z)$ and duration $L_s$, its relative path density with respect to the $a=0$ Palm law of Lemma~\ref{lem:palm} is proportional to $\exp(\epsilon a(1+z)-a^2 L_s/2)$. Using the $a=0$ conditional transform $F_a(z)=\E_0[e^{-a^2 L_s/2}\mid z]=\frac{a}{\sinh a}\exp[-z(a\coth a-1)]$ from~\eqref{eq:support-length} (with $s=a^2/2$, $u=a$), integrating against $e^{-z}\,\dd z$ shows the excess $z$ is exponential of rate
+\[
+  r_\epsilon(a) = a\coth a - \epsilon a = \frac{a e^{-\epsilon a}}{\sinh a},
+\]
+with normalizing constant $e^{2\epsilon a}$, and given $z$ the duration law is tilted purely by $e^{-a^2 L_s/2}$. Differentiating $-\log F_a(z)$ with respect to $a$ and dividing by $a$ yields the formula for $\E[L_s\mid z]$ in~\eqref{eq:drift-palm}. Summing the unconditional mean lengths of one positive and one negative slope using $r_+^{-1}+r_-^{-1}=(2\sinh a\cosh a)/a$ gives mean pair length
+\[
+  2\Bigl(\frac{\coth a}{a}-\frac{1}{a^2}\Bigr) + \frac{2\sinh a\cosh a}{a}\Bigl(\frac{\coth a}{a}-\frac{1}{\sinh^2 a}\Bigr) = \frac{2\sinh^2 a}{a^2},
+\]
+whose reciprocal is the start intensity $\rho(a)=a^2/(2\sinh^2 a)$.
+\end{proof}
+
+\section{Finite-Volume Quantum Sweeps and Opposite Majorana Dimerizations}\label{sec:ramp}
+
+We now turn to the non-equilibrium linear quantum sweep of Theorem~\ref{thm:E},
+\begin{equation}\label{eq:ramp-ham}
+  K(s)=-\frac{1}{2}\Biggl((1-s)\sum_{i=1}^n h_i X_i + s\sum_{i=1}^{n-1} j_i Z_i Z_{i+1}\Biggr),
+  \qquad i\partial_s\psi = \tau K(s)\psi,\quad 0\le s\le 1,
+\end{equation}
+initialized in the transverse product ground state at $s=0$, with i.i.d.\ bounded positive pairs $(h_i,j_i)$ satisfying $\E\log(j_i/h_i)=0$ and $\Var\log(j_i/h_i)=\sigma^2>0$. Write $\cN=\sum_{i=1}^{n-1}(I-Z_i Z_{i+1})/2$ for the final domain-wall operator and $\av{\cdot}$ for quantum expectation at $s=1$. Set
+\[
+  H=\log\tau, \qquad N=H^2/\sigma^2, \qquad n=1+\lfloor L N\rfloor \quad (L>0\text{ fixed}).
+\]
+Couple the rescaled potential of partial sums of $\log(j_i/h_i)$ divided by $H$ on spatial scale $N$ to a standard Brownian motion $B$ on $[0,L]$ so that it converges uniformly to $B$ (existing by the functional invariance principle). For each real tilt $a\in\R$, maximize
+\begin{equation}\label{eq:ramp-trade}
+  \sum_{\ell=1}^k \bigl(B(r_\ell)-B(l_\ell)+a(r_\ell-l_\ell)-1\bigr)
+\end{equation}
+over disjoint ordered intervals $0\le l_1<r_1\le\cdots\le l_k<r_k\le L$ (allowing $k=0$). As $a$ increases from $-\infty$ to $+\infty$, intervals are born (when a rise crosses $1$) or merge across an intervening drop falling through $1$ (deaths). Write $m$ for the number of maximizing intervals at $a=0$, $d$ for deaths at $a<0$, $b$ for births at $a>0$, and $r=(m-1-2d-2b)_+$. Because the count starts at $0$ and ends at $1$, the total number of deaths is $m-1+d+b$.
+
+\begin{theorem}\label{thm:ramp-finite}
+Almost surely on the coupling,
+\begin{equation}\label{eq:ramp-mainbound}
+  \sum_{j=1}^r \sin^2\frac{\pi j}{2m}
+  \ \le\ \liminf_{H\to\infty}\av{\cN}
+  \ \le\ \limsup_{H\to\infty}\av{\cN}
+  \ \le\ m-1+d+b
+\end{equation}
+(using an empty sum for $m=0$). If $d=b=0$, then the full quantum distribution of $\cN$ at $s=1$ converges to $\operatorname{Bin}(m-1,\frac{1}{2})$.
+\end{theorem}
+
+\begin{corollary}\label{cor:ramp-density}
+There exist absolute constants $0<c<C<\infty$ such that
+\[
+  \lim_{L\to\infty}\liminf_{\tau\to\infty}\PP\{cL\le\av{\cN}\le CL\}=1,
+\]
+and the same holds for the measured wall count $\cN$ under the joint disorder and quantum law.
+\end{corollary}
+
+\subsection{Tilted extrema, generic contacts, and the Brownian flux integral}
+
+Fix a continuous path $P(x)=B(x)+ax$ on $[0,L]$. Taking a maximizer of~\eqref{eq:ramp-trade} with the largest number of intervals, every positive rise is $\ge 1$, every intervening drop is $\ge 1$, each $l_i$ minimizes $P$ on $[r_{i-1},r_i]$, each $r_i$ maximizes $P$ on $[l_i,l_{i+1}]$, every internal drop inside a positive interval is $<1$, and every rise inside a negative gap or outer remainder is $<1$. Conversely, any alternating list satisfying these inequalities is optimal (by moving starts/ends out of negative gaps, splitting across negative gaps, merging across drops $<1$, and inserting missing unit rises). When all height inequalities are strict and extrema are unique, the optimizer is unique; at a single height-$1$ contact, the only alternatives omit a zero-profit rise or merge across a unit drop.
+
+Almost surely, for standard Brownian motion $B$ on $[0,L]$, no two distinct unit-height contacts occur at the same tilt, and no contact coincides with an independent tie of extrema: isolating finitely many distinct local extrema in disjoint rational intervals and adding compactly supported piecewise-linear shifts constant on those intervals varies two linearly independent differences freely, so Fubini and Cameron--Martin equivalence rule out simultaneous equations across all tilts (and at any fixed tilt). On any compact tilt range, contacts are finite and strictly separated in tilt, because the extremal difference across separated cells is strictly monotone in $a$. Following the maximal-count list as $a$ increases, positive intervals expand outward until merging, and every birth or death flips a single contact.
+
+On the whole Brownian line, Lemma~\ref{lem:drift-palm} gives the start intensity $\rho(a)=a^2/(2\sinh^2 a)$, exponential excess rate $r_+(a)=a(\coth a-1)$, and conditional mean length $\E[L_s\mid z]$ of positive unit slopes at tilt $a\ge 0$. We claim that the spatial intensity of positive births for $a>0$ (and, by reversing the sweep and negating $B$, of deaths for $a<0$) is at most
+\begin{equation}\label{eq:ramp-flux}
+  I_* = \int_0^\infty \rho(a)r_+(a)\Bigl(\frac{\coth a}{a}-\frac{1}{a^2}\Bigr)\,\dd a
+  = \frac{\pi^2}{36}-\frac{1}{6}.
+\end{equation}
+Indeed, integrating a nonnegative continuous compactly supported test of the left endpoint against $L_s\1_{\{0<z<\epsilon\}}/\epsilon$ over positive slopes and tilts, at each birth the tilt derivative of the height equals the slope length $L_s$ a.e.; applying Fatou's lemma as $\epsilon\downarrow 0$ bounds the expected birth count by~\eqref{eq:ramp-flux} times the integral of the test. To evaluate~\eqref{eq:ramp-flux}, observe that $\rho'(a)=a(1-a\coth a)/\sinh^2 a$, so integrating by parts from $z_0>0$ gives
+\[
+  \int_{z_0}^\infty \rho(a)r_+(a)\Bigl(\frac{\coth a}{a}-\frac{1}{a^2}\Bigr)\,\dd a
+  = \frac{1}{2}\rho(z_0)(\coth z_0 - 1) - \frac{1}{4}\int_{z_0}^\infty \frac{a^2}{\sinh^4 a}\,\dd a.
+\]
+For $f(a)=\sinh^{-2}a$, we have $f''=4f+6f^2$. Integrating $\int_{z_0}^\infty a^2 f(a)^2\,\dd a$ twice by parts and using $\int_0^\infty a^2 f(a)\,\dd a=\pi^2/6$ (from the geometric series $4\sum_{k\ge 1}k e^{-2ka}$) yields
+\[
+  \int_{z_0}^\infty \frac{a^2}{\sinh^4 a}\,\dd a = \frac{1}{z_0}-\frac{1}{3}-\frac{\pi^2}{9}+o(1),
+  \qquad
+  \frac{1}{2}\rho(z_0)(\coth z_0-1) = \frac{1}{4z_0}-\frac{1}{4}+o(1).
+\]
+Subtracting cancels the $z_0^{-1}$ pole and yields $-\frac{1}{4}+\frac{1}{12}+\frac{\pi^2}{36}=\frac{\pi^2}{36}-\frac{1}{6}$.
+
+Restricting to $[0,L]$, every death and every interior birth with both flanking drops is a whole-line event; outer-remainder births occur inside the two initial remainders at $a=0$ (which have tight lengths and tight counts of disjoint unit drops), so their contribution divided by $L$ vanishes in probability as $L\to\infty$. By the ergodic theorem for stationary Brownian increments, in probability (in the upper-bound sense for $d,b$),
+\begin{equation}\label{eq:ramp-fractions}
+  \frac{m}{L}\longrightarrow\frac{1}{2}, \qquad
+  \frac{d}{L}\le I_*+o(1), \qquad
+  \frac{b}{L}\le I_*+o(1),
+\end{equation}
+and crucially $R_*=\frac{1}{2}-4I_*=\frac{7}{6}-\frac{\pi^2}{9}>0$.
+
+\subsection{Anticommutator adiabaticity and smooth spectral cutoff}
+
+Set $D_{ii}=(1-s)h_i$, $D_{i,i+1}=-s j_i$, and define the Hermitian single-particle matrix and unitary propagator
+\[
+  \hh(s)=\begin{pmatrix}0 & D^T \\ D & 0\end{pmatrix},
+  \qquad i\partial_s U(s,s_0)=\tau\hh(s)U(s,s_0),
+  \qquad U(s_0,s_0)=I.
+\]
+Using the Majorana operators $\alpha_i=\gamma_{2i-1}$, $\beta_i=\gamma_{2i}$ of~\eqref{eq:majorana} and $\Gamma(z)=\gamma(z)/\sqrt{2}$ for $z\in\C^{2n}$, we have $\{\Gamma(z)^*,\Gamma(w)\}=z^*w\,I$, $\Gamma(z)^*=\Gamma(\cC z)$ with antiunitary particle-hole conjugation $\cC z=\operatorname{diag}(I,-I)\bar z$, and $[K(s),\Gamma(z)]=\Gamma(\hh(s)z)$. Letting $P_0$ be the positive spectral projection of $\hh(0)$ and $P_1$ that of $\hh(1)$ (omitting its two zero-energy boundary modes), the final bond creators are $(\alpha_{i+1}-\beta_i)/2$ with number operators $(I-Z_i Z_{i+1})/2$, giving
+\begin{equation}\label{eq:ramp-walls}
+  \av{\cN} = \Tr\bigl(P_1(I-U(1,0)P_0 U(1,0)^*)\bigr) = \Tr\bigl((I-\widehat P_0)\widehat P_1\bigr),
+\end{equation}
+where $\widehat P_0=U(s_*,0)P_0 U(s_*,0)^*$ and $\widehat P_1=U(s_*,1)P_1 U(s_*,1)^*$ are transported to $s_*=\frac{1}{2}$.
+
+Put $X=\operatorname{diag}(0,1,\ldots,n-1)$ and $\lambda(s)=\log(s/(1-s))$. Direct calculation verifies $\dot D=\dot\lambda(DX-XD)-D/(1-s)$, which yields the anticommutator derivative identity
+\begin{equation}\label{eq:ramp-anti}
+  \dot\hh = \cA\hh + \hh\cA,
+  \qquad \cA = \dot\lambda\operatorname{diag}(X,-X) - \frac{I}{2(1-s)},
+\end{equation}
+with $\|\cA\|+\|\dot\cA\|\le C n$ uniformly on compact subintervals $[s_0,1-s_0]\subset(0,1)$. For $0<t<1$, set
+\[
+  q(x)=\frac{x}{\sqrt{x^2+t^2}}, \qquad
+  f(x)=\frac{q(x)^2+q(x)^3}{2}, \qquad
+  g(x)=\frac{t}{(x^2+t^2)^{3/4}}, \qquad
+  r_0(x)=q(x)+\frac{3}{2}q(x)^2,
+\]
+so $0\le f\le 1$, $f(0)=0$, $f'=g^2 r_0$, and define
+\begin{equation}\label{eq:ramp-res}
+  P_t=f(\hh), \qquad
+  \rr_t=\frac{1}{2}g(\hh)\bigl(r_0(\hh)\dot\hh+\dot\hh r_0(\hh)\bigr)g(\hh).
+\end{equation}
+
+\begin{lemma}\label{lem:adiabatic}
+On any fixed compact subinterval $[s_0,1-s_0]\subset(0,1)$, there exists a skew-adjoint matrix $Y_t$ such that
+\begin{equation}\label{eq:ramp-ad}
+  \dot P_t = [\hh,Y_t] + \rr_t, \qquad \|Y_t\|+\|\dot Y_t\| \le \frac{C n^6}{t}.
+\end{equation}
+Transporting $P_t$ by $U$ to $s_*$, its change over any subinterval equals the integral of the transported $\rr_t$ up to operator norm $O(n^6/(\tau t))$. Moreover, with $x_j$ the eigenvalues of $\hh$,
+\begin{equation}\label{eq:ramp-traceest}
+  \|\rr_t\|_1 \le C n\sum_j w(x_j/t), \qquad w(y)=\frac{|y|}{(1+y^2)^{3/4}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the eigenbasis of $\hh$, define $Y_t$ by the double spectral sum applying the smooth real antisymmetric kernel
+\[
+  k_t(x,y) = \frac{f^{[1]}(x,y) - g(x)g(y)(r_0(x)+r_0(y))/2}{x-y}
+\]
+to $\dot\hh$, where $f^{[1]}(x,y)=(f(x)-f(y))/(x-y)$ is the first divided difference (the numerator vanishes on the diagonal since $f'=g^2 r_0$). By~\eqref{eq:ramp-anti}, $Y_t$ applies the kernel $b_t(x,y)=(x+y)k_t(x,y)$ to $\cA$. Scaling to $t=1$ and splitting at $|x-y|\ge (1+|x|+|y|)/4$ (using segment bounds on derivatives of $f,r_0,g$ near the diagonal) shows $|b_t(x,y)|\le C/t$ and $|\partial_x b_t(x,y)|\le C/(t(t+|x|))$, hence $(|x|+|z|)|b_t(x,y)-b_t(z,y)|/|x-z|\le C/t$. Differentiating the double spectral sum gives one double sum on $\dot\cA$ and two triple sums with a factor $\dot\hh$ (supplying $x+z$ from~\eqref{eq:ramp-anti}); counting at most $(2n)^3$ terms and $O(n)$ norms of $\cA,\dot\cA$ yields $\|Y_t\|+\|\dot Y_t\|\le C n^6/t$. Integrating $\partial_s(U^* Y_t U)=U^*(\dot Y_t+i\tau[\hh,Y_t])U$ by parts gives the transport bound. Finally, in the eigenbasis $|(\rr_t)_{ij}|\le C(w(x_i/t)+w(x_j/t))|\cA_{ij}|$; summing Euclidean row norms where $w(x_i/t)\ge w(x_j/t)$ and column norms otherwise yields~\eqref{eq:ramp-traceest}.
+\end{proof}
+
+Choose the activated cutoff $t=H^{100}e^{-H}$, and fix $s_0>0$ small enough in terms of the coupling bounds so that $\hh$ has a uniform spectral gap around $0$ on $[0,s_0]$ (by diagonal dominance) and a uniform gap above its exponentially small edge mode ($O(e^{-cn})$) on $[1-s_0,1]$. On both outer intervals, standard contour-integral adiabaticity transports $P_0$ and $P_1$ to $s_0$ and $1-s_0$ with $O(1/\tau)$ error, where they agree with $P_t$ up to exponentially small errors.
+
+\subsection{Local coordinates through a contact and opposite dimerizations}
+
+On $[s_0,1-s_0]$, define the unscaled tilted potential $P(1)=0$, $P(i+1)-P(i)=\log(j_i/h_i)+\lambda$, with scaled tilt $a=H\lambda/\sigma^2$. Cover any compact tilt range by finitely many local charts from Section~\ref{sec:ramp}, keeping the longer list of cuts $l_i,r_i$ across each contact so that noncontact heights exceed $1+c$, opposite excursions stay below $1-c$, and any contacting height stays in $[1-\eta,1+\eta]$ ($\eta<c/20$). Set $d_i=(1-s)h_i$, $G_i=e^{-P(i)}$, $F_i=e^{P(i)}/d_i$ (so $(D^{-1})_{ij}=G_i F_j\1_{i\le j}$), and define the $2k$ orthonormal raw vectors
+\begin{equation}\label{eq:ramp-raw}
+  u_j = \frac{G\,\1_{(r_{j-1},r_j]}}{g_j}, \qquad
+  v_j = \frac{F\,\1_{[l_j,l_{j+1})}}{f_j}
+\end{equation}
+($r_0=0$, $l_{k+1}=n+1$), placed on odd and even coordinates respectively. Noncontact residuals under $\hh$ have norm $O(e^{-(1+c)H})$, while at a contact $(u_i,v_j)$ we have $\av{v_j,Du_i}=\epsilon\Omega$ with $\Omega=(g_i f_j)^{-1}\in[e^{-(1+2\eta)H},e^{-(1-2\eta)H}]$ and $\epsilon=+1$ ($i=j$, birth) or $\epsilon=-1$ ($i=j+1$, death). Replacing the triangular indicator in $D^{-1}$ by group comparisons yields a rank-$k$ approximation up to norm $Cne^{(1-c)H}$, so all but $k$ singular values of $D$ exceed $e^{-(1-c/2)H}$. Projecting into the $2k$-dimensional low space shows that on noncontact charts all slow energies lie below $e^{-(1+c')H}$, while on a contact chart there is a unique pair of levels $\pm E$ with
+\begin{equation}\label{eq:ramp-isolated}
+  E = \Omega\bigl(1+O(e^{-c'H})\bigr), \qquad p_\pm = \frac{u_i\pm\epsilon v_j}{\sqrt{2}} + O(e^{-c'H}),
+\end{equation}
+and all other low energies lie below $e^{-(1+c')H}$.
+
+To propagate coherently across a chart, solve the exact local difference equations: for $z$ supported on an odd interval $[p,q]$ with $\sum G_i z_i=0$, $D^T y=z$ is solved with zero exterior residual by $y_i=F_i\sum_{k=p}^i G_k z_k$ ($p\le i<q$, switching to the negative suffix past the minimum cut), giving norm $\le Cne^{(1-c)H}$ (and symmetrically for $Dy=z$ on an even interval). Solving $\hh z=i\tau^{-1}\dot p-((\hh-\mu)p)_{\mathrm{retained}}$ for either an uninvolved raw vector ($\mu=0$) or $p_\pm$ ($\mu=\pm\Omega$) yields $\|z\|+\|\dot z\|\le \operatorname{poly}(n)e^{-(c-2\eta)H}$. Inserting $e^{-i\tau\int\mu}(p+z)$ into $i\partial_s\psi=\tau\hh\psi$ and applying Duhamel's formula proves
+\begin{equation}\label{eq:ramp-follow}
+  U(s',s)p(s) = \exp\Bigl(-i\tau\int_s^{s'}\mu(\zeta)\,\dd\zeta\Bigr)p(s') + O(e^{-c'H})
+\end{equation}
+uniformly on the chart, matching at chart switches up to exponentially small error.
+
+Outside a large compact tilt range and on noncontact charts,~\eqref{eq:ramp-traceest} gives exponentially small $\|\rr_t\|_1$. On a contact chart, cross terms in $\rr_t$ between the contacting pair and slower modes vanish to exponential order (since $\cA$ is diagonal and raw supports are disjoint), and between $+E$ and $-E$ cancel identically; diagonal entries satisfy $\dot E/E=2\av{p_+^{\mathrm{exact}},\cA p_+^{\mathrm{exact}}}=2\av{p_+,\cA p_+}+O(e^{-c'H})=\dot\Omega/\Omega+O(e^{-c'H})$. Writing $[p]=pp^*$, we obtain
+\[
+  \rr_t = \sum_{\pm}\partial_s f(\pm\Omega)[p_\pm] + O_1(e^{-c'H}).
+\]
+Transporting to $s_*$ via~\eqref{eq:ramp-follow} and integrating across the chart (where $+\Omega$ crosses $t$ downward at a birth and upward at a death, while $f(-\Omega)$ stays negligible) contributes $-Q_e$ at a birth and $+Q_e$ at a death ($Q_e$ a rank-one orthogonal projection). Combining with Lemma~\ref{lem:adiabatic} and the outer time ranges yields
+\begin{equation}\label{eq:ramp-balance}
+  \widehat P_0 = F + \sum_{\cB_-} Q_e - \sum_{\cD_-} Q_e + o_1(1),
+  \qquad
+  \widehat P_1 = F + \sum_{\cD_+} Q_e - \sum_{\cB_+} Q_e + o_1(1),
+\end{equation}
+where $F=P_t(s_*)$ and $\cB_\pm,\cD_\pm$ are births and deaths after ($+$) or before ($-$) $s_*$.
+
+\emph{Proof of Theorem~\ref{thm:ramp-finite} and Corollary~\ref{cor:ramp-density}.}
+Subtracting the two equations in~\eqref{eq:ramp-balance} and tracing against $I-\widehat P_0$ gives the upper bound $\limsup\av{\cN}\le |\cD_-|+|\cD_+|=m-1+d+b$ (birth projections enter nonpositively). For the lower bound, at criticality ($a=0$) form the two opposite dimerizations from the $2m$ raw vectors~\eqref{eq:ramp-raw}:
+\begin{equation}\label{eq:ramp-dimers}
+  p_i = \frac{u_i+v_i}{\sqrt{2}} \quad (1\le i\le m),
+  \qquad
+  q_j = \frac{u_{j+1}-v_j}{\sqrt{2}} \quad (1\le j<m).
+\end{equation}
+At least $m-d$ of the $[p_i]$ (intervals with no past merger) appear in $\sum_{\cB_-}Q_e$ via~\eqref{eq:ramp-follow}, and at least $m-1-b$ of the $[q_j]$ (negative gaps never split in the future) appear in $\sum_{\cD_+}Q_e$. Choosing subspaces $E_0\subset\operatorname{span}\{p_i\}$ orthogonal to $\sum_{\cD_-}Q_e$ ($\dim E_0\ge m-2d$) and $E_1\subset\operatorname{span}\{q_j\}$ orthogonal to $\sum_{\cB_+}Q_e$ ($\dim E_1\ge m-1-2b$) gives $\|(I-\widehat P_\alpha)E_\alpha\|_2^2=\Tr E_\alpha(I-\widehat P_\alpha)=o(1)$ ($\alpha=0,1$). By particle-hole symmetry $\cC\widehat P_0\cC=I-\widehat P_0$, we obtain
+\[
+  \|(\cC E_0\cC)E_1\|_2 \le \|(I-\widehat P_0)\widehat P_1\|_2 + o(1) = \av{\cN}^{1/2} + o(1).
+\]
+In the full bases, $\cC p_i=(u_i-v_i)/\sqrt{2}$, so the $m\times(m-1)$ overlap matrix is
+\[
+  M_{ij} = \av{\cC p_i,q_j} = \frac{1}{2}(\1_{i=j}+\1_{i=j+1}).
+\]
+Its Gram matrix $M^T M$ is the $(m-1)\times(m-1)$ tridiagonal Toeplitz matrix with diagonal $\frac{1}{2}$ and off-diagonal $\frac{1}{4}$, whose eigenvalues (on sine eigenvectors) are $\frac{1}{2}(1+\cos\frac{\pi k}{m})=\sin^2\frac{\pi(m-k)}{2m}$, i.e., $\sin^2\frac{\pi j}{2m}$ for $1\le j<m$. Deleting domain and range dimensions totaling at most $2d+2b$ reduces the rank of the difference to at most $2d+2b$, so by singular-value interlacing $\|(\cC E_0\cC)E_1\|_2^2\ge \sum_{j=1}^r\sin^2\frac{\pi j}{2m}$, proving~\eqref{eq:ramp-mainbound}.
+
+When $d=b=0$,~\eqref{eq:ramp-balance} gives $\widehat P_0=F+\sum_{i=1}^m[p_i]+o_1(1)$ and $\widehat P_1=F+\sum_{j=1}^{m-1}[q_j]+o_1(1)$, with $F$ exponentially small on $\operatorname{span}\{u_i,v_i\}$. Completing the projected orthonormalized $q_j$ to a basis of $\widehat P_1$, the remaining modes have $o(1)$ expected total occupancy, while the parities of the $q_j$ in the positive-dimer vacuum $\sum_{i=1}^m[p_i]$ are products of generators for $v_j$ and $u_{j+1}$; every nonempty product has expectation zero (the smallest $j$ contributes $v_j$ without $u_j$), so they are independent fair signs, giving $\operatorname{Bin}(m-1,\frac{1}{2})$.
+
+Finally, for general final mode annihilators $c_i$ with $G_{ij}=\av{c_i^* c_j}$ and $B_{ij}=\av{c_i c_j}$, Wick's theorem gives $\Var_{\mathrm{quantum}}\cN=\Tr(G-G^2)+\Tr(B^*B)\le 2\Tr(G-G^2)\le 2\av{\cN}$ (because the full Bogoliubov correlation block matrix is a positive contraction). Combining~\eqref{eq:ramp-fractions}, $\sin(\pi x/2)\ge x$ on $[0,1]$ (giving $\sum_{j=1}^r\sin^2\frac{\pi j}{2m}\ge r^3/(3m^2)$), and Chebyshev's inequality proves Corollary~\ref{cor:ramp-density}. \qed
+
+\section{Thermodynamic Kibble--Zurek Scaling in the Infinite Chain}\label{sec:kibble}
+
+We now prove Theorem~\ref{thm:E}(2), taking the thermodynamic limit $n\to\infty$ \emph{before} $\tau\to\infty$. Let $\rho(\tau)=\E\av{(I-Z_i Z_{i+1})/2}$ denote the infinite-chain wall density at $s=1$, with $H=\log\tau$, $I_*=\pi^2/36-1/6$, and $R_*=\frac{1}{2}-4I_*=\frac{7}{6}-\frac{\pi^2}{9}>0$.
+
+\begin{theorem}\label{thm:kibble-main}
+The thermodynamic wall density satisfies
+\begin{equation}\label{eq:kibble-bound}
+  0 < \frac{R_*}{2}-\frac{\sin(2\pi R_*)}{4\pi}
+  \ \le\ \liminf_{\tau\to\infty}\frac{H^2\rho(\tau)}{\sigma^2}
+  \ \le\ \limsup_{\tau\to\infty}\frac{H^2\rho(\tau)}{\sigma^2}
+  \ \le\ \frac{1}{2}+2I_*.
+\end{equation}
+\end{theorem}
+
+\subsection{Lieb--Robinson reduction and two localization lengths}
+
+Truncate the infinite chain to a free chain of $n=\lceil e^{3H}\rceil$ sites, and write $N=H^2/\sigma^2$ and $L=(n-1)/N$. By the finite-range Lieb--Robinson estimate~\cite{lr} for bounded time-dependent nearest-neighbor interactions (iterating the Duhamel commutator integral gives at most $C^k$ interaction chains of length $k\ge d-O(1)$ with time-simplex integral $(C\tau)^k/k!$), any bond at distance $d$ from the chain ends has expectation error at most $Ce^{C\tau-cd}$. Only $O(\tau)=O(e^H)$ boundary bonds out of $n\ge e^{3H}$ require the trivial bound $1$, yielding
+\begin{equation}\label{eq:kibble-bridge}
+  \rho(\tau) = \frac{1}{n-1}\E\av{\cN} + o(H^{-2}).
+\end{equation}
+Keep $t=H^{100}e^{-H}$, $P_t=f(\hh)$, $\rr_t$, and Lemma~\ref{lem:adiabatic} from Section~\ref{sec:ramp} (note that on a subinterval $J$, $\|Y_t^J\|+\|\partial_s Y_t^J\|\le C|J|^6/t$ and $\|\rr_t^J\|_1\le C|J|\sum_x w(x/t)$). In alternating odd-even site order, $\hh$ is tridiagonal with positive off-diagonal magnitudes $b_{2i-1}=(1-s)h_i$, $b_{2i}=sj_i$. Fix $A=10^4$ and define a \emph{barrier} on a spatial segment to be a rise or drop of at least $AH$ in the unscaled tilted potential $P$ (increments $W_i+\lambda$).
+
+\begin{lemma}\label{lem:kibble-barrier}
+For $y\ge t/10$, any entry of $y(\hh-iy)^{-1}$ connecting two indices separated by a segment containing a barrier (with a two-site margin at each end) has absolute value at most $Ce^{-(A-4)H}$, uniformly on every free interval containing the segment.
+\end{lemma}
+
+\begin{proof}
+Conjugate away off-diagonal signs by diagonal signs. To the left of the source, a resolvent column is proportional (up to phases $i^j$) to the positive sequence $w_0=0$, $w_1=1$, $b_j w_{j+1}=y w_j+b_{j-1}w_{j-1}$, which satisfies $b_j w_j w_{j+1}=y\sum_{k\le j}w_k^2$ and $w_{j+2}\ge(b_j/b_{j+1})w_j$. Hence at either parity just before the barrier, $w$ is at least $c\min(1,y^{3/2})$ times any earlier value, and iterating $w_{j+2}\ge(b_j/b_{j+1})w_j$ along the odd (for a drop) or even (for a rise) subsequence multiplies $w$ across the barrier by at least $c e^{AH}$. Since $\|y(\hh-iy)^{-1}\|\le 1$ and $y\ge e^{-2H}$ eventually, normalizing at the source yields the bound (and symmetrically in reverse order).
+\end{proof}
+
+By testing disjoint blocks of length $\lfloor N\rfloor$ in every segment of length $\lceil H^4\rceil$ (each having uniformly positive probability of both a rise and a drop exceeding $2AH$ at zero tilt, one of which survives every tilt) and taking a union bound over $n\le e^{3H}+1$ starts, every segment of length $\lceil H^4\rceil$ contains a barrier uniformly for $s\in[s_0,1-s_0]$ except on probability $O(e^{-cH^2})$. Call this the \emph{global event}.
+
+On the global event, construct a banded approximation $\widetilde Y_t$ by taking each row from $Y_t^J$ on the free window $J$ of radius $\lceil H^8\rceil$ around that site (extended by zero). By Lemma~\ref{lem:adiabatic}, $\|\widetilde Y_t\|+\|\partial_s\widetilde Y_t\|\le C H^{60}/t$. To bound $\|Y_t-\widetilde Y_t\|$, represent $Y_t$ by two complex contours $z=x\pm\frac{i}{2}\sqrt{t^2+x^2}$ closed by vertical lines at $x=\pm M$ ($M>10(1+\|\hh\|)$), on which $|k_t(z,z')|\le C t^{-10}$. On the vertical lines, the Neumann series truncates at $\lceil 3000 H\rceil$ powers up to $O(e^{-100H})$. On the upper arc ($\operatorname{Im}z=v>0$), expanding around $iy$ with $y=|z|^2/v\ge t/2$ gives $|z-iy|/y=|x|/|z|\le 2/\sqrt{5}$, so truncating at $\lceil 3000 H\rceil$ powers again achieves $O(e^{-100H})$ error (and symmetrically on the lower arc). By Lemma~\ref{lem:kibble-barrier}, truncating each imaginary resolvent to bandwidth $10H^4$ costs $Cne^{-(A-4)H}$, so products of $\le 2\lceil 3000 H\rceil+2$ band factors stay within distance $O(H^5)\ll H^8$ of the central row, giving $\|Y_t-\widetilde Y_t\|\le e^{-20H}$. Integrating by parts with $\widetilde Y_t$ costs $O(H^{60}/(\tau t)+e^{-20H})=o(H^{-2})$ in operator norm, and using the uniform outer-range adiabaticity of Section~\ref{sec:ramp} yields on the global event (with $\cT_s(M)=U(s_*,s)M U(s,s_*)$ and $F=P_t(s_*)$):
+\begin{equation}\label{eq:kibble-flow}
+  \widehat P_0 = F - \int_{s_0}^{s_*}\cT_s(\rr_t)\,\dd s + o_1(L),
+  \qquad
+  \widehat P_1 = F + \int_{s_*}^{1-s_0}\cT_s(\rr_t)\,\dd s + o_1(L).
+\end{equation}
+
+\begin{lemma}\label{lem:kibble-patchR}
+Let a cell lie inside a window whose left and right buffers each contain $40$ disjoint successive segments having a barrier with a two-site margin (unless no cut occurs at that end). Then the cell rows of $\rr_t$ differ from those of the window residual $\rr_t^J$ (extended by zero) by trace norm at most $e^{-20H}$.
+\end{lemma}
+
+\begin{proof}
+Each factor $g$ and $gr_0$ in~\eqref{eq:ramp-res} is a linear combination of $t x^j(x^2+t^2)^{-\alpha}$ with $(j,\alpha)\in\{(0,3/4),(1,5/4),(2,7/4)\}$. Writing $(x^2+t^2)^{-\alpha}=c_\alpha\int_0^\infty v^{1-\alpha}(x^2+t^2+v)^{-2}\,\dd v$ factors each integrand into at most $8$ resolvents at $\pm i\sqrt{t^2+v}$ and $5$ nearest-neighbor factors. Telescoping across the window cuts via the resolvent identity forces every index path from the cell to a cut to cross at least one full barrier in a resolvent entry (gaining $Ce^{-(A-4)H}$ by Lemma~\ref{lem:kibble-barrier}). Paying $C/t$ for the resolvent identity and $(2n)^{25}$ for index summation and trace norm still leaves error $\le e^{-20H}$ for $A=10^4$.
+\end{proof}
+
+In particular, on the global event every cell of length $\le 2N$ has row trace norm of $\rr_t$ at most $C H^{20}$ (taking radius $H^8$ in~\eqref{eq:ramp-traceest}).
+
+\subsection{Local regularity, variation budget, and separated contact charts}
+
+Set $\ell=\log H$ and define the auxiliary scales
+\[
+  p=\ell^6, \qquad a_*=\ell^2, \qquad l=\ell^{-10}, \qquad
+  \eta=H^{-1/5}, \qquad \Delta=H^{-1/4}, \qquad \gamma=H^{-1/3},
+\]
+so that $p\Delta=o(\eta)$, $\gamma=o(l\Delta)$, and $\log H=o(H\gamma)$. Partition the chain into cells of $\lfloor N\rfloor$ sites (rescaled length $1$); the standard window $J$ of a cell extends $\lceil 100p\rceil$ cells on each side. Mark cells within $10^5 p$ of the chain ends as exceptional (total cost $o(L)$ even under the $CH^{20}$ bound). Couple the untilted potential to standard Brownian motion $B$ on $[0,L]$ by concatenating independent KMT couplings on $\lfloor N\rfloor$-blocks.
+
+Call a cell \emph{regular} if on its radius-$1000p$ window: (1) the scaled lattice potential differs from $B$ (up to a constant) by at most $H^{-1/2}$, and for $|a|\le a_*$ every displacement of size $1/2$ on either tilted path requires distance $\ge l$; (2) every length-$p$ interval contains both a rise and a drop of at least $2A$ (with two-site margins) on both untilted paths; and (3) at $a=a_*$ no drop exceeds $1/2$, and at $a=-a_*$ no rise exceeds $1/2$. By KMT exponential tails, the reflection principle, disjoint barrier trials, and exponential martingales against drift $a_*$, regularity fails with probability $O(H^{-M})$ for every fixed $M$.
+
+Subdivide the enlarged window by a mesh of spacing $\le l/100$ (including standard window endpoints; $O(\ell^C)$ intervals) and call a regular cell \emph{separated} if: (i) at $a=0,\pm a_*$, no two mesh-interval extrema at distance $\ge l/2$ have difference within $1000\eta$ of $1$; and (ii) for no $|a|\le a_*$ are two linearly independent differences of mesh extrema (at mutual distance $\ge l/2$) simultaneously within $1000\eta$ of $1$. Conditioning on increments inside the chosen mesh intervals leaves independent Gaussian gap increments of joint density $O(l^{-1})$, and a tilt grid of spacing $c\eta/p$ bounds the probability of failing separation by $O(\ell^C\eta)$.
+
+On the standard window $J$ of every regular cell, we establish the integrated variation budget
+\begin{equation}\label{eq:kibble-budget}
+  \int_{s_0}^{1-s_0}\|\rr_t^J\|_1\,\dd s \le C\ell^C.
+\end{equation}
+Indeed, for $|a|\ge a_*$ all wrong-way excursions are $\le 1/2$, so~\eqref{eq:ramp-traceest} is negligible. For $|a|\le a_*$, take the maximizing list of the lattice potential on $J$ at threshold $1-\kappa$ ($\kappa=2000\log H/H$, at most $O(p/l)$ intervals). Whenever no slope height lies in $[1-\kappa,1+\kappa]$, all energies are either $\ge e^{-(1-\kappa/2)H}$ or $\le e^{-(1+\kappa/2)H}$, making $\|\rr_t^J\|_1=O(H^{-100})$; otherwise it is at most $H^2 O(\ell^C)$. Because each separated mesh-pair height is strictly monotone in $a$ with slope $\ge l/2$, the exceptional tilt measure is $O(\ell^C/H)$, and $\dd s/\dd a\le C/H$ proves~\eqref{eq:kibble-budget}. Consequently, in expectation on the global event, discarding all cells within $O(p)$ of any nonseparated or nonregular cell costs $o(L)$ in integrated trace norm.
+
+On a separated cell's standard window $J$, at every $|a|\le a_*$ the Brownian maximal-count list at threshold $1-40\eta$ has at most one candidate slope in $[1-40\eta,1+1000\eta]$ (by separation~(ii)). Reoptimizing extremal positions within tilt changes $\le 4\Delta$ changes heights by $O(p\Delta)=o(\eta)$, so the candidate height crosses $1$ monotonically with slope $\ge l$ a.e. Hence the contact charts $|a-a_e|\le\Delta$ are mutually disjoint, avoid $0$ and $\pm a_*$ (by~(i)), and outside them the unit-height list has heights $\ge 1+\gamma$ and opposite excursions $\le 1-\gamma$ (allowing fixed-cut noncontact steps of tilt width $\le H^{-1/2}$).
+
+Using the local spectral comparison of Section~\ref{sec:ramp} with noncontact/opposite margin $30\eta$ and contact tolerance $o(\eta)$, on each contact chart $\rr_t^J=\sum_\pm\partial_s f(\pm\Omega_e)[p_\pm^e]+\text{negligible}$ (norm $O(e^{-c\gamma H})$), while off contact charts $\rr_t^J$ is negligible. Moreover, $\partial_a\log\Omega_e=H(\bar x_u-\bar x_v)-(1-s)^{-1}\dd s/\dd a$ has definite sign (the dominant weights of $u_i,v_j$ are separated by $\ge l$), so $f(\pm\Omega_e)$ has uniformly bounded variation across the chart and jumps by $-1$ (birth) or $+1$ (death) for $+\Omega_e$ and $0$ for $-\Omega_e$.
+
+To make operators independent of the choice of window, replace the exterior cuts of a contacting pair $(l_i,r_j)$ by \emph{canonical supports}: going outward from $l_i$ (resp.\ $r_j$), cut at the first Brownian point rising above $l_i$ (resp.\ dropping below $r_j$) by $1+10\eta$. Whenever the contact is at distance $\ge 4p$ from the ends of $J$, both exterior cuts occur within $2p$ by the barrier condition, discarding only $O(e^{-c\eta H})$ norm, and the local contact coincides with the exact full-chain Brownian contact. On these canonical supports, the local difference equation of Section~\ref{sec:ramp} yields full-chain phase propagation
+\begin{equation}\label{eq:kibble-phase}
+  U(s',s)p_\pm^e(s) = e^{\mp i\tau\int_s^{s'}\Omega_e\,\dd\zeta}p_\pm^e(s') + O(e^{-c\gamma H})
+\end{equation}
+throughout $|a-a_e|\le\Delta$.
+
+Select all full-chain contacts at $|a|\le a_*$ whose left endpoints lie in cells with only separated, unmarked cells within distance $30p$, and set $Z_e(s)=\1_{\{|a-a_e|\le\Delta\}}\sum_\pm\partial_s f(\pm\Omega_e)[p_\pm^e]$. Combining Lemma~\ref{lem:kibble-patchR} on $50p$-separated rows with~\eqref{eq:kibble-budget} on the remaining $O(L\ell^C\eta)$ exceptional rows yields $\E\1_{\mathrm{global}}\int_{s_0}^{1-s_0}\|\rr_t-\sum_{e\text{ selected}}Z_e(s)\|_1\,\dd s=o(L)$. Conjugating by $U(s_*,s)$, integrating via~\eqref{eq:kibble-phase}, and substituting into~\eqref{eq:kibble-flow} proves
+\begin{equation}\label{eq:kibble-balance}
+  \widehat P_0 = F + \sum_{\cB_-'} Q_e - \sum_{\cD_-'} Q_e + E_0,
+  \qquad
+  \widehat P_1 = F + \sum_{\cD_+'} Q_e - \sum_{\cB_+'} Q_e + E_1,
+\end{equation}
+with $\E\1_{\mathrm{global}}(\|E_0\|_1+\|E_1\|_1)=o(L)$.
+
+\subsection{Macroscopic rank tracking and proof of Theorem~\ref{thm:kibble-main}}
+
+On $[0,L]$, let $m,d,b$ be the full Brownian counts of Section~\ref{sec:ramp}. In addition to~\eqref{eq:ramp-fractions}, bounding outer-remainder births in expectation via Cauchy--Schwarz against the exponential tail of the remainder lengths and the quadratic second moment of disjoint unit drops yields
+\begin{equation}\label{eq:kibble-counts}
+  \E(m-1+d+b) \le \Bigl(\frac{1}{2}+2I_*\Bigr)L + O(1).
+\end{equation}
+Subtracting~\eqref{eq:kibble-balance}, tracing against $I-\widehat P_0$, using~\eqref{eq:kibble-counts} (with trivial bound $n$ off the global event of probability $O(e^{-cH^2})$), and applying~\eqref{eq:kibble-bridge} proves the upper bound $\limsup H^2\rho(\tau)/\sigma^2\le \frac{1}{2}+2I_*$.
+
+For the lower bound, at $a=0$ exclude any positive interval or interior negative gap whose left endpoint lies within $200p$ of a nonseparated or marked cell; the excluded count $k_{\mathrm{bad}}$ satisfies $\E k_{\mathrm{bad}}=o(L)$ by Cauchy--Schwarz against the bounded second moment of zero-tilt endpoints per cell. Every retained zero-tilt pair has length $\le 2p$ and neighboring extrema within $2p$. Follow each retained positive interval without a past merger backward to its birth (which occurs after $-a_*$ and is selected by the $200p$ margin) inside one fixed standard window; its two coordinates propagate separately with zero phase across all polynomially many fixed-cut noncontact steps and uninvolved contact charts (switching supports at chart boundaries with negligible norm error), delivering $[p_i]$ in $\sum_{\cB_-'}Q_e$ up to negligible norm error. Symmetrically, following each retained unsplit negative gap forward to its death delivers $[q_j]$ in $\sum_{\cD_+'}Q_e$.
+
+Choosing subspaces $V_0\subset\operatorname{span}\{p_i\}$ orthogonal to $\sum_{\cD_-'}Q_e$ and $V_1\subset\operatorname{span}\{q_j\}$ orthogonal to $\sum_{\cB_+'}Q_e$ gives $\|(I-\widehat P_\alpha)V_\alpha\|_2^2=o_{\PP}(L)$ ($\alpha=0,1$), with total deleted codimension relative to the full $m\times(m-1)$ overlap matrix at most $2d+2b+k_{\mathrm{bad}}$. By particle-hole symmetry and singular-value interlacing (as in Section~\ref{sec:ramp}),
+\[
+  \av{\cN} = \|(I-\widehat P_0)\widehat P_1\|_2^2
+  \ge \sum_{j=1}^{(m-1-2d-2b-k_{\mathrm{bad}})_+}\sin^2\frac{\pi j}{2m} - o_{\PP}(L).
+\]
+Dividing by $L$ and applying~\eqref{eq:ramp-fractions} ($m/L\to\frac{1}{2}$, $(m-1-2d-2b-k_{\mathrm{bad}})_+/L\ge R_*-o_{\PP}(1)$) yields the Riemann-sum lower bound in probability:
+\[
+  \frac{\av{\cN}}{L} \ge \frac{1}{2}\int_0^{2R_*}\sin^2\Bigl(\frac{\pi x}{2}\Bigr)\,\dd x - o_{\PP}(1)
+  = \frac{R_*}{2} - \frac{\sin(2\pi R_*)}{4\pi} - o_{\PP}(1).
+\]
+By nonnegativity of $\av{\cN}/L$, Fatou's lemma, and~\eqref{eq:kibble-bridge}, this passes to $\liminf_{\tau\to\infty} H^2\rho(\tau)/\sigma^2$, completing the proof of Theorem~\ref{thm:kibble-main} and Theorem~\ref{thm:E}. \qed
+
+\appendix
+
+\section{Reproducibility and Formal Verification}\label{app:verify}
+
+The release accompanying this monograph provides two independent machine checks:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Finite-chain numerical identity checks.} Executable Python scripts verify the finite-volume spin determinant identities~\eqref{eq:bulk-spin}, \eqref{eq:bulk-detB}, \eqref{eq:bulk-lossupper}, the McCoy--Wu transfer-matrix Schur complement $G_R G_R^T=I+A_R+K(1)e_R e_R^T$, the projected slow-state overlap and residual formulas of Lemma~\ref{lem:overlap} across $80$ random chain and layered-plane realizations, the persistence eigenfunction~\eqref{eq:persistence-eigen}, the fragmentation left eigenfunction $b(z)$, the Brownian flux integral~\eqref{eq:ramp-flux} to $10^{-13}$ precision, and the dimerization overlap singular values $\sin^2(\pi j/(2m))$.
+\item \emph{Lean~4.36.0 formalization.} A self-contained Lean~4.36.0 library built against Mathlib~v4.36.0 machine-checks the core unconditional algebraic, spectral-decimation, and exponent identities—including Fisher's golden-ratio characteristic equations $x^2-\frac{3}{2}x+\frac{1}{4}=0$ and $\nu^2-3\nu+1=0$, the exact killed-Markov persistence generator identity~\eqref{eq:persistence-eigen}, the Schur-complement rank-one determinant and trace chord bounds of Lemma~\ref{lem:loss}, the Refael--Moore renewal moments $\E T=3$, $\Var T=7$, and CLT variance factors $\frac{7}{216}$ and $\frac{7}{108}$, the fragmentation eigenvalue relations and surviving-length constants of Theorem~\ref{thm:D}, the critical thermal Robin dispersion and $\pi^2\sigma^2/8$ saturation bound of Theorem~\ref{thm:B}, and the Kibble--Zurek universal flux constants $I_*=\pi^2/36-1/6$, $R_*>0$, and positive lower bound $\frac{R_*}{2}-\frac{\sin(2\pi R_*)}{4\pi}>0$ of Theorem~\ref{thm:E}—together with typed headline interfaces wired to the unconditional core, audited with only the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The analytic, probabilistic, and operator-theoretic proofs remain on paper.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{cfs}
+T.~Caneva, R.~Fazio, and G.~E.~Santoro,
+Adiabatic quantum dynamics of a random Ising chain across its quantum critical point,
+Phys.\ Rev.\ B \textbf{76} (2007), 144427.
+
+\bibitem{dz}
+A.~Dembo and O.~Zeitouni,
+\emph{Large Deviations Techniques and Applications},
+2nd ed., Stochastic Modelling and Applied Probability, vol.~38, Springer, Berlin, 2010.
+
+\bibitem{dziarmaga}
+J.~Dziarmaga,
+Dynamics of a quantum phase transition in the random Ising model: Logarithmic dependence of the defect density on the transition rate,
+Phys.\ Rev.\ B \textbf{74} (2006), 064416.
+
+\bibitem{fisher1992}
+D.~S.~Fisher,
+Random transverse field Ising spin chains,
+Phys.\ Rev.\ Lett.\ \textbf{69} (1992), 534--537.
+
+\bibitem{fisher1995}
+D.~S.~Fisher,
+Critical behavior of random transverse-field Ising spin chains,
+Phys.\ Rev.\ B \textbf{51} (1995), 6411--6461.
+
+\bibitem{fisher-young}
+D.~S.~Fisher and A.~P.~Young,
+Distributions of gaps and end-to-end correlations in random transverse-field Ising spin chains,
+Phys.\ Rev.\ B \textbf{58} (1998), 9131--9141.
+
+\bibitem{griffiths}
+R.~B.~Griffiths,
+Correlations in Ising ferromagnets. I,
+J.\ Math.\ Phys.\ \textbf{8} (1967), 478--483.
+
+\bibitem{ghs}
+R.~B.~Griffiths, C.~A.~Hurst, and S.~Sherman,
+Concavity of magnetization of an Ising ferromagnet in a positive external field,
+J.\ Math.\ Phys.\ \textbf{11} (1970), 790--795.
+
+\bibitem{im}
+F.~Igl\'oi and C.~Monthus,
+Strong disorder RG approach of random systems,
+Phys.\ Rep.\ \textbf{412} (2005), 277--431.
+
+\bibitem{ir}
+F.~Igl\'oi and H.~Rieger,
+Random transverse Ising spin chain and random walks,
+Phys.\ Rev.\ B \textbf{57} (1998), 11404--11420.
+
+\bibitem{kmt}
+J.~Koml\'os, P.~Major, and G.~Tusn\'ady,
+An approximation of partial sums of independent RV's, and the sample DF. II,
+Z.\ Wahrscheinlichkeitstheorie verw.\ Gebiete \textbf{34} (1976), 33--58.
+
+\bibitem{lr}
+E.~H.~Lieb and D.~W.~Robinson,
+The finite group velocity of quantum spin systems,
+Commun.\ Math.\ Phys.\ \textbf{28} (1972), 251--257.
+
+\bibitem{mccoywu}
+B.~M.~McCoy and T.~T.~Wu,
+Theory of a two-dimensional Ising model with random impurities. I,
+Phys.\ Rev.\ \textbf{176} (1968), 631--643.
+
+\bibitem{np}
+J.~Neveu and J.~Pitman,
+Renewal property of the extrema and tree property of the excursion of a one-dimensional Brownian motion,
+in \emph{S\'eminaire de Probabilit\'es XXIII}, Lecture Notes in Math., vol.~1372, Springer, Berlin, 1989, pp.~239--247.
+
+\bibitem{rm}
+G.~Refael and J.~E.~Moore,
+Entanglement entropy of random quantum critical points in one dimension,
+Phys.\ Rev.\ Lett.\ \textbf{93} (2004), 260602.
+
+\end{thebibliography}
+
+\end{document}

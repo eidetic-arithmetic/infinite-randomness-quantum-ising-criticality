@@ -1,0 +1,10 @@
+=== Running scripts/check_bulk.py ===
+All 80 dense spin/transfer comparisons and all cut tests passed.
+
+=== Running scripts/verify_constants.py ===
+[Theorem A] Golden-ratio persistence eigenfunction verified: x=0.190983005625, nu=0.381966011250
+[Theorem B] Critical thermal Robin dispersion & pi^2/8=1.233700550136 verified
+[Theorem C] Refael--Moore renewal verified: E[T]=3, Var(T)=7, (log 2)/6=0.115524530093
+[Theorem D] Fragmentation left eigenfunction b(z) & drifted Palm renewal verified: dim=0.809016994375
+[Theorem E] Kibble--Zurek flux & dimerization verified: I_*=0.107489011141, R_*=0.070043955435, c_lo=0.001119653517, c_hi=0.714978022283
+All analytical constant, eigenfunction, and spectral checks passed.
