@@ -1,0 +1,838 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+\title{The random Ising field in logarithmic time\\
+\large Joint spin laws, the thermal equation of state and the zero-temperature field singularity}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the joint scaling law of the critical
+random Ising spin field at times with prescribed
+logarithmic separations. A Brownian cluster gives
+the same sign to all observations closer in log time
+than its deletion height. At finite thermal circumference
+the surviving positive slopes carry independent signs.
+The time average sees exactly these surviving clusters.
+We use this distinction to study response to a longitudinal
+field, including the leading susceptibility and pressure
+coefficients.
+\end{abstract}
+
+\section{Observations and statement}
+
+Use the full-line zero-field systems of
+\texttt{signed.tex}. The random transverse-field Ising
+chain has terms $-(h_i X_i+j_i Z_i Z_{i+1})/2$ and
+$W_i=\log(j_i/h_i)$. The McCoy--Wu plane or cylinder
+has vertical couplings $J_i$ and horizontal couplings
+$b_i$ to the next column, with
+$W_i=2J_i+\log\tanh b_i$. The pairs are i.i.d.\ in a
+fixed compact subrectangle of $(0,\infty)^2$, with
+$\E W_i=0$ and $\Var W_i=\sigma^2>0$.
+Write $P(0)=0$, $P(i+1)-P(i)=W_i$ with linear
+interpolation and $P_H(x)=P(H^2 x)/H$.
+
+Take inverse temperature or vertical circumference
+$\beta=\exp(hH)$ with fixed $0<h<\infty$, rounded
+down in the plane. Also allow $h=\infty$ denoting
+the ground state or infinite plane. Use free spatial
+limits. Conditional spin expectations given the
+environment are written $\av{\cdot}_\beta$ and disorder
+expectations $\E$. The joint imaginary-time law in
+the chain is given by the ordinary positive spin
+process of the product formula, or equivalently its
+time-ordered matrix products. In particular all the
+finite-graph ferromagnetic comparisons in
+\texttt{signed.tex} apply, first on finite temporal
+meshes and then by passage to the limit. For $t$ in
+the time circle or line put
+\[
+      \Phi_{H,t}(g)=H^{-\phi}\sum_i g(i/H^2)Z_i(t),
+       \qquad \phi=(1+\sqrt5)/2,\quad \nu=2-\phi,\quad x=\nu/2 .
+\]
+Use compactly supported real continuous tests, also
+allowing interval indicators and their products with
+continuous tests.
+
+Consider any finite list of times $t_j=t_j(H)$ such
+that their distances on the line or shortest circular
+distances satisfy
+\[
+          H^{-1}\log(1+\operatorname{dist}(t_i,t_j))
+                        \longrightarrow d_{ij}\in[0,h].
+\]
+For $h=\infty$ infinite limiting distances are allowed.
+The limiting array satisfies
+$d_{ij}\le\max(d_{ik},d_{kj})$ by the triangle inequality.
+
+Use the positive-slope measures $\mu_s$ of
+\texttt{support.tex} on a Brownian potential $B$ of
+variance rate $\sigma^2$. They have the normalization
+in \texttt{field.tex}. We describe the signed law
+conditionally on this one path. Start at any dyadic
+height $s<h$, with the positive $s$-slopes $J$.
+The component on $J$ for time index $j$ has measure
+\[
+                    c_1\epsilon_{J,j}\,\mu_s|_J,
+\]
+where $c_1>0$ is the microscopic constant of
+Theorem 1.1 of \texttt{field.tex}. Follow $J$ upwards
+through mergers until the first deletion of a positive
+ancestor, or until reaching height $h$, whichever
+comes first.
+\begin{itemize}
+\item If deleted first, label $J$ by that deleted
+positive interval $D$ of absolute height $u_D$.
+All $J$ with this label use the same sign for indices
+in each equivalence class $d_{ij}<u_D$, and independent
+signs for different classes.
+\item Otherwise label $J$ by the containing positive
+$h$-slope. It gets a single sign for every time index.
+\end{itemize}
+All signs are fair and independent between distinct
+labels. In the infinite case every starting slope
+eventually has a deletion label, as shown in
+\texttt{signed.tex}. With probability one no deletion
+height equals any of the fixed positive $d_{ij}$ or
+a fixed finite $h$, by the continuous height laws.
+The sums over $J$ converge against tests as $s\downarrow0$
+in every finite $L^p$ by the independent-sign estimates
+of Section 2 in \texttt{signed.tex}. Indeed each
+individual time has exactly the same estimates on
+the small-scale tail. Denote the joint limit by
+$\Phi_{h,j}^B$.
+
+\begin{theorem}\label{spacetime}
+Jointly with $P_H\Longrightarrow B$, the conditional
+laws of any finite test vector of $\Phi_{H,t_j}$
+converge in distribution as random probability measures
+to those of $\Phi_{h,j}^B$ given $B$. All mixed
+conditional moments converge jointly in distribution
+and the annealed moments converge.
+\end{theorem}
+
+The inputs from \texttt{signed.tex} are the
+equal-time comparison by labels, the positive-measure
+convergence used there and the independent-sign series
+bounds. We give the additional comparisons needed at
+unequal times and with a temperature cutoff.
+
+\section{Uniform moment and spatial estimates}
+
+For sites at distances $O(H^2)$ within a fixed spatial
+window the bound
+\begin{equation}\label{sing}
+         0\le\E\av{\prod_{j=1}^k Z_{i_j}(t_j)}_\beta
+                    \le C^k\prod_{j=1}^k (1+D_j)^{-x}
+\end{equation}
+holds for even $k\ge2$, where $D_j$ is the smaller
+adjacent spatial gap in the sorted list, ignoring
+missing gaps. The constant may depend on $h$ and
+the window, but is uniform in the times. In the
+infinite case the disjoint plus pins in Section 3 of
+\texttt{signed.tex} work directly, since different
+windows factor at all times. We check the modification
+for finite $h$.
+
+With two plus pins at radius $r\le C_0 H^2$, repeat
+the dyadic proof of the uniform magnetization lemma
+there, starting at $a_0=\theta\sqrt r$ with fixed
+$\theta>0$ small enough that $2a_0\le hH/2$.
+In that proof the two first-range pins at any tested
+scale $a\le a_0$ give an interval of size $O(H^2)$
+on the success event. The largest potential drop
+there is at most $2a+O(1)$, so its gap is at least
+$c H^{-2} e^{-2a}$ by the pinned inverse bound of
+\texttt{field.tex}. The thermal correction to the
+ground-state or top-transfer magnetization is then
+at most
+\[
+                    C\,2^{O(H^2)}
+                         \exp[-c\beta H^{-2}e^{-2a}],
+\]
+by expansion in an orthonormal basis of energy
+eigenvectors. This is smaller than any inverse power
+of $H$ uniformly. The previous-failure cost at the
+$j$-th dyadic step remains at most $C e^{-c 2^j}$
+by independent increments. Thus the mean two-pin
+magnetization is at most $C r^{-x}$ also here,
+with bounded $r$ absorbed into the constant.
+The disjoint pin proof gives \eqref{sing}.
+
+We record the stronger integrability consequence
+\begin{equation}\label{sub}
+             \|\Phi_{H,t}(g)\|_{L^k}
+                   \le C_K\,\|g\|_\infty k^x
+                      \qquad(k\ge2)
+\end{equation}
+in joint spin and disorder law, for tests supported
+in a fixed compact window $K$. It suffices to use
+even integers. On a window of $N=O_K(H^2)$ sites,
+sort the $k$ indices, at cost at most $k!$. In
+\eqref{sing} expand the lesser-gap bounds by choosing
+one adjacent gap for each site. Each gap receives
+an exponent in $\{0,x,2x\}$ and their sum is $kx$.
+There are at most $2^k$ choices. Include also the
+initial unweighted gap from the left boundary.
+For each choice sum over these $k$ nonnegative integer
+gaps of total at most $N$. On unit intervals
+$(1+j)^{-b}\le\int_j^{j+1} u^{-b}\dd u$ for
+$0\le b<1$. Thus the sum is at most the simplex
+integral of the product of powers, bounded by
+\[
+           \frac{C^k (N+k)^{(1-x)k}}{\Gamma(1+(1-x)k)}
+\]
+by the beta integral. For $k\le H^2$ use the normalizing
+factor $H^{-\phi k}$ and Stirling's bounds. For larger
+$k$ use $|\Phi_{H,t}(g)|\le C_K H^{2-\phi}\|g\|_\infty$.
+This proves \eqref{sub}, also for normalized time
+averages by Jensen. In particular exponential moments
+of every fixed order are uniformly integrable, even
+for absolute values of finitely many such observables.
+As in \texttt{signed.tex} the contribution to any
+fixed moment from a pair of spatial arguments within
+$\eta$ in scaled units has limsup at most
+$C_k\eta^{1-\nu}$.
+
+\section{The time threshold of a label}
+
+All comparisons below concern sites of positive
+starting slopes at height $s$ on interior compact
+subintervals, with $s<h/8$ when $h$ is finite.
+As in Sections 4--5 of \texttt{signed.tex}, use a
+sequence of rescaled potentials converging locally
+uniformly to the Brownian path. All the pertinent
+slopes and witnesses are in a bounded rescaled
+window for a fixed finite list of starting intervals.
+The compact-subinterval argument there gives uniform
+positive margins in the outward range test through
+any compact range of scales before the first deletion,
+including intervening sign-preserving mergers.
+
+We use a consequence of reflection across a time
+midpoint valid for $0\le u\le v\le\beta/2$:
+\begin{equation}\label{reflection}
+          \av{Z_i(0)Z_j(u)}_\beta
+                   \ge\av{Z_i(0)Z_j(v)}_\beta .
+\end{equation}
+For even period reflect at $(u+v)/2$ and the opposite
+axis. The differences of the two mirror pairs
+$(0,u+v)$ and $(u,v)$ have nonnegative product
+expectation, by the conditional zero-field ferromagnet
+on the nonzero differences in the reflection proof
+of \texttt{signed.tex}. The same argument holds for
+odd period, with one axis through sites and one through
+edges. On the mesh use integer separations, and on
+the line take large-circle limits. Expansion of the
+differences gives \eqref{reflection}.
+
+\begin{lemma}\label{pair}
+For two sites $i,j$ in the indicated compact
+subintervals and times of limiting log separation $d$,
+the following estimates hold for all sufficiently
+large $H$, with $\tau$ the actual separation:
+\begin{align*}
+   \av{Z_i(0)Z_j(\tau)}_\beta
+     &\ge M_i(sH) M_j(sH)-O(e^{-c H})
+                          &&\text{for a shared sign},\\
+   \av{Z_i(0)Z_j(\tau)}_\beta
+     &\le C e^{-cH}         &&\text{for distinct signs}.
+\end{align*}
+Here $M_i(a)$ is the first-range one-pin magnetization
+in \texttt{field.tex}. The sign rule is the one of
+Section 1, and constants may depend on the limiting
+path, $s$, the subintervals and the limiting distances.
+\end{lemma}
+\begin{proof}
+It is sufficient to compare on free finite intervals
+for lower bounds and with imposed constant or plus
+columns for upper bounds, by Griffiths monotonicity.
+
+\emph{Two sites sharing a deletion early enough to
+be resolved in the thermal period.}
+Suppose the deletion height is $u_D<h$ and $d<u_D$.
+Take the final positive interval just before deletion
+at a regular scale $a$ strictly between $d$ and $u_D$,
+after the two starting intervals have merged and
+after any subsequent merger into this final interval.
+Increase $a$ slightly if necessary to have $a>s$.
+Its absolute height is $u_D$ and largest internal
+drop is strictly below $a$. The common-mode proof
+of Lemma 4.1 in \texttt{signed.tex} gives a free
+interval ground-state correlation at time $e^{aH}$
+at least $M_i(sH)M_j(sH)-O(e^{-cH})$, using integer
+rounding if necessary. At finite $h$, the first
+excitation energy is also bounded below by
+$\exp[-u_D H-o(H)]$, by the explicit upper triangular
+inverse and the fact that the slope endpoints are
+its global extrema. Thus the thermal correction at
+that time is negligible. Indeed expansion of the
+normalized trace differs from its ground-state
+matrix element by at most a constant times the
+dimension times the exponential of minus the gap
+times $\beta-e^{aH}$, with the partition function
+error bounded similarly. This proves the lower bound
+by \eqref{reflection} since eventually $\tau<e^{aH}$.
+
+\emph{Two sites on the same residual positive slope.}
+Here $h$ is finite. On this free interval the height
+is greater than $h$ and the largest drop is less
+than $h$, with strict margins. In the excitation
+spectrum normalized to lowest energy zero, the
+first energy $e_1$ and the next $e_2$ satisfy
+$\beta e_1\le e^{-cH}$ and $\beta e_2\ge e^{cH}$
+by the rank-one inverse argument of \texttt{signed.tex}.
+Its proof of the first-mode overlap, using observation
+scale $h$ and starting scale $s$, gives
+\[
+     \left||\av{\psi,Z_i\psi_1}|-M_i(sH)\right|\le C e^{-cH}
+\]
+and the same for $j$. Here $\psi,\psi_1$ are real
+unit ground and first excited vectors. At half period
+only transitions between these two vectors contribute
+up to negligible error, since terms with higher
+energies are bounded in total by
+$2^{O(H^2)}\exp[-c\beta e_2]$. The diagonal matrix
+elements vanish by flip parity. The two cross terms
+are equal up to an $O(e^{-cH})$ error also for odd
+period, and the partition function is $2+O(e^{-cH})$.
+The product of the two spin matrix elements is
+nonnegative by the infinite-time free-interval sign
+argument. Thus \eqref{reflection} again proves the claim.
+
+\emph{A common deletion but distinct temporal signs.}
+Write $u=u_D<d\le h$. Choose $v>u$ sufficiently close
+that $2v-u<d$, both neighboring negative slopes
+just before deletion have heights greater than $v$,
+and no further merger affects the deleted interval
+through $v$. If the deleted positive slope runs from
+$a$ to $b$ in spatial coordinates, move left from
+$a$ until the first rise of $v$ above $B(a)$, and
+right from $b$ until the first fall of $v$ below
+$B(b)$. Both points exist inside the respective
+neighboring negative slopes. Use them as plus pins
+after rescaling and rounding. The potential on the
+interval between the pins has range $2v-u$.
+Indeed on the left piece it lies between $B(a)$ and
+$B(a)+v$, on the right between $B(b)-v$ and $B(b)$,
+and the middle is confined to its endpoint range.
+The first-range windows of both sites at $v$ fit
+inside, and the two sites now have strictly negative
+range tests. To allow for rounding and path errors
+one can test at a slightly smaller regular scale still
+above $u$. The two ground magnetizations with these
+pins are exponentially small by the one-frequency
+bound, whereas the gap is at least
+$\exp[-(2v-u)H-o(H)]$ by the pinned inverse bound.
+The separation times this gap grows exponentially
+in $H$. Thus the thermal two-spin expectation there
+is exponentially small, since all terms beyond the
+product of ground magnetizations are bounded by
+$2^{O(H^2)}$ times the exponential of minus the gap
+times $\tau$. The ground-state bound uses only the
+single exponential with this gap.
+
+\emph{Distinct spatial labels.}
+If one of the slopes has a deletion before $h$, take
+the earlier such deletion at $u$. The same two
+flanking pins work with $2v-u<h$, since the other
+spatial label is outside the flanks. The first
+thermal magnetization is exponentially small by
+the gap bound and the second site is separated by
+the pin, giving the result at every time. If both
+labels are positive residual $h$-slopes, an intervening
+negative $h$-slope has absolute height strictly above
+$h$. Require the two endpoints of that negative slope
+to be constant columns with signs free. This increases
+the correlation. The effective interaction between
+them has spin correlation
+\[
+             \prod_l\tanh\big(\beta\varphi(s_l)/2\big)
+\]
+by the endpoint product formula in \texttt{thermal.tex},
+where $s_l$ are the singular values of the lower
+bidiagonal pinned matrix on that interval and
+$\varphi(s)=s$ or $2\operatorname{arsinh}s$. Its least
+singular value is at most $e^{-(h+c)H}$ by the
+inverse entry across the full drop. Hence this product
+is exponentially small. The extensions on either side
+have partition functions independent of the sign
+on their respective adjacent column, by spin flip.
+Conditional expectations of the two spins are bounded
+multiples of these respective signs by the same symmetry.
+Thus the product bounds the requested correlation
+at all separations. This exhausts the comparisons.
+\end{proof}
+
+\subsection{Completion of the joint law}
+
+We specify how the conditional moment argument uses
+the new comparisons. For any fixed even moment first
+omit a neighborhood of all spatial diagonals, of
+limsup cost $O(\eta^{1-\nu})$ by \eqref{sing}.
+Use continuous spatial cutoffs at separation $\eta$
+and $2\eta$, with interval endpoints harmless by
+nonatomicity. Take a dyadic $s$ sufficiently small
+that $s<h/8$ and use the convergence
+\[
+     \left(P_H,\ H^{-\phi}\sum_i M_i(sH)\delta_{i/H^2}\right)
+                   \Longrightarrow (B,c_1\mu_s)
+\]
+of \texttt{field.tex}. On the Brownian event that
+every one-sided window of length $\eta/8$ in the
+compact test region reaches range $2s$, the disjoint
+first-range pins are available on a representation
+of this convergence for all large $H$. This event
+has probability tending to one as $s\downarrow0$.
+The upper bound on every moment is the product of
+the separate two-pin magnetizations. In these windows
+the thermal ones equal the ground ones up to a
+negligible error by the same gap bound as in Section 2.
+The latter may replace $M_i(sH)$ in the measure
+convergence with vanishing total variation error on
+compacts, by the gray-band comparison of
+\texttt{signed.tex}.
+
+On compact subintervals of the positive starting
+slopes, the moment for a tuple with every sign
+occurring evenly is bounded below by pairing equal
+signs in Griffiths' inequality and using
+Lemma~\ref{pair}. It is at least the product of the
+$M_i(sH)$ up to an exponentially small error.
+If a sign occurs oddly the zero-field pairing bound
+of \texttt{signed.tex}, valid also for distinct
+space-time points on the product-formula meshes,
+requires a pair with distinct signs. Lemma~\ref{pair}
+then gives an exponentially small upper bound.
+These errors remain negligible under the polynomial
+sums. Exactly these pairings of labels select the
+nonzero terms in the conditional independent-sign
+moments. As in \texttt{signed.tex} one removes the
+restriction to compact subintervals by the two-pin
+upper bound and nonatomicity of $\mu_s$. On the
+finite list of slope intervals the remaining integrals
+converge by weak convergence of products and the
+pathwise uniform comparisons.
+
+For distinct time indices the limiting conditional
+moment measures are still nonnegative and increase
+under refinement from $s$ to a smaller dyadic scale.
+Indeed the old labels, including their time equivalence
+classes, persist, and the added signs have new labels.
+They are uniformly integrable on compacts by the
+one-time moment bounds and H\"older's inequality.
+The limit has zero diagonal masses by monotone
+convergence from products of nonatomic measures.
+Thus first $s\downarrow0$ and then $\eta\downarrow0$
+give convergence of conditional moments, jointly
+with the potential. More explicitly one can use
+the coupled comparison for bounded Lipschitz tests
+of any finite list of moments, bounding the error
+outside the window event by twice the test bound
+times its complement probability. Odd moments vanish.
+All annealed moment limits follow by \eqref{sub}.
+The limiting conditional law is moment determinate
+by the square-summable independent-sign series,
+so the argument at the end of \texttt{signed.tex}
+gives Theorem~\ref{spacetime}.
+\qed
+
+\section{Time averages and bounded spatial fields}
+
+For $0<h<\infty$ let $\overline\Phi_H(g)$ be the
+uniform time average over the full circle of length
+$\beta=e^{hH}$. For the ground state or plane use the
+same notation for the uniform average on an interval
+of length $e^{hH}$ on the time line, with $h$ finite
+and positive for this observation. In the classical
+system use the corresponding integer sums. Conditional
+on $B$ define
+\begin{equation}\label{avg}
+      \overline\Phi_h^B(g)=
+                c_1\sum_{J\ {\rm positive\ at}\ h}
+                          \epsilon_J\int_J g\,\dd\mu_h .
+\end{equation}
+On the circle the signs are independent between these
+slopes. On the line use one fair sign for every common
+eventual deletion label of the positive $h$-slopes,
+independent between distinct labels. Only finitely
+many terms meet a given compact test window.
+
+\begin{theorem}\label{average}
+For either observation the conditional law of the
+averaged test vector converges jointly with the
+potential to the law of \eqref{avg} given $B$, as
+in Theorem~\ref{spacetime}. In particular the law
+of the averaged signed measure tested against finitely
+many functions has a locally finite signed measure
+as its limit. The same conclusions hold for conditional
+moment generating functions and their derivatives of
+any fixed orders at real arguments, with convergence
+of their expectations.
+\end{theorem}
+\begin{proof}
+To compute a mixed moment of the averages, sample
+one independent uniform time per insertion. Almost
+all such tuples in the limit have every pair of
+distinct indices at limiting log distance $h$.
+More precisely the probability any separation is
+below $e^{hH-\sqrt H}$ tends to zero. Restricted
+to the complementary set the comparisons of
+Lemma~\ref{pair} are uniform, by the strict margins
+from the finitely many deletion heights in the
+truncated argument. The discarded part has vanishing
+mean contribution by \eqref{sub}. Thus the conditional
+moment proof of Theorem~\ref{spacetime} applies with
+all off-diagonal limiting distances $h$. In those
+moments a deletion before $h$ assigns independent
+signs to each insertion index, so any term involving
+it vanishes. The other terms give precisely
+\eqref{avg} by restriction to the survivors. For
+the line case, observation times with limiting
+distance $h$ share every surviving label with
+deletion above $h$, even between different
+$h$-slopes. The same compact-subinterval and
+diagonal arguments give joint convergence. The
+exponential assertions follow by truncation from
+\eqref{sub} and Jensen's inequality, which bound
+higher absolute moments of the exponential tests
+and their fixed derivatives uniformly.
+\end{proof}
+
+Use a nonnegative longitudinal field, added as
+$-u_i Z_i$ to the quantum Hamiltonian or as
+$+u_i Z_i$ to the classical log weight per site and
+time. The same convention applies to fields supported
+on a specific time interval through the spin process.
+Take a test $g$ of bounded support and the field
+\[
+                  u_i=\frac{\lambda\, g(i/H^2)}
+                                {e^{hH}H^\phi}
+\]
+on the averaging window, using the actual rounded
+length as denominator in the classical case. The
+density relative to zero field is proportional to
+$\exp(\lambda\overline\Phi_H(g))$. For nonnegative
+fields in a finite time interval of the infinite
+process this is an ordinary local tilt, first
+defined at finite mesh in the chain and then passed
+to the limit.
+
+Group the positive $h$-slopes by their common sign
+in \eqref{avg} and write
+\[
+        A_D(g)=\sum_{J\ {\rm with\ label}\ D}\int_J g\,\dd\mu_h .
+\]
+For real $\lambda$ the log partition ratio and the
+mean of $\overline\Phi_H(f)$ after tilting converge
+in distribution and in annealed expectation to
+\begin{equation}\label{tilt}
+    \sum_D\log\cosh(\lambda c_1 A_D(g)),
+       \qquad c_1\sum_D A_D(f)\tanh(\lambda c_1 A_D(g)),
+\end{equation}
+respectively. Indeed the unperturbed mean is zero,
+so the denominator of the tilted average is at least
+one by Jensen. Theorem~\ref{average} therefore suffices
+for both claims by uniform integrability.
+
+\section{Uniform fields and the susceptibility amplitude}
+
+Set $h=1$, $H=\log\beta$ in this section. Let
+$m_\beta(u)$ be the disorder-averaged magnetization
+at one site under uniform longitudinal field $u\ge0$.
+Let $\Delta p_\beta(u)$ be the change in dimensionless
+pressure per unit space-time volume, using the quantum
+log partition function divided by inverse temperature
+and number of sites. Write $\chi_\beta$ for the right
+derivative of $m_\beta$ at zero.
+
+Let $W$ be the total intrinsic mass of a positive
+unit-height-scale slope in its Palm law. More precisely
+it is $W_z$ of \texttt{support.tex} with initial
+standard exponential excess $z$. In particular
+$\E_{\rm P} W=1+\phi$, where $\E_{\rm P}$ denotes
+this Palm expectation.
+
+\begin{theorem}\label{equation}
+For each $\lambda\ge0$ and
+$u=\lambda/(\beta H^\phi)$,
+\begin{align*}
+ H^\nu m_\beta(u)&\longrightarrow
+       \frac{\sigma^2 c_1}{2}
+             \E_{\rm P}\big[W\tanh(\lambda c_1 W)\big],\\
+ \beta H^2\Delta p_\beta(u)&\longrightarrow
+       \frac{\sigma^2}{2}
+             \E_{\rm P}\log\cosh(\lambda c_1 W),\\
+ \frac{\chi_\beta}{\beta H^{2\phi-2}}&\longrightarrow
+       \frac{\sigma^2 c_1^2}{2}
+           \left(3+4\phi+\frac{1+2\phi}{3+2\phi}\right).
+\end{align*}
+\end{theorem}
+
+\subsection{A summable spatial comparison}
+
+Write $\overline Z_i$ for the time average at one
+site. Uniformly in the time difference we have
+\begin{equation}\label{tail}
+ \E\av{Z_0(0) Z_r(t)}_\beta\le
+  \begin{cases}
+      C(1+|r|)^{-\nu},& |r|\le 4H^2,\\
+      C H^{-2\nu}\exp(-c|r|/H^2),& |r|>4H^2 .
+  \end{cases}
+\end{equation}
+The first bound is \eqref{sing}. For the second take
+$r>0$ by stationarity and put $L=\lfloor H^2\rfloor$.
+Require columns at both ends of each of the two
+centered windows of radius $L$ to be constant, with
+their signs free. Also require constant columns at
+successive spacings $L$ in the remaining gap, with
+a last shorter interval if needed. This increases
+the correlation. The signs have a zero-field
+nearest-neighbor Ising law because each intervening
+piece contributes a weight depending only on the
+relative sign. Hence the correlation of any two
+of them is the product of the consecutive sign
+correlations in between. Each such factor on a
+full length $L$ is at most one, and has expectation
+at most $1-c$ uniformly for large $H$. Indeed on
+the event the total potential increment is below
+$-2H$, the endpoint product in \texttt{thermal.tex}
+is at most $C e^{-H}$ by the inverse-entry estimate
+of Lemma~\ref{pair}. This event has probability
+bounded below by the central limit theorem.
+
+On the two outside observation windows, integrate
+out the farther endpoint sign conditionally on the
+nearer one. The conditional mean at the central
+site is odd in the nearer sign and bounded in
+magnitude by its two-plus-pin magnetization by
+monotonicity in the fixed signs. Thus the resulting
+two-spin correlation is at most the product of
+these two magnetizations and the intervening sign
+correlations. The factors use disjoint lists of
+random pairs. In particular the vertical energy
+of a constant endpoint is independent of its sign
+and drops out. The two-pin estimate of Section 2
+bounds the endpoint expectations by $C H^{-\nu}$.
+Taking expectations proves \eqref{tail}.
+
+\subsection{Passing to uniform fields}
+
+In finite volumes the derivative of a spin mean in
+a time-independent field at another spatial site is
+the time integral of their connected correlation.
+For nonnegative fields it is nonnegative and bounded
+above by the corresponding zero-field two-spin
+integral by Griffiths and GHS, first at finite mesh
+and then in the limit. The same bound applies to
+finite differences by integration. The free-volume
+means in nonnegative field converge by monotonicity
+under extension. Equation \eqref{tail} then implies
+\begin{equation}\label{kubo}
+       \chi_\beta=\beta\sum_{r\in\mathbb Z}
+                       \E\av{\overline Z_0\,\overline Z_r}_\beta .
+\end{equation}
+Indeed truncating the uniform source to finitely many
+sites gives the corresponding partial derivative at
+zero by the bounded local tilt. The omitted response
+divided by the field is bounded uniformly by the
+omitted nonnegative zero-field sum. This proves the
+right derivative and \eqref{kubo}. The pressure
+increment is $\int_0^u m_\beta(v)\dd v$ by integrating
+the finite-volume derivative and taking the spatial
+limit. The averaged finite-volume means have the
+same limit by stationarity of the disorder and
+monotonicity between a centered interior subinterval
+and the whole line.
+
+Take $f=\mathbf1_{[0,1]}$ and
+$g_R=\mathbf1_{[-R,R]}$ with $R>5$. The left side
+of the first assertion of Theorem~\ref{equation}
+equals the averaged tilted expectation of
+$\overline\Phi_H(f)$ for the uniform field, up to
+$O(H^{-\phi})$ by rounding. Replacing the field
+profile one by $g_R$ costs at most $C\lambda e^{-cR}$
+by the derivative comparison and \eqref{tail}. In
+fact the normalized covariance tail is bounded by
+\[
+      H^{-2\phi}\sum_{i/H^2\in[0,1]}
+        \sum_{|j|>R H^2}\E\av{\overline Z_i\overline Z_j}_\beta
+                    \le C e^{-cR},
+\]
+using $2\phi=4-2\nu$. Apply \eqref{tilt} at fixed
+$R$ and then send $R$ to infinity. In the circle
+case each label is just a positive unit-scale slope
+$J$. Its full mass is $W(J)$. The limit is
+\[
+       c_1 \E\sum_J \mu_1(J\cap[0,1])
+                                     \tanh(\lambda c_1 W(J)).
+\]
+By the Palm counting formula and translation of the
+unit window this is precisely the first right side.
+The same argument at zero field with the mixed second
+moment of $\overline\Phi_H(f),\overline\Phi_H(g_R)$
+and \eqref{kubo} gives
+$\sigma^2 c_1^2 \E_{\rm P} W^2/2$ for the normalized
+susceptibility. The pressure limit follows by
+integration in $\lambda$ with domination, for example
+by the uniform bound from \eqref{tail} and GHS.
+
+Finally the counting martingale in \texttt{support.tex}
+gives
+\[
+ \E_{\rm P} W^2=\E(1+\phi z)^2+
+       \int_0^\infty e^{-2\phi t}\E_{\rm P} Z(t)\dd t ,
+\]
+where $Z(t)$ here denotes total particle excess.
+The first term is $3+4\phi$. The expectations of
+the particle count and total excess solve the linear
+system with matrix
+$\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$
+and initial vector $(1,1)^T$. Thus the Laplace transform
+of the second coordinate at $2\phi$ is
+$(1+2\phi)/(3+2\phi)$. This proves Theorem~\ref{equation}.
+\qed
+
+\section{The infinite system in a weak longitudinal field}
+
+Let $m_i(u)$ be the conditional infinite-volume mean
+under a uniform longitudinal field $u>0$ on the full
+time line, with the ground-state convention in the
+chain. Use increasing free spatial limits, which
+exist by the ferromagnetic comparison. This is a
+random number determined by the disorder.
+\begin{theorem}\label{zero}
+As $H\to\infty$ put $u=e^{-H}$. For every $p>0$,
+\[
+           H^\nu\E |m_0(u)^p-M_0(H)^p|\longrightarrow0.
+\]
+Consequently the joint convergence of the positive
+field measures in \texttt{field.tex} includes the
+longitudinally induced magnetizations, with
+\[
+           H^{-\phi}\sum_i m_i(e^{-hH})^p\delta_{i/H^2}
+                      \ \Longrightarrow\ c_p\mu_h
+                             \qquad (0<h<\infty).
+\]
+The leading magnetization and pressure increments
+at zero temperature or in the plane are
+\begin{align*}
+         \E m_0(u)&\sim\frac{\sigma^2(1+\phi)c_1}
+                                {2(\log(1/u))^\nu},\\
+         \Delta p_\infty(u)&\sim
+               \frac{\sigma^2(1+\phi)c_1 u}{2(\log(1/u))^\nu}.
+\end{align*}
+Here the quantum pressure is minus the ground-state
+energy per site in the spatially averaged limit.
+\end{theorem}
+\begin{proof}
+First we prove a one-sided approximation. Use the
+range test $Y_0$ of \texttt{field.tex} and put
+$D_0=(\log H)^2$. Except with probability $O(D_0/H)$
+we have $|Y_0(H)|>20D_0$ and both first ranges through
+$H$ occur within $H^4$ steps. On this event,
+\begin{equation}\label{upper}
+             m_0(u)\le M_0(H)+O_N(H^{-N})
+                            \qquad\text{for every fixed }N.
+\end{equation}
+Indeed impose two plus pins as in the time comparison
+of Section 3 of \texttt{field.tex}. If the range test
+is positive use the first ranges $a=H-4D_0$. If
+negative choose $a$ with $a-Y_0(a)=H-4D_0$. In
+the latter case $Y_0(a)\le-8D_0$ by the $2$-Lipschitz
+bound on the left side and its value above $H+20D_0$
+at $H$. The two-pin gap in either case is at least
+$c H^{-4}e^{-H+4D_0}$. The two-pin magnetization at
+zero field agrees with $M_0(H)$ up to negligible
+error in the positive case by the common-prefix
+determinant comparison, and is negligible in the
+negative case by the one-frequency bound.
+
+Adding the field in this finite interval changes
+the quantum Hamiltonian in norm by at most $C H^4 u$.
+In the classical case the normalized symmetric
+transfer matrix is multiplied on either side by
+$\exp(u\sum Z_i/2)$, for the same bound on its norm
+change, and its top gap is at least a constant times
+the lower bound just given. The changes are negligible
+relative to the gaps. For example project the perturbed
+unit extreme eigenvector perpendicular to the original
+one and use the unperturbed spectral gap, bounding the
+eigenvalue change by the perturbation norm. This gives
+a vector error up to sign at most a constant times
+the ratio, hence the claim for the spin expectation.
+Since the pins increase it, \eqref{upper} follows.
+In particular $H^\nu \E (m_0(u)-M_0(H))_+\to0$,
+and $H^\nu\E m_0(u)^q$ is bounded for each $q>0$
+by the same comparison.
+
+For the reverse mean bound use the time-line average
+over length $e^H$ and spatial test $g=\mathbf1_{[0,1]}$.
+A field $\lambda/(e^H H^\phi)$ in this slab, zero
+elsewhere, is dominated by the uniform $u$ for large
+$H$ at each fixed $\lambda\ge0$, also with rounding.
+Griffiths' inequalities give by stationarity and
+\eqref{tilt}
+\[
+    \liminf H^\nu\E m_0(u)
+       \ \ge\ c_1\,\E\sum_D A_D(g)\tanh(\lambda c_1 A_D(g)).
+\]
+This uses the infinite-time zero-field process tilted
+on the finite slab. The comparison follows first on
+finite circles, and then by the infinite-period limit
+with the slab fixed. Let $\lambda$ tend to infinity.
+The right side increases to
+$c_1\E\mu_1([0,1])=\sigma^2(1+\phi)c_1/2$, regardless
+of the grouping of the unit-scale slopes by their
+later deletion labels. This equals the limit of
+$H^\nu\E M_0(H)$ by \texttt{field.tex}. Together
+with the one-sided estimate it proves the absolute
+mean assertion at $p=1$.
+
+For $p\ge1$ use Lipschitz continuity on $[0,1]$.
+For $0<p<1$ and fixed $\epsilon>0$, where both
+variables are below $\epsilon$ bound the difference
+of powers by $\epsilon^{p/2}$ times the sum of their
+$p/2$ powers. Elsewhere it is bounded by a constant
+depending on $p,\epsilon$ times the absolute difference
+of the variables, by the mean value theorem when
+both exceed $\epsilon/2$, and otherwise by their
+separation. First take the limit in $H$ and then
+send $\epsilon$ to zero. This proves the assertion
+for all positive powers. The spatial result follows
+by stationarity and summing the absolute error
+on compact windows, just as for the autocorrelation
+in \texttt{field.tex}. The pressure increment is the
+integral of the averaged magnetization by finite-volume
+differentiation and bounded convergence. Integration
+of the first asymptotic gives the second, for example
+by substituting $v=u t$ and using monotonicity for
+domination on $0<t<1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bulk} Companion manuscript, \texttt{bulk.tex},
+The golden-ratio bulk exponent in the random Ising
+chain and the layered Ising plane.
+\bibitem{thermal} Companion manuscript, \texttt{thermal.tex},
+Thermal correlation lengths in random Ising systems.
+\bibitem{support} Companion manuscript, \texttt{support.tex},
+A random measure on the surviving set of Brownian slopes.
+\bibitem{field} Companion manuscript, \texttt{field.tex},
+The continuum field of surviving Ising spins.
+\bibitem{signed} Companion manuscript, \texttt{signed.tex},
+The critical Ising spin field as a signed Brownian cluster series.
+\end{thebibliography}
+\end{document}

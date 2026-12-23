@@ -1,0 +1,769 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+\title{Entanglement of a random Ising ground state\\
+\large A count of Brownian range crossings with bounded mean error}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the critical transverse-field Ising chain with bounded
+independent disorder we couple ground-state entanglement
+to a renewal count. The same count approximates every
+fixed finite R\'enyi entropy of order at least one half,
+with bounded mean absolute error. We obtain the logarithmic
+coefficient and Gaussian fluctuations. The basic event is
+a crossing of two independent Brownian range functions.
+In the exact Majorana correlation matrix such a crossing
+contributes one unit to both the trace norm and the squared
+Hilbert--Schmidt norm of a cut block. To control the
+intermediate singular values we localize a derivative
+error on either side of the cut by the independent range
+on the other side.
+\end{abstract}
+
+\section{Statement}
+
+Let
+\[
+  \mathcal H=-\tfrac12\sum_{k=1}^n h_k X_k
+              -\tfrac12\sum_{k=1}^{n-1}j_k Z_k Z_{k+1}
+\]
+be the free transverse-field Ising chain, with Pauli flip
+and sign matrices $X,Z$. The pairs $(h_k,j_k)$ are i.i.d.\
+in a fixed compact subrectangle of $(0,\infty)^2$ and
+\[
+     \E\log(h_k/j_k)=0,\qquad
+     \Var\log(h_k/j_k)=\sigma^2>0 .
+\]
+The last $j_n$ is unused. For an interval $I$ let
+$\rho_I$ be the reduced state of the unique ground state
+and write $S_\alpha(I)=(1-\alpha)^{-1}\log\operatorname{tr}
+\rho_I^\alpha$ with natural logarithms, using the von
+Neumann entropy at $\alpha=1$.
+
+\begin{theorem}\label{one}
+Fix $0<\epsilon<1/2$ and $\epsilon n\le m\le(1-\epsilon)n$.
+For $I=[1,m]$ and every fixed $1/2\le\alpha<\infty$,
+\[
+  \E S_\alpha(I)=\frac{\log2}{12}\log n+O(1),
+ \qquad
+ \frac{S_\alpha(I)-\frac{\log2}{12}\log n}
+             {(\log2)\sqrt{(7/216)\log n}}
+           \ \Longrightarrow\ \mathcal N(0,1).
+\]
+Moreover all these entropies differ in $L^1$ by $O(1)$
+for fixed orders, uniformly in the indicated cuts.
+\end{theorem}
+
+This is the single spatial cut coefficient in the
+Refael--Moore prediction. The proof uses the Brownian
+ranges of the companion \texttt{bulk.tex}, where a
+survival exponent governs the magnetization. Here the
+number of crossings, including fluctuations in that
+number, controls an entanglement spectrum.
+
+\section{Reduction to two norms of a cut}
+
+Let $D$ be upper bidiagonal with diagonal $h_k$ and
+superdiagonal $-j_k$. Its orthogonal polar factor is
+$U=(DD^T)^{-1/2}D$. Put $C=U_{I,I^c}$.
+We write $\|\cdot\|_1,\|\cdot\|_2$ for the trace and
+Hilbert--Schmidt norms. If $s_l$ are the singular values
+of $C$ including zero padding to $|I|$, then
+\begin{equation}\label{entropy}
+ \left| S_\alpha(I)-(\log2)\|C\|_2^2\right|
+           \le K_\alpha(\|C\|_1-\|C\|_2^2).
+\end{equation}
+
+We justify this standard reduction. The real generators
+$\gamma_{2k-1}=X_1\cdots X_{k-1}Z_k$,
+$\gamma_{2k}=\gamma_{2k-1}X_k$ anticommute at distinct
+indices and have squares $I,-I$ respectively. In odd
+then even coordinates commutation with $-\mathcal H$
+acts on linear combinations by
+$\left(\begin{smallmatrix}0&-D^T\\-D&0\end{smallmatrix}\right)$,
+using $\gamma_{2k-1}\gamma_{2k}=X_k$ and
+$\gamma_{2k}\gamma_{2k+1}=Z_kZ_{k+1}$. For singular
+vectors $D x_l=d_l y_l$ the operator
+$\gamma((x_l,-y_l))/2$ kills the ground state by energy
+lowering. The ground state is unique by positivity.
+These operators and their transposes satisfy canonical
+anticommutation relations. Moving annihilators to the
+right yields Wick pairing, with odd-even contraction
+$U^T$ and distinct same-parity contractions zero.
+
+For a contiguous interval the corresponding generators
+starting their strings at its left endpoint give the same
+even products, and odd products have zero expectation by
+global flip. Apply real orthogonal changes to the two
+parities giving singular values $t_l$ of $U_{I,I}$
+on the odd-even diagonal. In these coordinates write
+$P_l$ for the product of the paired odd and even generators.
+The $P_l$ are commuting symmetric involutions and
+\[
+                  \rho_I=2^{-|I|}\prod_l(I_{\rm id}+t_l P_l)
+\]
+where $I_{\rm id}$ is the identity. Indeed the products
+of distinct generators form an orthogonal trace basis
+because each nonempty such product anticommutes with some
+generator and is traceless. The displayed density has
+the required Wick moments on that basis. All sign choices
+for $P_l$ occur once, as seen by tracing their joint
+projections. Since $t_l^2=1-s_l^2$ after ordering by
+orthogonality of $U$, the entropy is the sum of the
+binary R\'enyi entropies of
+$(1+\sqrt{1-s_l^2})/2$. As a function of $s$ each such
+summand is $O_\alpha(s)$ at zero for $\alpha\ge1/2$,
+and $\log2+O_\alpha(1-s^2)$ at one for finite $\alpha$.
+Subtracting $(\log2)s^2$ proves \eqref{entropy} by
+continuity on the remaining compact interval.
+
+\section{An integral of rank-one operators}
+
+Cut at the bond $j=j_m$ and detach the two chains.
+In even then odd order consider
+\[
+       K=\begin{pmatrix}0&D\\D^T&0\end{pmatrix}.
+\]
+Write $K_a$ for the two detached matrices, $a=1,2$
+from left to right, and $e_a$ for the coupled coordinate
+on each, the last even on the left and first odd on the
+right. The perturbation rejoining them is
+$-j(e_1e_2^T+e_2e_1^T)$. Put $\omega=e^{-\Gamma}$,
+$\Gamma\in\R$, and for each side define
+\[
+ F_a=(K_a^2+\omega^2 I)^{-1},\quad
+ r_a=e_a^TF_a e_a,\quad
+ \ell_a=\log(\omega r_a),\quad
+ v_a^+=\frac{\omega F_a e_a}{\sqrt{r_a}},\quad
+ v_a^-=\frac{K_a F_a e_a}{\sqrt{r_a}}.
+\]
+The vectors occupy complementary parities. Set
+\[
+ u=\log j+\tfrac12(\ell_1+\ell_2),\qquad
+ w(u)=\frac1{\pi\cosh u},\qquad
+             \int_{\R}w(u)\,\dd u=1 .
+\]
+Then the off-diagonal blocks of $U$ across the cut are
+\begin{align}
+   -U_{[1,m],[m+1,n]}&=\int_{\R} w(u)v_1^+(v_2^+)^T\,\dd\Gamma,
+                \label{direct}\\
+   U_{[m+1,n],[1,m]}^T&=\int_{\R} w(u)v_1^-(v_2^-)^T\,\dd\Gamma .
+                \label{reverse}
+\end{align}
+Here and below we suppress zero parity coordinates.
+Indeed $\operatorname{sign}K$ has $U$ in its upper right
+block, and equals $(2/\pi)\int_0^\infty
+\operatorname{Re}(K-i\omega I)^{-1}\dd\omega$.
+The detached resolvents $G_a=(K_a+i\omega I)F_a$
+have endpoint entries $i\omega r_a$. Block inversion
+gives the off-diagonal resolvent
+\[
+       \frac{j\,G_1e_1 e_2^T G_2}{1+j^2\omega^2 r_1 r_2}.
+\]
+Taking the two real parity blocks gives the formulas.
+
+We will use the following identities, with prime denoting
+differentiation in $\Gamma$:
+\[
+     |\ell'_a|\le1,\qquad
+        \|v_a^\pm\|^2=(1\pm\ell'_a)/2 .
+\]
+They follow from $r'_a=2\omega^2 e_a^TF_a^2 e_a$.
+For either sign, vectors at two scales on the same side
+have nonnegative inner product by the spectral theorem.
+For $\Gamma'\le\Gamma$ and sign $+$ a stronger bound is
+\begin{equation}\label{gram}
+ \av{v_a^+(\Gamma),v_a^+(\Gamma')}
+ \ \ge\ \frac{1+\ell'_a(\Gamma)}2
+        \exp\!\left[-\tfrac12
+              \int_{\Gamma'}^\Gamma(1-\ell'_a)\,\dd t\right].
+\end{equation}
+In fact $\omega^2 F_a$ is decreasing in $\Gamma$ and
+commutes with its value at the earlier scale. Use the
+smaller matrix twice in the numerator and the ratio of
+normalizing factors $\sqrt{\omega^2 r_a}$, whose log
+derivative is $(\ell'_a-1)/2$. For sign $-$ use instead
+the smaller $F_a$ twice, at $\Gamma'$, in the numerator
+with $K_a^2$. This gives the corresponding bound with
+$(1-\ell'_a(\Gamma'))/2$ and integral of $1+\ell'_a$.
+
+\section{Approximating the two boundary responses}
+
+On each half let $S_0=0$, with increments $\log(h_k/j_k)$
+read on bonds outwards from the cut. On a side of $p$
+sites these give $p-1$ steps. The two paths are independent.
+On the left an actual increment uses $h_{k+1}$ in place
+of $h_k$, a bounded telescoping modification, as detailed
+below. For a continuous path $S$ on $[0,l]$ starting
+at zero write $M_t,L_t$ for the running maximum and
+minimum. At scale $\Gamma>0$ let $T$ be the first
+attainment of range $\Gamma$, stopped at $l$ if earlier.
+Put
+\[
+   A(S,\Gamma)=\Gamma+L_T
+       =\min_{0\le t\le l}\max(M_t,\Gamma+S_t).
+\]
+The equality follows by taking a time of the minimum
+through $T$, since before a hit $\Gamma+S_t\ge\Gamma+L_T$
+on $[0,T]$ and after a hit $M_t\ge M_T=\Gamma+L_T$.
+With no hit use the overall minimum. Thus $A$ is
+$1$-Lipschitz in uniform path error. For linear
+interpolation the minimization can be done at integer
+times, using the next grid point in a descending hit
+and a prior minimum in an ascending hit.
+
+For the walk on either side,
+\begin{equation}\label{walk}
+ \left|\ell_a(\Gamma)-(\Gamma-2A(S,\Gamma))\right|
+                \le K+\log p .
+\end{equation}
+If the range is attained on a prefix of $k$ steps,
+$p$ on the right may be replaced by $k+1$.
+Here is a verification. With $l=p-1$ and $S$ the
+actual path, the inverse boundary diagonal $1/r_a$
+is the minimum with $f_0=1$ of
+\[
+   \sum_{k=0}^l d_k^2 e^{2S_k}(f_k-f_{k+1})^2+
+                  \omega^2\sum_{k=0}^l e^{2S_k} f_k^2,
+                    \qquad f_{l+1}=0 .
+\]
+This is the diagonal inverse variational formula after
+substituting $e^{S_k} f_k$ in the endpoint parity and
+using $K_a$ on those coordinates. On the right one
+uses the upper bidiagonal matrix in forward order,
+$d_k$ the local $h$. On the left one uses the transpose
+in reverse order, giving the same form with the indicated
+telescoping change. Thus the nominal path can be used
+within uniform constants.
+
+The minimum is within factors $C p$ of
+$\exp(2A-2\Gamma)$. For its upper bound take $f$ one
+through a minimizing index for $A$ and zero beyond.
+For its lower bound let $k+1$ be the first index where
+$|f_{k+1}|\le1/2$. The mass is at least
+$\omega^2 e^{2M_k}/4$, and Cauchy--Schwarz bounds the
+gradient cost below by $c e^{2L_k}/p$. Use
+$A\le\max(M_k,\Gamma+L_k)$ by testing at a time of
+$L_k$. If a prefix already attains the range the upper
+trial uses only that prefix, and for the lower estimate
+we may stop the energy there and omit the terminal pin.
+If no drop of $|f|$ occurs within the prefix, the mass
+through its maximum suffices. This proves \eqref{walk}.
+
+On each side couple the infinite walk to an independent
+Brownian path $B_a$ of variance rate $\sigma^2$ using
+the Koml\'os--Major--Tusn\'ady strong approximation.
+Use its simultaneous-prefix form, with uniform path
+error at most $C_K\log L$ on the first $\lceil L^4\rceil$
+steps except with probability $O(L^{-K})$ for any fixed
+$K$. This follows from the exponential tail estimate in
+the strong approximation and the Gaussian bridge bound
+on each interpolation interval. Use the restriction to
+the $p-1$ available steps for a finite side. Define
+\[
+         x_a(\Gamma)=\Gamma-2A(B_a,\Gamma),\qquad
+                y(\Gamma)=(x_1(\Gamma)+x_2(\Gamma))/2 .
+\]
+The Brownian paths here use the same finite horizons.
+On each dyadic interval $J=[L,2L]$, $L=2^k\ge2$,
+\begin{equation}\label{approx}
+      \sup_J|\ell_a-x_a|\le C_K\log L
+                \quad\text{except with probability }O(L^{-K}).
+\end{equation}
+Indeed if a side is longer than $\lceil L^4\rceil+1$,
+its Brownian range reaches $3L$ by the end of that
+prefix except with probability $O(e^{-cL^2})$ by
+independent increments on $L^2$-blocks. Then the nominal
+range reaches $2L$ there as well for large $L$. Apply
+the prefix estimate and the Lipschitz property. The
+good event for either side uses only that side.
+
+For an infinite Brownian path the maximum at a given
+range $\Gamma$ is uniform on $[0,\Gamma]$. In fact
+for $0<a<\Gamma$ it exceeds $a$ precisely up to null
+events when the exit from $(a-\Gamma,a)$ is at the upper
+end first. For a finite horizon $p-1>0$, on the event
+of a hit the distribution is dominated by this uniform
+law and on no hit by the law of $\Gamma$ plus the overall
+Brownian minimum. Thus the density of $x_a$ is bounded
+by
+\begin{equation}\label{density}
+          C\left(\Gamma^{-1}+(p-1)^{-1/2}\right).
+\end{equation}
+
+Between successive orientation changes of the Brownian
+range the maximum is affine in the range, of slope
+one if expanding at the maximum and zero if expanding
+at the minimum. To verify this description, start at a
+given range $\Gamma$ at the top and wait for a visit
+to the opposite running endpoint. This lower endpoint
+does not move before the visit. The probability of first
+reaching range $\Gamma'>\Gamma$ is $\Gamma/\Gamma'$
+by Brownian exit. At the switch the strong Markov
+property restarts the same rule with the endpoints
+reversed. Thus the orientation switches in $\log\Gamma$
+form a rate-one Poisson process from any given starting
+scale. The maximum is continuous through each switch.
+A finite horizon truncates this process and then $x_a$
+has slope $-1$ permanently, since $A=\Gamma+L_{p-1}$.
+Consequently $x_a$ is piecewise affine with slopes
+$\pm1$, with the number of its pieces on $J$ dominated
+by two plus a Poisson variable of mean $\log 2$.
+We use $N_a$ for this number of pieces.
+
+\section{The error localized by the opposite path}
+
+For the moment let both side lengths lie in
+$[\epsilon n,n]$. Let $N_+$ count the upward crossings
+of zero by $y$ on $[2,\infty)$. By \eqref{density} and
+independence, endpoints of affine pieces and deterministic
+dyadic endpoints almost surely have nonzero $y$, since
+a switch of either path can be conditioned on that
+path. We may take $n$ large so both sides have at least
+two sites. Write $C=U_{[1,m],[m+1,n]}$.
+\begin{lemma}\label{count}
+There is a coupling such that
+\[
+             \E\big|\|C\|_1-N_+\big|
+             +\E\big|\|C\|_2^2-N_+\big|\le C_\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+We prove a summable bound over the dyadic intervals $J$.
+Write $D=\log L$ within such an interval. We may ignore
+boundedly many initial intervals. The part $\Gamma\le2$
+of the trace norm estimate is uniformly bounded, since
+$w(u)\le C e^\Gamma$ there by $r_a\le\omega^{-2}$
+and $\|v_a^+\|\le1$. For $L>\sqrt n\log L$, except with
+probability $C e^{-c(\log L)^2}$ both Brownian suprema
+in absolute value up to their finite horizons are at
+most $L/8$. On this event both ranges have stopped and
+$y\le-3L/4$ on $J$. Together with \eqref{approx} this
+makes the trace norm contribution exponentially small
+in $L$ and the count zero. The exceptions cost at most
+$C L$ times their probability in the trace estimate,
+and a constant times the square root of their probability
+in the count, by the piece count second moments. These
+costs are summable. Below take $L\le\sqrt n\log L$,
+so \eqref{density} is bounded by $C_\epsilon D/L$.
+
+Take $K=12$ in \eqref{approx} and write $\mathcal G_a$
+for the good events. We may charge their failures with
+the same crude bounds. On their intersection
+$|u-y|\le c_0 D$. Define the band
+$\mathcal B=\{\Gamma\in J: |y(\Gamma)|\le d\}$ with
+$d=(c_0+10)D$. Outside it $w(u)\le C L^{-10}$.
+For either path put $\delta_a=1-x'_a\ell'_a$
+at differentiability points. This quantity is nonnegative
+and
+\begin{equation}\label{deficit}
+       \mathbf1_{\mathcal G_a}\int_J\delta_a\,\dd\Gamma
+                      \le C D N_a.
+\end{equation}
+Indeed on each affine piece the integral is bounded by
+the two endpoint errors in \eqref{approx}.
+Given that entire side, the probability at a fixed
+$\Gamma\in J$ of lying in $\mathcal B$ is at most
+$C D^2/L$ by the density on the other side. This
+observation uses the nominal Brownian paths for the band,
+so it is unaffected by any dependence of $j_m$ on $h_m$.
+Integration, \eqref{deficit} and Cauchy--Schwarz give
+\begin{align}
+ \E\left[\mathbf1_{\mathcal G_a}
+               \int_{\mathcal B}\delta_a\right]
+               &\le C D^3/L,\label{small1}\\
+ \E\left[\mathbf1_{\mathcal G_a}
+               \int_{\mathcal B}\sqrt{\delta_a}\right]
+               &\le C D^{5/2}/\sqrt L .\label{small2}
+\end{align}
+Integrals without a differential here use $\dd\Gamma$.
+By the same conditioning, the expected number of endpoints
+of the common affine subdivision in $\mathcal B$ is
+at most $C D^2/L$, counting also dyadic endpoints.
+
+For an upper estimate of $\|C\|_1$ integrate the rank-one
+trace norms in \eqref{direct}. On pieces where $y'\ne1$
+at least one $x'_a=-1$ and
+$\|v_a^+\|=\sqrt{\delta_a/2}$. Their band contributions
+are controlled by \eqref{small2}. On a piece $[a,b]$
+with $y'=1$ bound the norms by one and write $F'=w$,
+$F(-\infty)=0$. Then
+\[
+        \int_a^b w(u)=F(u(b))-F(u(a))
+                     +\tfrac12\int_a^b w(u)(\delta_1+\delta_2).
+\]
+The endpoint difference is at most the upward crossing
+indicator plus $O(L^{-10})$ unless one endpoint is
+in the band, a case charged above. The integral error
+uses \eqref{small1} inside the band and the uniform
+weight bound outside. These estimates bound the expected
+positive excess over the count by a summable error.
+
+For the lower bound on $\|C\|_2^2$ square
+\eqref{direct} under the Hilbert--Schmidt inner product.
+All cross terms are nonnegative by the Gram property.
+For each upward crossing whose piece endpoints are
+outside the band use only the square on the subinterval
+$J_*$ with $-d\le y\le d$, of length $2d$. There
+\[
+        \int_{J_*}w(u)\ge\int_{J_*}w(u)u'
+                         \ge1-C L^{-10}.
+\]
+In the double integral of the two weights, inserting
+the two Gram factors costs at most
+\[
+             C(1+d)^2\int_{J_*}(\delta_1+\delta_2).
+\]
+Indeed \eqref{gram} bounds the deficit of a factor
+from one by half the deficit at the later argument
+plus half its integral between the two arguments.
+Use $0\le w\le1$ and the length bound. Summing over
+the disjoint $J_*$ and applying \eqref{small1} gives
+a summable error. Missed crossings are covered by
+the same endpoint and exceptional-event estimates.
+The resulting bound on the expected positive shortfall,
+together with $\|C\|_2^2\le\|C\|_1$ by orthogonality of
+$U$, proves the lemma.
+\end{proof}
+
+\section{The renewal clock}
+
+Extend the Brownian paths independently beyond their
+respective horizons. Until the lesser final range
+$R_*$ the finite and the extended crossings coincide.
+After $R_*$ the finite $y$ has slope at most zero, so
+there are no more upward crossings. Replacing this
+random cutoff by $\sqrt n$ changes the upward count
+by $O(1)$ in mean absolute value. To see this, the
+ratio $R_*/\sqrt n$ has an upper Gaussian tail and a
+lower tail $\PP(R_*/\sqrt n\le a)\le C e^{-c/a^2}$
+for small $a$, by the reflection principle and independent
+blocks of length $a^2 n$ respectively. The number of
+crossings on each unit interval of log range has bounded
+second moment by the orientation switches. Apply
+Cauchy--Schwarz on successive such intervals going in
+both directions from $\log\sqrt n$. The tail bounds
+give a summable series without any independence assumption
+on the cutoff.
+
+For the extended paths set $\tau=\log(\Gamma/2)$,
+$z=y/\Gamma$ and $s=y'\in\{-1,0,1\}$. Then
+$\dd z/\dd\tau=s-z$. The chain $s$ jumps from each
+outer state to zero at rate two, and from zero to
+each outer state at rate one, by the independent
+orientation clocks. At an upward crossing one has
+$(z,s)=(0,+1)$, and the next crossing is downward.
+These crossings are stopping times, with almost surely
+no tangencies or simultaneous switches by the density
+argument above. By symmetry and the strong Markov
+property, successive spacings in log range after the
+first crossing are independent and identically
+distributed. The first delay and the subsequent
+spacings have exponential tails. Indeed $|z|\le1$
+and in any three time units there is a uniformly
+positive chance to reach the outer state of the
+opposite sign within one unit and hold it for the
+next two units. This forces a crossing if none
+occurred earlier.
+
+We compute the law of a spacing $T$. Start from
+$(0,+1)$ and stop on the first return to zero, in
+state $-1$. For $q\ge0$ put
+\begin{align*}
+  f_+(z)&=(1+z)^{-q},\\
+  f_0(z)&=(1+z)^{-q-1}(1+q+z),\\
+  f_-(z)&=(1+z)^{-q-2}
+              (1+3q+q^2+2(1+q)z+z^2).
+\end{align*}
+Substitution into the generator gives
+$(s-z)f_s'+\sum_{r\ne s} q_{sr}(f_r-f_s)=q f_s$,
+with the rates just given. Hence
+$e^{-q(\tau\wedge T)}f_{s(\tau\wedge T)}(z(\tau\wedge T))$
+is a bounded martingale. The values at the two endpoints
+yield
+\[
+             \E e^{-qT}=\frac{1}{q^2+3q+1},\qquad
+               \E T=3,\quad \Var T=7 .
+\]
+In particular the waiting time is the sum of independent
+exponentials of rates $(3\pm\sqrt5)/2$.
+
+The count of all crossings up to log time $t$ has
+expectation $t/3+O(1)$ and, centered by $t/3$ and
+divided by $\sqrt{7t/27}$, converges in law to the
+standard normal. For the expectation one can use the
+two successive exponential stages above. The expected
+residual to the next renewal is bounded uniformly by
+the sum of their means by memorylessness, and Wald's
+identity at the first renewal after $t$ gives the
+claim for an ordinary start. Conditioning on the
+initial delay of finite mean gives the same estimate.
+The distributional assertion follows by inverting the
+central limit theorem for the sums of spacings, since
+the initial delay divided by $\sqrt t$ tends to zero.
+Upward crossings are half the total count up to an
+error of at most one. With $t=\log(\sqrt n/2)$ this
+proves Theorem~\ref{one} by Lemma~\ref{count},
+\eqref{entropy} and Markov's inequality on the bounded
+mean errors.
+\qed
+
+
+\section{A bulk interval in the full line}
+
+The two ends of a bulk interval are governed by
+independent copies of the same renewal count up to
+bounded mean errors. The proof also explains the
+localization in physical space of the transmitted
+singular vectors.
+
+\begin{theorem}\label{two}
+In the full-line ground state obtained as the limit
+of increasing free chains, take $I$ of length $n$.
+For $1/2\le\alpha<\infty$ fixed,
+\[
+  \E S_\alpha(I)=\frac{\log2}{6}\log n+O(1),
+ \qquad
+ \frac{S_\alpha(I)-\frac{\log2}{6}\log n}
+             {(\log2)\sqrt{(7/108)\log n}}
+              \ \Longrightarrow\ \mathcal N(0,1).
+\]
+The entropies for different fixed orders again differ
+by bounded mean absolute errors.
+\end{theorem}
+
+Almost surely the bounded whole-line and half-line
+matrices $K$ have no zero eigenvectors. The equations
+on either parity are first-order recursions and any
+nonzero solution on a ray has log magnitude, up to a
+bounded change and a constant, a centered nondegenerate
+walk or its negative. Such a walk oscillates almost
+surely. At a half-line endpoint the unused equation
+may force the zero solution already. Consequently
+the finite-section signs converge strongly on the
+whole line, by uniform boundedness and continuous
+functional calculus with the discontinuity at zero
+removed using the absence of a spectral atom there.
+Concretely the finite compressions extended by zero
+converge strongly, and the error from replacing the
+sign by a continuous interpolation across $[-a,a]$
+is bounded on each vector by twice the square root
+of its spectral mass there. Use a continuous majorant
+supported in $[-2a,2a]$ and then send $a$ to zero.
+Thus the finite-interval reduced states converge by
+their Wick moments. The norm comparison \eqref{entropy}
+still holds, with $U$ the even-odd block of the
+whole-line sign.
+
+At the right cut the block of $U_{I,I^c}$ to the
+right is \eqref{direct} with the inner side projected
+onto its first $n$ coordinates outwards from the cut.
+At the left cut the analogous block uses
+\eqref{reverse} with the same projection on its
+inner side. These integrals hold in the strong limit
+by first truncating frequencies and applying the
+spectral theorem. The two squared Hilbert--Schmidt
+norms add and the trace norm is at most the sum of
+the two trace norms. Thus it suffices to estimate
+the two projected blocks. Write $\sigma_0=+$ or $-$
+for their respective signs, and $P$ for the projection
+onto this prefix, on the appropriate parity.
+
+\subsection{Spatial estimates on one side}
+
+Use indices $k\ge0$ from the cut, and the actual
+potential $S$ in \eqref{walk}. On the endpoint parity
+$K_a$ acts by the upper bidiagonal $J$ with
+$(J u)_k=d_k(u_k-e^{S_k-S_{k+1}}u_{k+1})$ in the
+outgoing coordinates. Put $u_*=F_a e_a$, $r=r_a$,
+and $s=\omega^2 r$. In the variables
+$u_{*,k}=e^{S_k} f_k$ the equations are those of a
+resistor network with shunts $g_k=\omega^2e^{2S_k}$
+and consecutive conductances $c_k=d_k^2 e^{2S_k}$.
+A unit current enters at zero. The voltages are
+nonnegative and nonincreasing with $f_0=r$, and the
+outgoing currents $c_k(f_k-f_{k+1})$ lie between
+zero and one. Indeed on finite intervals with the
+terminal pin this follows by summing from the end,
+or from positivity of the inverse tridiagonal matrix
+and current balance. It passes to the limit at fixed
+$\omega>0$ by resolvent convergence. In particular
+the two vectors $v_a^\pm$ each have entrywise fixed
+sign at all frequencies, so the Gram products remain
+nonnegative after projection. Also
+\begin{equation}\label{site}
+   |v_{a,k}^+|\le e^{S_k}\sqrt{s},\qquad
+   |v_{a,k}^-|\le C e^{-S_k}/\sqrt r .
+\end{equation}
+
+Let $r_{\rm pin}$ be the diagonal resolvent on the
+prefix of $n$ sites with the last link pinned to zero.
+Then for either sign
+\begin{equation}\label{spatial}
+ \|(1-P)v_a^\pm\|^2\le
+       (r-r_{\rm pin})/r
+       \le C\exp[-2(\mathcal R_n-\Gamma)],
+ \qquad
+    \mathcal R_n=\max_{k<n}S_k-\min_{k<n}S_k .
+\end{equation}
+For the first inequality let $u_{\rm pin}$ be the
+prefix solution extended by zero. The variational
+identity gives
+\[
+   \|J(u_*-u_{\rm pin})\|^2+\omega^2\|u_*-u_{\rm pin}\|^2
+                        =r-r_{\rm pin}.
+\]
+Both $u_{\rm pin}$ and $Ju_{\rm pin}$ vanish off the
+prefix. For the second inequality, the effective
+admittance $Y_k$ into the part starting at $k$ satisfies
+\[
+     Y_k=g_k+(c_k^{-1}+Y_{k+1}^{-1})^{-1},\qquad r=Y_0^{-1}.
+\]
+The terminal pin uses infinite $Y_n$.
+In either admittance or resistance the recursion
+propagates absolute differences to the left with
+Lipschitz constant one, since the scalar maps are
+alternating fixed additions and $x\mapsto x/(1+cx)$.
+It also preserves any multiplicative upper bound on
+the ratio of two values. If a maximum occurs before
+a minimum, the admittance difference at the minimum
+is at most its outgoing $c_k$. At the earlier maximum
+divide by at least its shunt $g_j$. This bounds the
+relative difference by $C e^{-2(\mathcal R_n-\Gamma)}$,
+preserved up to the first site. If the minimum occurs
+first, the resistance difference at the maximum is
+at most $1/g_j$. Propagate back to just beyond the
+minimum and add $1/c_k$ there. The same relative
+bound follows, again preserved through the remaining
+recursion. The zero-range case is trivial. This
+proves \eqref{spatial}.
+
+\subsection{Keeping exactly the relevant crossings}
+
+Both Brownian paths for each cut are now infinite.
+The proof of \eqref{approx} uses the same prefix
+trial and truncation, taking the limit at fixed
+frequency if needed. Let $L_*$ be the largest dyadic
+number at most $\sqrt n$. Count crossings of $y$ on
+$[2,L_*]$, upward for sign $+$ and downward for sign $-$.
+We claim that the trace norm of each projected block
+is at most this count up to an error of bounded mean
+absolute value, and its squared Hilbert--Schmidt
+norm is at least the count up to such an error.
+
+For dyadic intervals below $L_*$ the trace estimate
+in Lemma~\ref{count} still applies. For the minus
+case replace $(u,y,\ell_a,x_a)$ by their negatives,
+using the minus Gram inequality after \eqref{gram}.
+For the lower estimate the inner projection needs
+attention. If $\mathcal R_n\ge3L$,
+\eqref{spatial} changes each Gram factor by at most
+$C e^{-2L}$ on $[L,2L]$. This error times even the
+whole squared interval length is summable. If
+$\mathcal R_n<3L$ simply give up that interval's lower
+contribution. Its probability is at most
+$C e^{-c n/L^2}$ by independent blocks of order $L^2$,
+the central limit theorem and the bounded endpoint
+change. The expected count missed is bounded by
+$C e^{-c' n/L^2}$ by Cauchy--Schwarz. The sum over
+dyadic $L<L_*$ is bounded. Nonnegative Gram products
+after projection justify discarding any cross terms.
+
+For $L\ge L_*$ we need only the trace upper bound.
+Let $D_n=\max_{k<n}|S_k|$ on the inner side and
+$A(\Gamma)$ be its Brownian range maximum. On
+\eqref{approx}, \eqref{site} gives throughout the
+interval
+\[
+ \|P v_a^{\sigma_0}\|\le C\sqrt n\,
+           \exp(D_n+C'\log L-Z(\Gamma)),
+\quad
+ Z(\Gamma)=
+ \begin{cases}
+      A(\Gamma),&\sigma_0=+,\\
+      \Gamma-A(\Gamma),&\sigma_0=- .
+ \end{cases}
+\]
+Both choices of $Z$ are nondecreasing. Thus except on
+$\{Z(L)\le D_n+C''\log L\}$ the integral of projected
+trace norms is at most $C L^{-3}$ on taking $C''$
+large. For this exceptional event the probability is
+bounded by
+\[
+ C\left((\sqrt n/L)^{1/2}
+                +(\log L)/L+e^{-c L/\sqrt n}\right).
+\]
+Indeed split at $D_n=(L\sqrt n)^{1/2}$, using the
+uniform distribution of $Z(L)$ for the first part
+and the bounded-increment exponential maximal inequality
+for the second. There is no independence requirement.
+The unprojected rank-one trace estimate on the interval
+is at most its crossing count plus an error with summable
+expectation by the proof of Lemma~\ref{count}, now with
+density $C/L$ at every scale. Cauchy--Schwarz bounds
+the count on the exceptional event by a constant times
+the square root of the last probability. These bounds
+sum to $O(1)$ over $L\ge L_*$. The same summable crude
+bounds apply to the failures of \eqref{approx}.
+This also justifies the trace estimates for the
+untruncated integrals by monotone convergence of the
+integrated norms. We have proved the claim.
+
+\subsection{Independence to bounded mean error}
+
+For each cut couple the two rays to Brownian paths as
+above, using the first $\lfloor n/3\rfloor$ increments
+of each ray as a separate segment. Those four segments
+are disjoint for large $n$, and we use independent
+couplings there. On each remaining ray use a restarted
+strong approximation. This is possible on a common
+probability space even though some increments occur
+on other rays. Given the increments, sample the
+auxiliary Brownian variables by the corresponding
+conditional laws, independently for the separate
+couplings. For each individual cut the two rays are
+independent, and on either ray its two segments are
+independent. The uniform prefix approximation still
+holds up to a change of constant by adding the two
+segment errors, since on any prefix of length
+$\lceil L^4\rceil$ each used segment has length at most
+that much. No comparison above needs independence of
+the two complete cuts.
+
+Finally replace the Brownian continuations after the
+four initial segments by independent fresh Brownian
+motions. The counts up to $L_*$ then have independent
+laws at the two ends. The expected absolute change
+is bounded, by the same lesser-range cutoff argument
+as in Section 6, applied to each cut before and after
+replacement. On each end the renewal clock gives the
+same mean and fluctuation normalization as for one
+cut, since changing the log time by a bounded amount
+changes the count by bounded mean error. Adding the
+independent counts and using \eqref{entropy} proves
+Theorem~\ref{two}.
+\qed
+\begin{thebibliography}{9}
+\bibitem{rm} G.~Refael and J.~E.~Moore,
+Entanglement entropy of random quantum critical points
+in one dimension, Phys.\ Rev.\ Lett.\ \textbf{93}
+(2004), 260602.
+\bibitem{kmt} J.~Koml\'os, P.~Major and G.~Tusn\'ady,
+An approximation of partial sums of independent RV's and
+the sample DF. II, Z.\ Wahrscheinlichkeitstheorie verw.\
+Gebiete \textbf{34} (1976), 33--58.
+\end{thebibliography}
+\end{document}

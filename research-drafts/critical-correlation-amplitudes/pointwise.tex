@@ -1,0 +1,995 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Law}{Law}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Pointwise bulk correlations in the random Ising systems\\
+\large Independent local amplitudes and a common Brownian geometry}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At prescribed, macroscopically distinct sites, we
+derive the leading constants of all positive disorder
+moments of spin correlations in the random
+transverse-field Ising chain and the McCoy--Wu plane.
+This includes products of correlations in overlapping
+replicas, logarithmic time separations, thermal
+cylinders and the drift crossover. The microscopic
+factor is a product over distinct observed sites.
+Every shared geometry is determined by a continuous
+density of Brownian surviving measures with an
+even-label constraint. The proof roots the potential
+independently at the observed sites. Although these
+rooted laws are singular at the marked points, the
+extremum comparisons that decide a merger or deletion
+remain valid. In particular the exact critical
+equal-time correlation at separation $n$, averaged
+over disorder after any fixed positive power, is
+asymptotic to a positive constant times
+$n^{-(3-\sqrt5)/2}$.
+\end{abstract}
+
+\section{Statement}
+
+In the random transverse-field chain the Hamiltonian
+has terms $-(e^{-\delta}h_i X_i+j_i Z_iZ_{i+1})/2$
+with Pauli operators $X,Z$. In the classical
+McCoy--Wu model the vertical coupling in column $i$
+is $J_i+\delta/2$ and the horizontal coupling to
+the next column is $b_i$. The original pairs are
+i.i.d.\ in a compact positive rectangle and the
+unshifted increments satisfy
+\[
+ W_i=\log(j_i/h_i)\quad\text{or}\quad
+              W_i=2J_i+\log\tanh b_i,\qquad
+              \E W_i=0,\quad\Var W_i=\sigma^2>0.
+\]
+The physical increments are $W_i+\delta$. Take
+$H\to\infty$ with $H\delta\to\alpha\in\R$.
+Use free spatial limits on the full line, in the
+ground state or plane denoted by $h=\infty$, or
+at thermal circumference $\beta=e^{hH}$ for fixed
+$0<h<\infty$, rounded to integer in the classical
+system. Correlations are in Euclidean time in the
+quantum case and the vertical coordinate in the
+classical case.
+
+Put $\phi=(1+\sqrt5)/2$, $\nu=2-\phi$ and $x=\nu/2$.
+The positive microscopic constants $c_p$ of
+\texttt{field.tex} have normalization
+\[
+      \lim_{H\to\infty}
+           H^\nu \E M_0^0(H)^p
+                 =\frac{\sigma^2(1+\phi)}2 c_p
+                       \qquad(p>0).
+\]
+Here $M_i^\delta(a)$ is the one-pin magnetization
+of \texttt{crossover.tex}. Start the two outward
+walks of the physical increments at site $i$, stop
+at their first integer ranges at least $a$ and use
+a free left end and plus right end on this interval
+at infinite time extent.
+
+Let $k\ge2$ and take distinct positions
+$\mathbf y=(y_1,\ldots,y_k)$, with lattice sites
+$n_i/H^2\to y_i$. Let $I_1,\ldots,I_b$ be a fixed
+list of nonempty even subsets of $\{1,\ldots,k\}$
+whose union contains all the sites. At each $\ell$
+use the nonnegative conditional spin correlation
+\[
+          F_{\ell,H}=
+               \av{\prod_{i\in I_\ell}
+                                Z_{n_i}(t_{\ell,i})}_\beta .
+\]
+For every pair in each subset assume
+\[
+ H^{-1}\log(1+\operatorname{dist}(t_{\ell,i},t_{\ell,j}))
+                   \longrightarrow d^\ell_{ij}\in[0,h],
+\]
+with finite limits and shortest distance on the circle.
+These limiting distances satisfy the strong triangle
+inequality. Powers $p_\ell>0$ are fixed and we put
+$q_i=\sum_{\ell:\,i\in I_\ell}p_\ell$.
+
+\begin{theorem}\label{main}
+There is a continuous nonnegative function
+$\mathcal K(\mathbf y)$ on the distinct-position
+domain, depending on $\sigma^2,\alpha,h$, the subsets
+and their log distances, such that
+\begin{equation}\label{law}
+       H^{k\nu}\E\prod_{\ell=1}^b F_{\ell,H}^{p_\ell}
+                \ \longrightarrow\
+                      \mathcal K(\mathbf y)\prod_{i=1}^k c_{q_i}.
+\end{equation}
+The function is independent of the powers and of the
+original pair law apart from the indicated parameters.
+It has the intrinsic Brownian formula
+\eqref{campbell} below.
+\end{theorem}
+
+In particular exactly one microscopic factor occurs
+per \emph{distinct} position, regardless of the number
+of replicas at that site. This is a pointwise
+statement for every sequence of prescribed lattice
+positions as above. A spatial averaging limit alone
+would not imply it.
+
+\subsection{The geometric factor}
+
+Let $B_\alpha$ be two-sided Brownian motion with
+variance rate $\sigma^2$ and drift $\alpha$, starting
+at zero. Use its positive surviving measures
+$\mu_s^\alpha$ of \texttt{support.tex} and
+\texttt{crossover.tex}. Recall that $s$-extrema are
+successive alternating maxima and minima witnessed
+on both sides by height differences at least $s$.
+An $s$-slope is the interval between consecutive
+extrema, positive when it goes from a minimum to a
+maximum. The measure $\mu_s^\alpha$ is supported on
+positive $s$-slopes and is nonatomic. Raising $s$
+deletes the slopes when their height is reached and
+merges their two same-sign neighbors. A mass retained
+through a sign-preserving merger is unchanged.
+The measures decrease by restriction as $s$ is raised.
+
+For a point in a positive $s$-slope follow that
+slope through mergers to the first deletion of its
+positive ancestor. Use the deleted positive interval
+as its label $D$ and the deletion height as $U_D$.
+If the thermal threshold $h$ is reached first, label
+by the positive $h$-slope instead and put $U_D=\infty$.
+On the ground line a positive drift can give
+undeleted positive ancestors. Assign one common
+label of infinite height to all of them. Indeed at
+positive drift both outward paths at each point of
+a fixed compact set are bounded below, uniformly
+over the points. At sufficiently large scales the
+whole compact set is in one positive slope, by the
+outward test in Section 2 below. At negative drift
+the corresponding slope is negative. In the centered
+case every starting positive slope is eventually
+deleted by Section 2 of \texttt{signed.tex}.
+
+For a tuple of points interior to positive $s$-slopes,
+within each subset $I_\ell$ use the equivalence
+relation of having the same label $D$ and log distance
+$d^\ell_{ij}<U_D$. Write $\mathcal E_s$ for the
+event that every equivalence class within every
+subset has even cardinality. Set its indicator to
+zero outside those interiors. For every continuous
+test $f$ compactly supported away from all spatial
+diagonals the formula for the geometric factor is
+\begin{equation}\label{campbell}
+ \int f(\mathbf y)\mathcal K(\mathbf y)\dd\mathbf y
+   =\lim_{s\downarrow0}\E\int
+              f(\mathbf y)\mathbf1_{\mathcal E_s}
+                         \prod_{i=1}^k\mu_s^\alpha(\dd y_i).
+\end{equation}
+On nonnegative tests the integrals on the right
+increase under refinement. The surviving slopes
+keep their old labels and time equivalences. We
+will prove existence and continuity of the density
+on the left and the pointwise microscopic limit
+together.
+
+\section{Rooting the surviving measure}
+
+Write $P_H(t)=H^{-1}P(H^2t)$ for the linearly
+interpolated physical potential with $P(0)=0$ and
+$P(i+1)-P(i)=W_i+\delta$. For any continuous path
+$P$ write $\theta_v P(t)=P(v+t)-P(v)$. The companion
+positive-measure theorem, Theorem 1.1 of
+\texttt{crossover.tex}, gives the joint convergence
+\begin{equation}\label{field}
+       \left(P_H,\ H^{-\phi}\sum_n
+         M_n^\delta(sH)^p\,\delta_{n/H^2}\right)
+          \Longrightarrow (B_\alpha,c_p\mu_s^\alpha)
+\end{equation}
+at every fixed $s,p>0$ and jointly for finite lists.
+All fixed moments of the total masses on compact
+sets are uniformly bounded by the disjoint-pin
+estimate in Section 5 there. The topology for
+paths is uniform convergence on compact sets.
+
+For fixed $r>0$ put
+\[
+       R_r(P)=\min\{\operatorname{range}_{[-r/2,0]}P,
+                           \operatorname{range}_{[0,r/2]}P\},
+       \qquad
+       \psi_{s,r}(P)=\chi(R_r(P)/s),
+\]
+where $\chi$ is continuous nondecreasing, between
+zero and one, zero on $[0,1]$ and one on $[2,\infty)$.
+Define the finite measure $Q_{s,r}$ on paths rooted
+at zero by
+\begin{equation}\label{root}
+        Q_{s,r}(G)=\E\int_0^1
+             \psi_{s,r}(\theta_v B_\alpha)\,
+                 G(\theta_v B_\alpha)\,\mu_s^\alpha(\dd v).
+\end{equation}
+In particular the path is marked by intrinsic mass
+rather than by Lebesgue length.
+
+\begin{lemma}\label{one}
+For every bounded continuous path test $G$ and fixed
+$p>0$,
+\[
+      H^\nu\E\big[M_0^\delta(sH)^p\,
+               \psi_{s,r}(P_H)G(P_H)\big]\to c_p Q_{s,r}(G).
+\]
+The increments outside $[-r,r]$ in $Q_{s,r}$ have
+the ordinary Brownian law with drift, independent
+of the inside in the sense that the finite measure
+factors as its inside marginal times these two
+outer increment laws.
+\end{lemma}
+\begin{proof}
+By stationarity average the left side over lattice
+roots in $[0,H^2)$ with the corresponding shift of
+the path. The resulting factor $H^\nu$ divided by
+the number of sites is asymptotic to $H^{-\phi}$.
+Apply \eqref{field}, continuity of the shifted path
+test jointly in the root and path, nonatomicity at
+the interval endpoints and the compact mass moment
+bounds. This gives \eqref{root}. The lattice weight
+vanishes unless the first ranges needed for the mark
+are reached within $[-r/2,r/2]$ up to one mesh step.
+It can be evaluated entirely inside $[-r,r]$ for
+large $H$. Hence all increments beyond this larger
+window are independent of the weighted interior.
+One can use endpoints rounded to lattice sites and
+then pass to the limit by continuity. This proves
+the factorization.
+\end{proof}
+
+For positions with pairwise gaps larger than $3r$
+construct a finite measure $Q_{s,r}^{\mathbf y}$
+on full paths by putting independent copies of the
+inside marginal of $Q_{s,r}$ on the intervals
+$[y_i-r,y_i+r]$ in relative coordinates. Fill the
+gaps and exterior rays with independent Brownian
+increments of drift $\alpha$. Stitch these continuous
+paths by translating the values at the joining points
+and normalize the result to be zero at the origin.
+Use ordinary products of the finite inside measures,
+without dividing by their total masses.
+
+\begin{lemma}\label{many}
+The lattice path law weighted by
+\begin{equation}\label{weight}
+       H^{k\nu}\prod_i M_{n_i}^\delta(sH)^{q_i}
+                          \psi_{s,r}(\theta_{n_i/H^2}P_H)
+\end{equation}
+converges as a finite measure to
+$(\prod_i c_{q_i})Q_{s,r}^{\mathbf y}$.
+\end{lemma}
+\begin{proof}
+The weights factor over disjoint windows for every
+large $H$. Lemma~\ref{one} gives each relative
+inside marginal and ordinary convergence of the
+unweighted partial sums gives the independent
+increments between and beyond them. The windows
+have rounded endpoints converging to the stated
+ones. Boundedness of the original increments makes
+any single mesh endpoint convention negligible
+for the rescaled path. Concatenation is continuous
+under this convergence by uniform continuity on
+compact sets, proving the lemma.
+\end{proof}
+
+\section{Genericity under the singular rooted laws}
+
+We need to apply deterministic spin comparisons on
+the stitched paths. Absolute continuity of the
+entire rooted law with respect to Brownian motion
+would be false. The typical root is on the fractal
+surviving set. The following localization avoids
+that problem.
+
+For a path $P$ at position $y$, read the outward
+paths $P(y)-P(y-t)$ and $P(y+t)-P(y)$ for $t\ge0$.
+Let $Y_y(u)$ be the sum of their running maxima at
+the first respective ranges $u$, minus $u$. At a
+regular scale $u$ the interiors of positive slopes
+are exactly $\{y:Y_y(u)>0\}$ and those of negative
+slopes are $\{y:Y_y(u)<0\}$ by Lemma 1.1 in
+\texttt{support.tex}. The proof is deterministic,
+using the strict endpoint extrema and absence of
+a reverse excursion of height $u$ within each
+slope.
+
+\begin{lemma}\label{generic}
+Almost everywhere under $Q_{s,r}^{\mathbf y}$ every
+marked point is interior to a positive $s$-slope.
+The strict extremum, height and merger comparisons
+of Sections 4--5 of \texttt{signed.tex} and Section 3
+of \texttt{spacetime.tex} hold for all the marked
+points. In particular there is no simultaneous
+deletion among distinct intervals and no deletion
+exactly at $s$, at finite $h$ or at a fixed positive
+$d^\ell_{ij}$. Each pairwise label decision needed
+for $\mathcal E_s$ has witnesses on a compact interval
+through finitely many scale changes, with strict
+margins.
+\end{lemma}
+\begin{proof}
+By \eqref{root}, the root of one window is almost
+surely neither a local extremum nor an endpoint of
+an $s$-slope. Indeed Brownian local extrema are
+countable almost surely, by uniqueness on rational
+intervals, and the measure $\mu_s^\alpha$ is
+nonatomic. It is carried by the positive $s$-slopes.
+The event of nonzero cutoff ensures that both
+first ranges are witnessed strictly inside the
+window, so $Y_0(s)>0$ is preserved by stitching.
+There are no constant pieces in a rooted window
+by the same construction.
+
+For any $0<\epsilon<r$ and $0<v<s$, the restriction
+of $Q_{s,r}$ to $R_\epsilon(P)\ge2v$ is bounded
+above as a measure by $Q_{v,\epsilon}$. This follows
+directly from \eqref{root}, $\mu_s^\alpha\le
+\mu_v^\alpha$ and $\psi_{v,\epsilon}=1$ on the
+specified event. Thus on the analogous joint event
+for the $k$ roots the stitched law is dominated by
+one with independent Brownian increments on the
+complement of the $\epsilon$-windows around the roots,
+independent also of the relative paths inside.
+Indeed use the domination on each window marginal,
+then the factorization in Lemma~\ref{one} and
+independence of the original gaps. For fixed
+$\epsilon$, these events exhaust the original law
+as $v\downarrow0$ by the absence of constant pieces.
+
+It follows that away from the marked points the
+path has the usual strict Brownian extremum
+properties. More precisely for any finite list of
+distinct local extrema, no nontrivial linear relation
+between their values with integer coefficients of
+sum zero holds at any of a prescribed countable list
+of constants. To check this, enclose the extrema in
+disjoint rational intervals outside the root windows
+with $\epsilon$ sufficiently small. Under the
+dominating law condition on the data outside these
+intervals and their total increments. The independent
+Brownian bridges remaining inside have continuous
+laws of their maximum and minimum values. Choose
+intervals on which each selected extremum is the
+corresponding overall maximum or minimum. A possible
+common vertical translation from normalization at
+zero has no effect on the tested relation. Countably
+many choices of intervals, signs, coefficients,
+constants and shrinking window sizes suffice. The
+same argument gives uniqueness of local extrema on
+the witnessing intervals. Since no root is itself
+a local extremum, this applies to all slope endpoints.
+In particular heights of distinct slopes or distinct
+deletion intervals cannot be equal. Ties at the
+listed deterministic thresholds have zero measure.
+
+The path has Brownian tails with constant drift and
+therefore attains arbitrarily large ranges in both
+directions. At positive thresholds the extrema on
+a fixed compact interval are locally finite by
+uniform continuity, and the needed windows through
+any bounded range of thresholds are contained
+in a compact enlargement. The deterministic slope
+test, nesting and merger rules apply. To recall the
+strict margin at a merger, a surviving point of a
+positive outer slope at a deletion of the intervening
+negative interval of height $u$ stays strictly
+positive in the range test even at $u$. The merged
+interval has a unique reverse drop of height $u$,
+between the two deleted endpoints. This drop cannot
+straddle a point interior to the outer slope.
+If a first-range window leaves the merged interval,
+strictness follows from its strict endpoint extrema
+and total height greater than $u$, exactly as in
+Section 5 of \texttt{signed.tex}. The range tests
+are jointly continuous in position and threshold
+on witnessed windows by the minimax formula for a
+running maximum at first range. Hence positive
+margins hold on small compact neighborhoods of the
+marked points through any finite closed interval of
+scales before their first deletion. Just after a
+deletion, the corresponding negative test has the
+same strictness inside the swallowed slope.
+
+It remains to verify the eventual behavior on the
+unbounded scale axis. For $\alpha>0$ both outward
+paths from each of the finitely many roots are
+bounded below, so $Y_{y_i}(u)\ge u-O(1)$ at large
+$u$. Two such roots cannot lie in different positive
+slopes for arbitrarily large $u$ since the negative
+slope separating them would have height at least $u$
+within a fixed compact interval. Thus every pair
+whose ancestors survive indefinitely has already
+merged at some finite scale, and an observation at
+any prescribed finite log separation uses just a
+finite witness. Negative drift reverses the argument.
+For zero drift one may couple the stitched path
+with an ordinary two-sided Brownian motion by
+replacing the finitely many inside paths by ordinary
+Brownian increments. The two full paths differ by a
+bounded amount, up to an additive constant. The
+running maximum at first range on an outward ray
+then differs by a bounded amount at every scale
+by the same minimax formula. At a deterministic
+root of the ordinary Brownian path, almost surely
+$Y_{y_i}(2^n)<-2^n/4$ infinitely often. Indeed the
+two maxima at unit range are independent uniform
+variables on $[0,1]$ by the interval exit formula.
+Brownian dilation on the two rays by spatial factor
+four and height factor two is mixing: the cross
+covariances of two fixed finite Gaussian observation
+vectors at scales separated by $n$ tend to zero,
+and cylinder functions are dense. Thus the event
+of negative surplus with this strict margin recurs
+infinitely often by ergodicity. The bounded change
+cannot prevent a negative test at large scales.
+This proves eventual deletion of each root's
+initial positive ancestor in the centered case.
+All claimed witnesses are now finite.
+\end{proof}
+
+\section{The pointwise comparison}
+
+We record two estimates in physical disorder.
+Write $U_i(R)$ for the thermal or ground magnetization
+of the spin at $i$ between two plus pins at equal
+distances $R$. For fixed $C_0$ and $p>0$,
+\begin{equation}\label{uniform}
+                 \E U_i(R)^p\le C R^{-x},
+                           \qquad 1\le R\le C_0 H^2 .
+\end{equation}
+At $\alpha=0$ and exactly centered couplings this
+is Lemma 3.1 in \texttt{signed.tex} with the thermal
+modification in Section 2 of \texttt{spacetime.tex}.
+For the shifted law the same estimate holds for
+every fixed $p$. We include the transfer to avoid
+losing an exponent in changing the measure. Under
+the centered exponentially tilted law of Section 4
+of \texttt{crossover.tex} the bound is uniform there
+by the dyadic first-range argument. In the thermal
+case begin at a height $c\sqrt R<hH/4$, so all
+successful pins have a gap at least a constant
+times $H^{-2}e^{-hH/2}$ and a negligible thermal
+correction even for positive powers. Under the tilted
+law the second moment of $\sum_{i=1}^R U_i(R)^p$
+is at most $C R^{2-\nu}$. For separated sites impose
+nearer disjoint pins at one quarter of their distance
+and use the two independent mean bounds. This
+bounds the pair expectation by
+$C(1+|i-j|)^{-2x}$, including small gaps by increasing
+the constant. The reverse likelihood on the union
+of these windows has bounded second moment by
+$\delta^2 R=O(1)$. Cauchy--Schwarz on the summed
+quantity and stationarity in the original law
+give \eqref{uniform}. This also proves the thermal
+estimate for $h$ other than one.
+
+Define $U_i[sH]$ to be the two-plus-pin magnetization
+between the first-range stops used for $M_i^\delta(sH)$
+but at the actual thermal period or on the line.
+For $s<h/8$, with no upper restriction when
+$h=\infty$, the cutoff version satisfies
+\begin{equation}\label{upperpin}
+ H^\nu \E\left[
+    \left|U_i[sH]^p-M_i^\delta(sH)^p\right|
+                  \psi_{s,r}(\theta_{i/H^2}P_H)\right]\to0 .
+\end{equation}
+On the cutoff support the two lengths are $O(H^2)$,
+and the largest possible potential drop is at most
+$2sH+O(1)$. The pinned spectral gap estimate in
+\texttt{field.tex} therefore makes the thermal
+correction negligible. At zero temperature the
+one- and two-pin magnetizations agree up to errors
+smaller than every inverse power whenever the
+first-range surplus has absolute value greater than
+$20(\log H)^2$, by the common-prefix determinant
+bound for a positive surplus and the one-frequency
+bound for a negative surplus, as in Section 3 of
+\texttt{signed.tex}. The complementary event has
+probability $O((\log H)^2/H)$ also in the physical
+drift window by the Brownian exit comparison in
+Section 5 of \texttt{crossover.tex}. This proves
+\eqref{upperpin}. In particular if the rescaled
+paths converge to a path with strictly positive
+surplus at $s$, the comparison error on the cutoff
+support is smaller than every inverse power along
+that sequence.
+
+\subsection{Good windows and the ratio bounded by one}
+
+Let $\psi_i=\psi_{s,r}(\theta_{n_i/H^2}P_H)$.
+By \eqref{upperpin}, Lemma~\ref{many} still holds
+if the weight \eqref{weight} is replaced by
+\[
+                H^{k\nu}\prod_i U_{n_i}[sH]^{q_i}\psi_i .
+\]
+Indeed the weighted one-window laws change by
+vanishing total variation and the disjoint weights
+factor. On the support of this weight the ratio
+\begin{equation}\label{ratio}
+              \frac{\prod_\ell F_{\ell,H}^{p_\ell}}
+                         {\prod_i U_{n_i}[sH]^{q_i}}
+\end{equation}
+lies in $[0,1]$, since adding the two plus pins
+at every used site only increases the nonnegative
+spin product, and the resulting disjoint pieces
+are independent in the spin law. For arbitrary
+fixed $L_0$ with $L_0\min_i q_i>\nu$, the portion
+of the weighted disorder measure on which some
+$U_{n_i}[sH]<H^{-L_0}$ tends to zero. Use the
+trivial bound $H^{\nu-L_0 q_i}$ for this single
+factor after normalization and bounded masses for
+the remaining independent factors.
+
+On the weighted law away from this negligible
+portion apply the deterministic pair comparisons
+of Lemma 3.1 in \texttt{spacetime.tex}. We spell
+out the application. In a representation of the
+weighted path convergence by almost sure local
+uniform convergence, the limiting path satisfies
+Lemma~\ref{generic}. Pick interior compact
+subintervals of its positive starting slopes
+around the marks. If two insertions in one factor
+share the same sign, their free-interval common-mode
+bound gives a lower correlation of
+$M_{n_i}^\delta(sH)M_{n_j}^\delta(sH)$ up to
+exponentially small error. For a finite deletion
+choose an intermediate regular height above the
+log distance and below this deletion, after the
+marks have merged. For a residual thermal label
+use the positive thermal slope and the two
+lowest states at half-period. In the positive-drift
+ground case a shared eternal label has a common
+positive ancestor above any fixed log distance,
+so the same ground common-mode bound at a finite
+regular scale applies. If two signs differ, use
+the flanking plus pins at the earlier deletion,
+or for distinct residual thermal slopes the
+intervening negative slope and its endpoint
+transmission bound. If the two signs differ only
+by temporal separation, take the flanks of their
+common deletion at $u$ with neighboring barrier
+height $v$ close enough that $2v-u$ is strictly
+below the log separation. All these bounds have
+strict margins by Lemma~\ref{generic} and are
+deterministic for the converging potentials, with
+the shifted coupling ranges still compact.
+
+Thus for a factor with every sign occurring evenly,
+pair equal signs and apply Griffiths' inequality to
+obtain the lower bound by the product of the
+individual $M$'s up to exponentially small errors.
+For a factor with an odd sign class, the zero-field
+pairing upper bound of \texttt{signed.tex}, also
+valid for the Euclidean products, forces a pair
+of different signs, giving exponential smallness.
+By \eqref{upperpin} and its pathwise version the
+ratio \eqref{ratio} consequently tends to the
+even-label indicator on these paths. The polynomial
+lower cutoff on the denominators makes all the
+indicated errors negligible. Formally one can
+restrict the weighted measures to that cutoff before
+the representation, without changing their limiting
+mass or law, and include the ratio as a bounded
+extra variable in a joint subsequence. If the
+limiting mass is zero the assertion is immediate.
+Otherwise normalize by total mass for the
+representation. The deterministic conclusions
+identify every joint subsequential limit, giving
+\begin{equation}\label{fixed}
+   H^{k\nu}\E\left[\prod_\ell F_{\ell,H}^{p_\ell}
+                                  \prod_i\psi_i\right]
+      \ \longrightarrow\
+            \left(\prod_i c_{q_i}\right)
+                  Q_{s,r}^{\mathbf y}(\mathcal E_s).
+\end{equation}
+
+\subsection{Removing the local cutoffs}
+
+For every fixed separation bound as above, uniformly
+for small fixed $s$ and large enough $H$,
+\begin{equation}\label{failure}
+    H^{k\nu}\E\left[
+       \prod_\ell F_{\ell,H}^{p_\ell}(1-\prod_i\psi_i)\right]
+                            \le C_r e^{-c r/s^2}.
+\end{equation}
+Indeed bound the correlations by disjoint plus
+pins at all sites at radius $\lfloor rH^2/8\rfloor$,
+so their product raised to the stated powers is
+at most the product of $U_{n_i}$ at this radius
+raised to powers $q_i$. These are independent.
+When $\psi_i<1$, the potential on one of the two
+outer blocks at distances between $rH^2/4$ and
+$rH^2/2$ from that site must have range less than
+$2sH$ up to bounded rounding errors. This event is
+independent of all the pinned windows. Its probability
+is at most $C e^{-c r/s^2}$ by subdividing the
+block into independent pieces of length of order
+$s^2H^2$. A piece has probability bounded below
+of attaining absolute displacement at least $3sH$
+by the central limit theorem, uniformly in the
+bounded scaled drift for small fixed $s$. Now use
+\eqref{uniform} and the union bound. The same product
+bound without the failure event gives a constant
+upper bound after normalization on compact sets of
+separated positions.
+
+Together \eqref{fixed} and \eqref{failure} prove
+existence of the limit \eqref{law} with
+\[
+           \mathcal K(\mathbf y)=
+                     \lim_{s\downarrow0} Q_{s,r}^{\mathbf y}
+                                               (\mathcal E_s).
+\]
+In fact the upper and lower limits for the
+unrestricted microscopic expression differ by at
+most the right side of \eqref{failure}, for every
+small $s$. The resulting limit is independent of
+the radius $r$ and of the chosen cutoff. It has
+the same value along every sequence of positions
+converging to $\mathbf y$ after rescaling. This also
+implies continuity of $\mathcal K$ on the distinct
+positions. To see this fix an admissible sequence of
+other parameters and observations. Given
+$\mathbf y^{(j)}\to\mathbf y$ choose successively
+larger scales with lattice positions approximating
+$\mathbf y^{(j)}$ within $1/j$ and with normalized
+expectations within $1/j$ of the already proved
+limit there. The resulting sequence also approaches
+$\mathbf y$, proving continuity.
+
+\subsection{The intrinsic formula}
+
+Choose $r$ to separate the positions on the support
+of $f$ in \eqref{campbell}. On this domain there is
+an identity of measures on positions and paths,
+\begin{align}
+     Q_{s,r}^{\mathbf y}(\dd P)\,\dd\mathbf y
+       &=\E\left[\delta_{B_\alpha}(\dd P)
+             \prod_i\psi_{s,r}(\theta_{y_i} B_\alpha)
+                           \,\mu_s^\alpha(\dd y_i)\right].
+                                                    \label{disintegrate}
+\end{align}
+To prove it, integrate against continuous compact
+position tests supported there and bounded continuous
+path tests. In Lemma~\ref{many} take the expectation
+of the weighted path test and sum over lattice tuples,
+with the Riemann factor $H^{-2k}$. Its limit is
+the left side times $\prod_i c_{q_i}$ by the
+pointwise convergence and uniform boundedness of the
+masses. The latter also follows directly by independent
+windows and the one-site bounds in \eqref{field}.
+Using $2-\nu=\phi$, the same lattice sum is the
+expectation of a product of the random measures of
+\eqref{field}, integrated against the tests and the
+continuous cutoffs. Joint convergence and the uniform
+moment bounds give the right side times the same
+constant. This proves \eqref{disintegrate}, hence it
+holds also with the Borel test of even labels.
+
+On nonnegative position tests take $s\downarrow0$
+along a decreasing sequence in this identity with
+the label test. The left side converges by the
+pointwise result and the uniform estimate on
+separated positions, since \eqref{fixed} is bounded
+by the unrestricted mean. On the right the cutoffs
+increase to one everywhere on nonconstant Brownian
+windows. The measures restricted by the even labels
+increase under refinement, since the labels of
+surviving masses persist through all lower scales.
+Monotone convergence, or comparison first to any
+fixed starting scale and then sending that scale
+down, gives \eqref{campbell}. Signed tests follow
+by subtraction. This proves Theorem~\ref{main}.
+\qed
+
+\section{A multiplicative law of the rare amplitudes}
+
+The universal geometric factor also controls the
+distribution of non-negligible correlations.
+There exists a unique locally finite positive measure
+$\Lambda$ on $(0,1]$ with
+\[
+                    \int v^p\,\Lambda(\dd v)=c_p
+                                            \qquad(p>0).
+\]
+Indeed consider $H^\nu$ times the law of $M_0^0(H)$,
+divided by $\sigma^2(1+\phi)/2$. All positive moments
+converge by definition. These measures are vaguely
+precompact on $(0,1]$ by the moment bounds, and the
+$p$th moment on $(0,\epsilon)$ is uniformly bounded
+by a constant times $\epsilon^{p/2}$ using the
+$p/2$ moment. Thus every limit has the stated
+moments, which uniquely determine it by polynomial
+density applied to the finite measure weighted by
+$v$, extended by zero at the origin.
+
+Let $\Lambda^{\boxtimes k}$ denote the pushforward
+of $k$ copies of $\Lambda$ by multiplication. This
+notation here denotes ordinary multiplication of
+independent integration variables. For one correlation
+at $k$ distinct sites, $k$ even, Theorem~\ref{main}
+implies
+\begin{equation}\label{rare}
+      H^{k\nu}\Law(F_{1,H})
+               \ \longrightarrow\ \mathcal K(\mathbf y)
+                                         \Lambda^{\boxtimes k}
+                  \qquad\text{vaguely on }(0,1].
+\end{equation}
+Apply the same moment argument, since the $p$th
+moment on the right is exactly
+$\mathcal K(\mathbf y)c_p^k$. More generally on
+$(0,1]^b$ the limit for the joint law of the
+$F_{\ell,H}$, with the same normalization, is
+$\mathcal K(\mathbf y)$ times the pushforward of
+$\prod_i\Lambda(\dd v_i)$ by the map
+\[
+         (v_i)_i\longmapsto
+                 \left(\prod_{i\in I_\ell}v_i\right)_{\ell=1}^b .
+\]
+For the proof weight by the product of all output
+coordinates, so polynomial moments suffice. The
+mass near any missing coordinate after weighting
+is controlled by lowering its positive moment
+order, as above. The formula identifies which
+microscopic random factors are reused when two
+correlations are measured in the same environment.
+
+\section{The exact critical two-point function}
+
+For two points write $K_{h,d}^\alpha(r)$ for the
+geometric factor at separation $r>0$ and log-time
+distance $d$. Translation invariance follows from
+\eqref{campbell}. The one-replica indicator in that
+formula is simply that the two points have a
+common label lasting past $d$. We compute the
+critical ground function from one universal
+probability law.
+
+Consider the standard variance-one Brownian potential
+at zero drift. For every deletion of a positive
+slope $D=[a,b]$ at absolute height $u$, let $\zeta_D$
+be its intrinsic mass measure just before deletion.
+More precisely take a regular height immediately
+below $u$ where $D$ is already the final positive
+slope. The restriction to $D$ of the surviving
+measure there is independent of this choice as
+long as no merger has intervened, by the restriction
+property. Use the normalized measure
+\[
+         \widehat\zeta_D=
+              u^{-\phi}(v\mapsto (v-a)/u^2)_*\zeta_D .
+\]
+There is a probability law $\mathbb P_{\rm del}$
+of a random positive measure $\zeta$ such that the
+mean counting measure of $(a,u,\widehat\zeta_D)$ is
+\begin{equation}\label{death}
+            \dd a\,\frac{\dd u}{2u^3}\,
+                                      \mathbb P_{\rm del}(\dd\zeta).
+\end{equation}
+This is a law seen at deletions rather than at a
+length-biased point. Define the finite measure
+$\Xi$ of positive separations by
+\[
+       \Xi(G)=\mathbb E_{\rm del}
+             \int_{v<w}G(w-v)\,\zeta(\dd v)\zeta(\dd w).
+\]
+
+\begin{theorem}\label{two}
+The measure $\Xi$ is atomless, has full support on
+$(0,\infty)$ and satisfies
+\[
+       0<\mathcal C=\tfrac14\int_0^\infty
+                                 l^{1-\phi}\Xi(\dd l)<\infty .
+\]
+For all $r>0$ and finite $d\ge0$,
+\begin{equation}\label{shape}
+     K_{\infty,d}^0(r)=
+           \frac{\sigma^{2\phi}}4\, r^{-\nu}
+                  \int_{(0,\,\sigma^2 r/d^2)}
+                                   l^{1-\phi}\Xi(\dd l),
+\end{equation}
+with upper endpoint infinity at $d=0$.
+Consequently for either critical model at infinite
+time extent, each $p>0$ satisfies
+\begin{equation}\label{asympt}
+        \E\av{Z_0 Z_n}^{p}
+                      \sim c_p^2\,\sigma^{2\phi}
+                                    \mathcal C\, n^{-\nu}.
+\end{equation}
+At finite $h$ in the whole drift window there is
+the identity
+\begin{equation}\label{cut}
+          K_{h,d}^\alpha(r)
+             =K_{\infty,d}^\alpha(r)-K_{\infty,h}^\alpha(r)
+                                          +K_{h,h}^\alpha(r)
+                            \qquad(0\le d\le h).
+\end{equation}
+\end{theorem}
+\begin{proof}
+We first prove \eqref{death}. The locations of
+extrema at threshold $v$ have intensity $v^{-2}$
+by the alternating renewal law in
+\texttt{support.tex}. Between thresholds $v$ and
+$w>v$ the intensity of removed extrema is therefore
+$v^{-2}-w^{-2}$. Each deletion removes two extremal
+points, and each removed point arises exactly once.
+In counting by expected number per unit length,
+either member of a stationary pair gives the same
+intensity. This follows by integrating over
+translations, or from the translation-invariant
+first moment measure in the left endpoint and
+the relative displacement. Positive and negative
+deletions have equal intensities by symmetry.
+Thus the intensity of positive deletions in
+$(v,w)$ is $(v^{-2}-w^{-2})/4$, giving the
+first two factors in \eqref{death}.
+
+For any Borel subset of normalized measures the
+marked subintensity also factors as Lebesgue measure
+in the location by stationarity. Dilating the space
+coordinate by $c^2$ and the potential by $c$ preserves
+the Brownian law, and multiplies intrinsic mass by
+$c^\phi$ by its defining branching limit. The
+normalized measure is unchanged by this operation.
+Hence every such subintensity has height dependence
+proportional to $u^{-3}\dd u$. For example its
+upper tail at $v$ is $v^{-2}$ times that at one
+by scaling. Restricting to a unit spatial interval
+and heights in $(1,2)$ and normalizing gives the
+probability law in \eqref{death}.
+
+Each deleted measure is nonzero and nonatomic
+almost surely by the positive-slope statements
+at countably many rational scales. For finiteness
+of $\Xi$, consider deletions from heights one to
+two with left endpoints in $[0,1]$. Their masses
+come from disjoint portions of $\mu_1^0$ and all
+lie within the union of the $2$-slopes meeting
+$[0,1]$. The latter union is contained in a random
+interval with exponentially decaying length tail,
+by the stationary renewal law of the $2$-slopes.
+Indeed an endpoint-containing slope has the
+length-biased length law and the original lengths
+have exponential tails. The total $\mu_1^0$-mass
+of this random interval has finite second moment.
+Use the finite fourth moments on unit intervals
+from \eqref{field} and the compact moment bounds,
+giving polynomial growth for deterministic intervals
+by summing over unit intervals, then Cauchy--Schwarz
+with the length tail. Summing squares of the
+normalized deletion masses is bounded by the
+square of that total. Equation \eqref{death}
+now proves finiteness. Atomlessness follows because
+for every nonatomic $\zeta$ the product measure
+gives zero mass to each set $w-v=l$.
+
+For full support one can force two small positive
+slopes, of widths as small as desired, to merge
+across a prescribed long or short negative slope.
+For example take successive positive heights
+$1,1.1$, a middle drop $0.6$ and two outer drops
+of heights $3,4$, with the outer extrema witnessed
+by further rises. Use initial threshold $1/4$.
+The two positive slopes merge at the middle drop
+and die as one slope of height $1.5$, since the
+two flanks exceed that height even if they merge
+on their outer sides. Realize a piecewise monotone
+template with the middle width $1.5^2 l$ for a
+chosen $l>0$ and central left endpoint in $(0,1)$.
+A sufficiently small uniform neighborhood of this
+template on a finite window preserves the stated
+order of mergers and the positions and heights
+up to arbitrarily small errors. The opposite
+oscillations within each monotone piece are then
+smaller than the initial threshold, and the
+turning extrema are confined to small neighborhoods
+of the designated turns. Brownian motion gives
+positive probability to this event. The two initial
+positive slopes both have positive intrinsic mass,
+retained in the deleted measure. By taking their
+widths and the path tolerance sufficiently small,
+their cross pairs give positive mass to any
+prescribed open neighborhood of $l$ in normalized
+separation. Equation \eqref{death} proves the claim.
+
+For variance rate $\sigma^2$ rescale the unit-variance
+path horizontally. The intensity of deletions is
+now $\sigma^2\dd a\,\dd u/(2u^3)$, with physical
+separations $u^2 l/\sigma^2$ for the normalized
+pairs. Their masses each acquire the factor $u^\phi$,
+since horizontal reparameterization leaves the
+branching masses unchanged. By \eqref{campbell},
+in the ground case each ordered pair from left to
+right with a common label lasting past $d$ belongs
+to exactly one such deleted measure of height above
+$d$. To see this one may first use the measures
+at starting height $s$. Every surviving label with
+deletion above $s$ already has exactly its full
+pre-deletion mass among the positive $s$-slopes of
+that label, by restriction and preservation at
+mergers. Then send $s$ down by monotone convergence.
+
+Integrating the position of the left observation
+against a test of integral one and using stationarity
+of the left endpoints, the resulting identity for
+nonnegative separation tests $f$ compactly supported
+inside $(0,\infty)$ is
+\[
+     \int_0^\infty f(r)K_{\infty,d}^0(r)\dd r
+        =\frac{\sigma^2}2\int_d^\infty
+                u^{2\phi-3}\dd u\int
+                       f(u^2 l/\sigma^2)\,\Xi(\dd l).
+\]
+The substitution $r=u^2 l/\sigma^2$ gives
+\eqref{shape} as a measure identity. Taking $d=0$
+and a nonzero test first proves finiteness of
+$\mathcal C$ by the local boundedness of the
+pointwise kernel. Positivity follows from the
+nonzero masses and atomlessness. For every $d$ the
+right side of \eqref{shape} is now continuous for
+$r>0$ by atomlessness of $\Xi$, so the equality
+holds everywhere. Equation \eqref{asympt} follows
+by taking $H=\sqrt n$ and $r=1$.
+
+Finally the difference of the first two ground
+kernels in \eqref{cut} counts precisely common
+deletions strictly between $d$ and $h$ in the
+same drifted potential. All later labels are
+discarded by this subtraction, including eternal
+ones. Thermal observation retains those earlier
+deletions and also pairs on the same positive
+$h$-slope. The latter give exactly the last term.
+Equation \eqref{campbell} and continuity turn this
+count into \eqref{cut}.
+\end{proof}
+
+One consequence of \eqref{shape} is that the
+normalized critical two-point function at fixed
+positive separation decreases strictly with the
+log-time distance from its equal-time value to zero.
+After the spatial normalization by $\sigma^2$ this
+function determines, and is determined by, the
+distribution of the separation of a pair sampled
+from a deleted cluster with weight $l^{1-\phi}$.
+The amplitude ratio
+\[
+ \frac{(\sigma^2)^\nu\lim_{n\to\infty}
+                  n^\nu\,\E\av{Z_0 Z_n}^p}
+      {\left(\lim_{t\to\infty}(\log t)^\nu
+                   \E\av{Z_0(0)Z_0(t)}^{p/2}\right)^2}
+                  =\frac{4\mathcal C}{(1+\phi)^2}
+\]
+is therefore universal for every fixed $p>0$ and
+the two models, by the autocorrelation limit in
+\texttt{field.tex}.
+
+\begin{thebibliography}{9}
+\bibitem{support} Companion manuscript, \texttt{support.tex},
+A random measure on the surviving set of Brownian slopes.
+\bibitem{field} Companion manuscript, \texttt{field.tex},
+The continuum field of surviving Ising spins.
+\bibitem{signed} Companion manuscript, \texttt{signed.tex},
+The critical Ising spin field as a signed Brownian cluster series.
+\bibitem{spacetime} Companion manuscript, \texttt{spacetime.tex},
+The random Ising field in logarithmic time.
+\bibitem{crossover} Companion manuscript, \texttt{crossover.tex},
+The near-critical random Ising crossover.
+\end{thebibliography}
+\end{document}
+

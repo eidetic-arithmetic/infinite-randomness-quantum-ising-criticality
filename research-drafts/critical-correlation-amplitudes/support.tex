@@ -1,0 +1,739 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+\title{A random measure on the surviving set of Brownian slopes\\
+\large Exact fragmentation and the golden-ratio dimension}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The critical random Ising spin comparison leads to a
+persistence test for two outward ranges of a single
+Brownian path. We construct the continuum measure of
+points passing this test at every small scale, jointly
+over space and scale. Backward refinement of an upward
+slope keeps two upward children and discards a downward
+one at each split. The number of particles and the sum
+of their excess heights form a closed branching process.
+Its additive martingale defines an intrinsic atomless
+measure, recovered also by rescaling surviving Lebesgue
+length. Its support has dimension $(1+\sqrt5)/4$.
+The construction concerns the Brownian survival test.
+Passage from a microscopic spin amplitude to a continuum
+measure requires a separate comparison.
+\end{abstract}
+
+\section{The simultaneous survival test}
+
+Let $B$ be a two-sided Brownian motion, $B(0)=0$,
+of variance rate $\sigma^2>0$. For a spatial point $x$
+read two outward paths
+\[
+ S_-(u)=B(x)-B(x-u),\qquad S_+(u)=B(x+u)-B(x),
+                         \qquad u\ge0 .
+\]
+Write $A(S,h)$ for the running maximum at the first
+attainment of range $h$ by $S$. Define
+\[
+       Y_x(h)=A(S_-,h)+A(S_+,h)-h .
+\]
+For a deterministic $x$ the two paths are independent
+Brownian motions. Their joint dependence for varying $x$
+is essential here.
+
+A point is an $h$-minimum if it is the minimum on an
+interval with both endpoint values at least $h$ above it,
+and $h$-maxima are defined with signs reversed. Consecutive
+such extrema delimit the Brownian $h$-slopes of
+Neveu and Pitman. Almost surely at any fixed $h>0$ they
+alternate, are locally finite and have distinct neighboring
+heights above the threshold. Call a slope positive if
+it runs from a minimum to a maximum. At a scale where
+a slope is deleted in passing to larger scales we use
+the convention of taking the coarser partition. This
+tie convention affects no deterministic scale.
+
+\begin{lemma}\label{geometry}
+At a fixed regular scale the interiors of the positive
+$h$-slopes are exactly $\{x:Y_x(h)>0\}$. On the negative
+interiors $Y_x(h)<0$ and at the endpoints $Y_x(h)=0$.
+\end{lemma}
+\begin{proof}
+In the original coordinates take the windows of first
+range $h$ on the left and right of $x$, writing their
+minima and maxima as $l_-,m_-$ and $l_+,m_+$. Then
+$Y_x(h)=m_+-l_--h=l_+-l_-=m_+-m_-$.
+On a positive slope $[a,b]$ the path has strict minimum
+and maximum at $a,b$ and no drawdown of $h$ in between.
+If both windows stay inside $[a,b]$, then $m_--l_+<h$,
+giving the result. If the left window extends past $a$,
+its minimum is $B(a)$ because the preceding slope rises
+by $h$ when read backwards from $a$ before dropping below
+$B(a)$. The right minimum is then strictly larger, either
+by interiority or because it equals $B(b)-h>B(a)$.
+The other extension case is symmetric. Reversing signs
+handles negative slopes, and at a minimum or maximum
+both windows share that extremal value.
+\end{proof}
+
+For $0<a<h$ let $E_{a,h}$ consist of points remaining
+in positive slopes at all scales from $a$ through $h$.
+Take closures within each parent slope, including its
+surviving boundary points. More precisely retain all
+positive $a$-slopes whose chain of containing slopes
+is positive at every intermediate regular scale, and
+take their closed union. Let $E_h=\bigcap_{a<h}E_{a,h}$.
+These definitions can equivalently use intermediate
+rational scales, with endpoint conventions as above.
+Within an $h$-slope each nontrivial refinement splits a
+slope into two of its own sign separated by one of
+opposite sign. We prove the precise law below.
+
+Put
+\[
+             \phi=(1+\sqrt5)/2,\qquad \nu=2-\phi .
+\]
+\begin{theorem}\label{measure}
+For each fixed $h>0$ there is a measurable, translation
+covariant, locally finite random measure $\mu_h$ with
+support $E_h$, almost surely atomless. It gives positive
+mass to every positive $h$-slope and the Hausdorff
+dimension of the surviving set there is $\phi/2$.
+With $a=h2^{-k}$ tending to zero we have almost surely
+in the vague topology
+\[
+   a^{-\nu}\mathbf1_{E_{a,h}}\,\dd x
+       \ \longrightarrow\
+     \frac{1+2\phi}{3\sigma^2(1+\phi^2)}\,\mu_h .
+\]
+The measures at different deterministic heights are
+consistent by restriction to the surviving slopes.
+Under the path rescaling $B(x)\mapsto B(c^2x)/c$
+the measure in a rescaled set at height $h$ is $c^{-\phi}$
+times the original measure on the corresponding set at
+height $ch$.
+\end{theorem}
+
+\section{A marked slope renewal}
+
+We record the renewal input including the information
+needed for conditioning on a single slope. The Palm
+law at a positive $h$-slope means the law viewed from
+its starting point, sampled by counting such points
+per unit length, with the path recentered vertically.
+It avoids the length bias of asking for the slope
+containing a specified time.
+
+\begin{lemma}\label{palm}
+At this Palm point the successive slopes in both
+directions are independent, with common law up to
+sign, each read left to right. Their absolute heights
+have the form $h(1+z)$ with $z$ standard exponential.
+For a slope of length $L$,
+\begin{equation}\label{length}
+ \E\left[e^{-s\sigma^2 L/h^2}\mid z\right]
+   =\frac{u}{\sinh u}
+          \exp[-z(u\coth u-1)],\qquad u=\sqrt{2s}.
+\end{equation}
+The intensity of positive slopes is $\sigma^2/(2h^2)$.
+On either side of an $h$-minimum, after the first rise
+by $h$ the future in that direction is fresh Brownian
+motion, independent of the initial rise.
+\end{lemma}
+\begin{proof}
+For completeness start a Brownian motion and stop at
+the first rise of $h$ from its running minimum. Split
+the path at its unique minimum before that stop. The
+part up to the minimum is independent of the final rise.
+Here is an elementary derivation including times. At
+each new lower grid point at spacing $\delta$ wait
+until exit from $(-\delta,h)$ relative to the point.
+Restart at each lower exit, stopping at the first upper
+exit. The failed trials as a stopped list are independent
+of the successful trial by the strong Markov property.
+The grid stopping time is between the first rises of
+$h$ and $h+\delta$ from the running minimum and tends
+to the former by immediate upward crossing after that
+stopping time. The last grid starting point tends in
+time and height to the unique minimum, by continuity
+and the error at most $\delta$ in the minimal value.
+Thus the independent stopped path pieces converge
+to the indicated pieces, retaining independence.
+
+With $\lambda>0$ and $k=\sqrt{2\lambda}/\sigma$, the
+two exit Laplace transforms including the indicators
+of lower and upper exit are respectively
+$\sinh(kh)/\sinh(k(h+\delta))$ and
+$\sinh(k\delta)/\sinh(k(h+\delta))$ by the interval
+exit equation. The successful duration therefore has
+limiting transform $hk/\sinh(kh)$. For the failed list
+let $D$ be its limiting duration and $X$ its limiting
+depth below the starting level. Summing the geometric
+weights at depths $l\delta$, with terminal success
+probability $\delta/(h+\delta)$, gives
+\[
+       \E[e^{-\lambda D}\mathbf1_{X\in\dd x}]
+                =h^{-1}\exp[-x k\coth(kh)]\,\dd x,\qquad x>0.
+\]
+
+After each rise confirmation start the reversed-sign
+procedure until a drawdown of $h$, then alternate.
+These are successive independent trials of the entire
+stopping rule. The turning points so obtained are
+exactly the successive $h$-extrema after the initial
+incomplete piece. In fact between the minimum and the
+confirming rise there is no drop of $h$ and after
+confirmation the next maximum is taken just before the
+first such drop. This gives both witnesses for each
+extremum and rules out any intervening one. A full slope
+consists of one successful rise and the pre-turning
+piece of the next, sign-reversed rule. Hence the slopes,
+including their entire relative paths, are independent
+up to sign, and their heights are $h+X$. Multiplying
+the transforms yields \eqref{length}. Its mean length
+is $h^2/\sigma^2$ after averaging the excess. This
+construction also gives the forward fresh-motion
+property at the first rise.
+
+These laws describe the two-sided Palm process.
+Indeed empirical averages of any bounded function of
+a finite consecutive list of relative slopes, sampled
+at the positive starts on a long interval, converge
+by the strong law for the independent slope sequence.
+The count per unit length converges to the reciprocal
+of twice the mean length. The normalized counts are
+uniformly integrable, since after the initial piece
+the probability of too many slopes is bounded by the
+lower tail of a sum of independent positive durations,
+exponentially small beyond a fixed multiple of the
+interval length by their Laplace transform. Stationarity
+of Brownian increments identifies the expectations of
+these normalized sums with intensity times Palm
+expectations. This proves both the two-sided product
+law and the intensity. Reflection of the time axis
+preserves the stationary law seen from a minimum,
+giving the backward assertion.
+\end{proof}
+
+\section{The exact backward process}
+
+For a positive $h$-slope pass to $a=h e^{-t}$.
+At a refinement retain the two positive outer slopes
+of a splitting positive slope, discarding the intervening
+negative slope and all its later descendants. A retained
+slope of current height $H$ has coordinate $z=H/a-1$.
+
+\begin{theorem}\label{branch}
+Under the Palm law of a positive slope conditional on
+its excess, the retained coordinates form a branching
+process with independent particles. A particle follows
+$\dot z=1+z$ between splits, and at rate $z$ it splits
+into the pair
+\[
+                 (U z,(1-U)z),\qquad U\ \text{uniform on }[0,1].
+\]
+Here one observes the history of the heights without
+the lengths or spatial locations.
+\end{theorem}
+\begin{proof}
+We give the conditioning argument since revealing
+spatial lengths as well as heights would change the
+transition law. A larger-scale extremum is also a
+smaller-scale extremum. On any compact positive range
+of scales a given slope therefore has only finitely
+many refinements by local finiteness at the smallest
+scale. To pass to coarser scales delete a slope when
+its absolute height falls below the threshold and
+merge it with its two neighbors. Indeed when a slope
+is the unique first to become too short, its endpoints
+lose a required witness, since going beyond the neighboring
+extremum crosses their level in the wrong direction.
+The outside endpoints retain their witnesses, and the
+new slope has the sign of its two outside constituents
+and height the sum of their heights minus the deleted
+height. Inside a finite parent slope this argument
+applies successively to the interior disappearing
+extrema. Ties have probability zero by the joint
+densities of the smaller-scale heights, since merged
+heights are alternating sums on disjoint lists. This
+also shows that all intermediate coarser heights and
+mergers are determined by the smaller-scale list of
+heights.
+
+Disintegrate a positive $h$-slope into a consecutive
+odd list of $a$-slopes, beginning and ending positive.
+The endpoints must be the minimum and maximum of that
+list, the net height must be at least $h$, and there
+must be no internal drawdown of $h$. These conditions
+are sufficient given the two outside witnesses, and
+are determined by the list of heights. Indeed extrema
+on each small slope are its endpoints, and a reverse
+oscillation inside one such slope is less than $a$.
+At an $a$-minimum the preceding path, read backwards,
+rises by $a$ and then starts a fresh Brownian motion
+by Lemma~\ref{palm}. Its chance to reach $h$ before
+returning to the initial level is $a/h$. The same
+holds forwards from the final $a$-maximum with signs
+reversed. These tests involve only the outside paths,
+independent of the list and each other by the Palm
+product law. They are exactly the outside witnesses
+up to null events by immediate crossing on return.
+The two factors $a/h$ cancel the intensity ratio
+$h^2/a^2$ upon counting starts under the two Palm laws.
+
+Consequently the joint measure for a given number of
+constituents and their heights is just the product of
+the $a$-slope height laws on the specified internal
+event. Conditional on the list of heights the small
+paths are independent with their own conditional laws.
+This assertion also applies to any coarser history of
+heights of the parent, since coarser mergers up to the
+parent are already specified by this list. Thus further
+refinements of distinct retained slopes are independent
+given their current heights, even if the history of
+retained heights has been observed. One can first
+condition on the entire finer list and then forget
+the discarded constituents, since the conditional
+laws on the retained slopes depend only on their own
+heights.
+
+In particular for parent height $H>h$ the probability
+of no split on shrinking to $a$ is the ratio of the
+single-slope densities,
+\[
+     R=\frac h a\,e^{-H(1/a-1/h)}
+                 =\exp[t-(1+z_0)(e^t-1)],\qquad z_0=H/h-1 .
+\]
+Here the height stays fixed between splits, giving
+$\dot z=1+z$ and hazard $z$. With exactly three
+constituents write $u,v,H-u+v$ for their heights.
+The middle must satisfy $a<v<h$, and $v<u<H$.
+Their conditional density on this domain is
+\[
+               R\,a^{-2}e^{-2(v-a)/a}\,\dd v\,\dd u .
+\]
+As $t\downarrow0$ this has mass $z_0 t+O(t^2)$ and,
+conditional on a split for $z_0>0$, its outer excesses
+tend to a uniform division of $z_0$. The remaining
+probability of more splits is $O(t^2)$, locally
+uniformly in the initial coordinate. Together with
+the conditional product property this determines the
+stated process. More explicitly, partition any bounded
+log-time interval in small steps before the first split,
+using the no-split probability and the three-constituent
+density on each step. The sum of the multiple-split
+errors tends to zero since the heights before that
+split are bounded. The same argument restarts after the
+split by the product law. There is no explosion in
+bounded time by the finite number of finer extrema.
+\end{proof}
+
+\section{The intrinsic mass}
+
+Write $N(t)$ for the number of particles, $Z(t)$ for
+the sum of their excesses. The split rate of the entire
+population is $Z$ and each split adds one to $N$ without
+changing $Z$. Thus, with $M$ the compensated counting
+martingale,
+\[
+             \dd N=Z\,\dd t+\dd M,\qquad
+             \dd Z=(N+Z)\,\dd t,\qquad
+             \dd\langle M\rangle=Z\,\dd t.
+\]
+In particular $Q=N+\phi Z$ satisfies
+$\dd Q=\phi Q\,\dd t+\dd M$. The other eigenvalue is
+$\psi=1-\phi<0$. Starting with one particle of excess
+$z$, define
+\[
+                     W_z=\lim_{t\to\infty}e^{-\phi t} Q(t).
+\]
+\begin{lemma}\label{mart}
+The limit exists almost surely and in every finite
+positive moment, with
+$\E W_z=1+\phi z$, $\Var W_z\le C(1+z)$ and
+$\E W_z^p\le C_p(1+z)^p$ for every integer $p\ge1$.
+It is strictly positive almost surely. Also
+\[
+        e^{-\phi t}(N,Z)\longrightarrow
+                    \frac{W_z}{1+\phi^2}(1,\phi)
+\]
+almost surely and in $L^2$.
+\end{lemma}
+\begin{proof}
+The normalized $Q$ is a nonnegative local martingale.
+Stopping first at a bounded population weight gives
+$\E Q(t)\le Q(0)e^{\phi t}$ by Fatou. The integral
+of $e^{-2\phi t}\E Z(t)$ is therefore bounded by
+$C Q(0)$. The martingale is square integrable with
+the claimed mean and variance. For integer $p\ge2$,
+the drift of $Q^p$ is
+\[
+                p\phi Q^p+Z\sum_{k=0}^{p-2}\binom pk Q^k
+                        \le p\phi Q^p+C_p Q^{p-1}.
+\]
+Apply the integrating factor and induction, stopping
+and then passing by Fatou, to bound the $p$-th moments
+of the normalized $Q$ uniformly by $C_p Q(0)^p$.
+Arbitrary finite moment convergence follows by uniform
+integrability. For $Q'=N+\psi Z$, variation of constants
+gives $Q'(t)=e^{\psi t}Q'(0)+
+\int_0^t e^{\psi(t-u)}\dd M(u)$. Its second moment
+is at most $C(Q'(0)^2 e^{2\psi t}+Q(0)e^{\phi t})$.
+The same bound with changed constant applies to the
+supremum of the square on each interval $[t,t+1]$ by
+the martingale maximal inequality. Hence $e^{-\phi t}Q'$
+tends to zero almost surely and in $L^2$, giving the
+two-coordinate limit since $\psi=-1/\phi$.
+
+The second moment bound gives a uniform positive lower
+bound on $\PP(W_z>0)$ by Cauchy--Schwarz. The population
+grows without bound almost surely, since a particle's
+no-split probability tends to zero and there is no
+finite explosion. Given the current particles their
+future limits are independent. The probability of a
+zero total limit is therefore bounded by the expectation
+of $(1-c)^{N(t)}$ for every $t$, which tends to zero.
+\end{proof}
+
+\subsection{Construction on the original line}
+
+For each positive $h$-slope $J$ assign mass
+\[
+                  m(J)=h^\phi W_z(J),
+\]
+using its own Brownian refinements in the limit. All
+Palm almost-sure assertions hold simultaneously at every
+such slope at a fixed scale, by the intensity formula
+and a countable union of bounded spatial windows. Use
+also the countably many scales $a=h2^{-k}$. For a
+positive parent $J$, the sum of $m(J')=a^\phi W_{z'}(J')$
+over the retained $a$-slopes $J'$ in $J$ is exactly
+$m(J)$ by taking the martingale limit through this
+fixed intermediate generation. The same proof includes
+any fixed finite or countable collection of intermediate
+scales and their dyadic descendants, since the limit
+was proved in continuous time.
+
+For later use, the following bounds hold simultaneously
+on any fixed compact window for all sufficiently small
+dyadic $a$, with arbitrary fixed $\delta>0$:
+\begin{enumerate}
+\item Each $a$-slope meeting the window has length at
+most $a^{2-\delta}$ and each positive one has mass
+at most $a^{\phi-\delta}$.
+\item Every interval of length $a^2$ within the window
+meets at most $C\log(1/a)$ such slopes.
+\end{enumerate}
+For the first, the Palm duration divided by $a^2$
+has an exponential tail. Indeed the sum of the
+independent successful and pre-turning durations has
+the law of an entire stopping rule, whose tail follows
+by independent test blocks of length $a^2$. All Palm
+moments of $m(J)/a^\phi$ are finite by
+Lemma~\ref{mart} and the exponential excess. By the
+Palm counting formula, the expected number violating
+either test is bounded by a constant times
+\[
+     a^{-2}\E_{\rm Palm}
+       \left[(1+L)\mathbf1_{\rm violation}\right].
+\]
+Here $1+L$ accounts also for slopes starting outside
+the window whose interval reaches it. Cauchy--Schwarz
+and arbitrarily high moments give a summable bound
+on the dyadic sequence. For the second assertion, if
+an interval meets many slopes then one of the starts
+in the window is followed by many consecutive slopes
+of total duration at most $a^2$. At a Palm start the
+probability that $k$ such successive durations fit
+is at most $C e^{-c k}$ by independence, scaling and
+their Laplace transform. Use the intensity bound
+$C a^{-2}$ and take $k$ a sufficiently large multiple
+of $\log(1/a)$. These estimates prove both assertions
+by Borel--Cantelli.
+
+The nested retained intervals carry consistent positive
+weights and have diameters tending to zero locally.
+Inside each positive $h$-slope normalize by its mass
+and choose successively a child with probability
+proportional to its mass. The conditional distribution
+of the unique limiting point, multiplied back by the
+parent mass, defines the desired measure there. This
+construction is measurable in the Brownian path and
+uses no spatial origin. The local mass bound excludes
+atoms, including endpoints. Every surviving point
+has a neighborhood containing a whole retained interval
+at sufficiently fine scale and that interval has positive
+mass, so the support is exactly $E_h$. Consistency
+under restriction follows by refining through any
+interposed height as above. Brownian rescaling preserves
+all excess coordinates and log-time histories and
+multiplies physical slope heights by the indicated factor,
+proving the scaling assertion.
+
+For the dimension upper bound, in a given positive
+$h$-slope the number of retained descendants at height
+$a$ is $O(a^{-\phi})$ by Lemma~\ref{mart}. Their diameter
+bound gives dimension at most $\phi/(2-\delta)$.
+Conversely every interval of length $a^2$ in a compact
+window has mass at most
+$C\log(1/a)\,a^{\phi-\delta}$. Using the nearest larger
+dyadic squared length and the mass distribution principle
+gives the lower bound for dimension after letting
+$\delta\downarrow0$. This proves the exact dimension
+and the same lower bound for every set of positive mass.
+
+\subsection{Recovering the mass from length}
+
+Fix a Palm parent and let $a=h e^{-t}$. Conditional on
+the history of retained heights down to $a$, the lengths
+of the retained subslopes are independent with the laws
+in \eqref{length}. In particular, writing $z_i$ for
+their current excesses,
+\[
+  \E\left[\frac{\sigma^2 L_i}{a^2}\,\middle|\,z_i\right]
+        =\frac{1+2z_i}{3},
+ \qquad
+  \Var\left(\frac{\sigma^2 L_i}{a^2}\,\middle|\,z_i\right)
+          \le C(1+z_i).
+\]
+These follow by differentiating the log transform at
+zero. Therefore $a^{-\nu}\sum_i L_i$ differs from
+$a^\phi(N+2Z)/(3\sigma^2)$ by a term with second
+moment at most $C a^{2\phi}\E(N+Z)=O_h(a^\phi)$.
+The error tends to zero almost surely along the dyadic
+sequence, whereas the main term tends by
+Lemma~\ref{mart} to
+\[
+                  \frac{1+2\phi}{3\sigma^2(1+\phi^2)}
+                               \,m(J).
+\]
+The intensity argument again transfers this assertion
+simultaneously to all parents and subparents at the
+countable scales. Approximating any compactly supported
+continuous function by constants on a sufficiently fine
+retained partition proves the vague limit by uniform
+continuity and local boundedness of the convergent total
+masses on each parent. This finishes
+Theorem~\ref{measure}.
+\qed
+
+\begin{corollary}\label{mean}
+The intensity of $\mu_h$ is
+$\sigma^2(1+\phi)h^{-\nu}/2$. In particular
+\[
+       \lim_{a\downarrow0}(h/a)^\nu\PP(0\in E_{a,h})
+          = \frac{(1+2\phi)(1+\phi)}{6(1+\phi^2)} .
+\]
+\end{corollary}
+\begin{proof}
+By stationarity the intensity equals the positive-slope
+intensity times mean mass per positive slope, by
+integrating a translated test function over the Palm
+starting point. This gives the first assertion using
+$\E W_z=1+\phi z$. The same argument with the expected
+surviving length gives the second, since the first
+moment computation in the proof of
+Theorem~\ref{measure} holds for all $a\downarrow0$.
+\end{proof}
+
+
+\section{A quantitative theorem for arbitrary small-scale weights}
+
+The survival measure also arises from microscopic weights
+which may depend strongly on the excess of the smallest
+slope. This fact is useful for separating the distribution
+of microscopic observables from the universal part of the
+measure.
+
+Use the branching process of Theorem~\ref{branch} with
+Palm initial density $e^{-z}$ on the positive half-line,
+and put
+\[
+ \mathcal H=L^2([0,\infty),e^{-z}\dd z),\qquad
+   a(z)=1+\phi z,\qquad
+   b(z)=\frac{z(z+2\phi-2)}{(1+z)^\phi},\qquad
+   \pi(f)=\frac{\av{b,f}_{\mathcal H}}{\av{b,a}_{\mathcal H}},
+\]
+where $\av{g,f}_{\mathcal H}$ denotes the real inner
+product. Write $z_i(t)$ for the particles at time $t$.
+\begin{theorem}\label{marks}
+Given the history of heights through $t$, assign independent
+weights $V_i$ with law depending only on $z_i(t)$, by
+one common probability kernel allowed to vary with $t$.
+Let $f(z)$ be the conditional mean and
+$D^2=\int_0^\infty e^{-z}\E[V^2\mid z]\dd z<\infty$.
+There are absolute constants $C,c>0$ such that
+\[
+  \left\| e^{-\phi t}\sum_i V_i-\pi(f) W_{z(0)}
+                 \right\|_{L^2(\PP_{\rm Palm})}\le C D e^{-ct}.
+\]
+Here $W_{z(0)}$ is the original additive martingale
+limit on the same branching tree. The weights may have
+arbitrary dependence on future refinements.
+\end{theorem}
+
+\subsection{The first moment operator}
+
+Define $T_t f(z)=\E_z\sum_i f(z_i(t))$. Its formal
+generator is
+\[
+      \mathcal B f(z)=(1+z)f'(z)-z f(z)+2\int_0^z f(u)\dd u .
+\]
+Indeed the last integral is the splitting rate times
+the mean sum over the children. Let
+\[
+    R_t f(z)=e^{t-(1+z)(e^t-1)} f((1+z)e^t-1),
+        \qquad Kf(z)=2\int_0^z f(u)\dd u .
+\]
+Conditioning on the first split gives
+\begin{equation}\label{duhamel}
+        T_t=R_t+\int_0^t T_{t-s} K R_s\,\dd s ,
+\end{equation}
+equivalently the formula with $R_s$ and $T_{t-s}$
+interchanged. The first-split expansion gives the latter
+formula directly, and iteration over the time simplex
+gives both. These identities hold on $\mathcal H$.
+In fact $\|R_t\|^2\le e^{t-(e^t-1)}$ by the change of
+variable $y=(1+z)e^t-1$, and the isometry
+$f\mapsto e^{-z/2}f$ conjugates $K$ to convolution by
+$2e^{-z/2}\mathbf1_{z>0}$ of norm at most four.
+The iterated expansion converges in operator norm on
+bounded time intervals after its initial strongly
+continuous $R_t$ term. For nonnegative functions it
+agrees with the branching expectation by summing over
+all finite numbers of ancestral splits. This proves
+strong continuity and the indicated semigroup formula.
+
+For $s>0$, $KR_s$ is Hilbert--Schmidt on $\mathcal H$.
+After the isometry its kernel in variables $z,y$
+with respect to Lebesgue measure is
+\[
+     2\mathbf1_{\,0\le v\le z}
+               \exp\big(-\tfrac12(z-v)-\tfrac12(y-v)\big),
+              \qquad v=(1+y)e^{-s}-1 .
+\]
+Indeed the change of variable cancels the prefactor
+$e^s$. Its squared Hilbert--Schmidt norm is
+$4\int_{e^s-1}^\infty e^{-(y-v)}\dd y=O(1/s)$ as
+$s\downarrow0$. Thus the integral in \eqref{duhamel}
+is compact, by integration in Hilbert--Schmidt norm.
+Measurability follows by the kernel formula and strong
+continuity, or by finite-rank approximation away from
+zero. In particular for fixed $t>0$ the essential
+spectral radius of $T_t$ is zero, since its powers
+modulo compact operators are $R_{nt}$ and these decay
+faster than exponentially.
+
+The right eigenfunction $a$ of eigenvalue $e^{\phi t}$
+is given by Lemma~\ref{mart}. For the left eigenfunction
+a direct differentiation gives
+\[
+       b(0)=0,\qquad
+  -(1+z)b'(z)+2\int_z^\infty b(y)e^{z-y}\dd y=\phi b(z).
+\]
+For example differentiate the identity after multiplying
+by $e^{-z}$ and use decay at infinity. For the passage to the semigroup, change variables to write
+\[
+ \int e^{-x}b(x) R_t f(x)\dd x
+    =\int_{e^t-1}^\infty e^{-z}
+               b((1+z)e^{-t}-1) f(z)\dd z.
+\]
+The Jacobian cancels $e^t$, so the adjoint has
+\emph{unit} prefactor and its generator is
+$-(1+z)b'$. The zero trace at zero and polynomial
+growth justify this derivative in $\mathcal H$.
+The bounded perturbation $K^*$ adds precisely the
+integral above. Thus $T_t^* b=e^{\phi t} b$.
+
+For clarity we establish the spectral gap rather than
+assuming an asymptotic branching law. Every spectral
+point of $T_1$ away from zero is an isolated eigenvalue
+of finite algebraic multiplicity, by the compact
+perturbation above and the analytic Fredholm theorem
+applied to the resolvent of $R_1$ off zero. For a
+complex eigenvector $g$ of eigenvalue $\lambda$ we have
+$|\lambda||g|\le T_1|g|$. Pairing with $b>0$ almost
+everywhere shows $|\lambda|\le e^\phi$. At equality
+the inequality is an equality almost everywhere.
+Equality in the triangle inequality then forces a
+constant complex phase wherever $g$ is nonzero.
+Indeed the one-split part of the kernel from $z>0$
+has a strictly positive density throughout
+$(0,(1+z)e-1)$, by taking a split sufficiently near
+time one and using either child. These intervals
+increase to the whole half-line. Thus a peripheral
+eigenvector with $\av{b,g}=0$ cannot be nonzero.
+The eigenvalue equation with $b$ forces any peripheral
+eigenvalue to equal $e^\phi$, and subtraction of a
+multiple of $a$ gives geometric simplicity. Pairing
+with $b$ also rules out any generalized eigenvector
+mapping to $a$ under $T_1-e^\phi I$. The spectral
+radius formula on the complementary space and
+boundedness on $[0,1]$ yield
+\begin{equation}\label{gap}
+   \|e^{-\phi t}T_t f-a\pi(f)\|_{\mathcal H}
+                       \le C e^{-ct}\|f\|_{\mathcal H}.
+\end{equation}
+
+\subsection{Second moments after averaging over the Palm law}
+
+Write $\mathfrak m(g)=\int e^{-z}g(z)\dd z$.
+For nonnegative $g$,
+\[
+      \mathfrak m(R_s g)\le \mathfrak m(g),\qquad
+      \mathfrak m(Kg)=2\mathfrak m(g),\qquad
+      \mathfrak m(T_s g)\le e^{2s}\mathfrak m(g)
+\]
+by the same change of variables and expansion.
+The slack in the last exponent suffices because
+$2\phi>2$. For one deterministic test function $g$
+the second moment at starting excess $z$ is
+\[
+ \E_z\left(\sum_i g(z_i(t))\right)^2
+ =T_t(g^2)(z)+
+       2\int_0^t T_s\big[(T_{t-s}g)*(T_{t-s}g)\big](z)\dd s
+\]
+with $(u*v)(z)=\int_0^z u(x)v(z-x)\dd x$.
+Indeed distinct ordered particles have a unique last
+common ancestor. At its split the uniform division
+cancels the rate $z$, and the two independent child
+trees supply the two first moments. One may first
+apply this argument to bounded nonnegative functions
+and truncate generations. The same formula with
+absolute values provides integrability after averaging
+for $g\in\mathcal H$, since
+$\mathfrak m(|u|*|u|)=\mathfrak m(|u|)^2\le\|u\|^2$.
+
+Take $g=f-a\pi(f)$. By \eqref{gap} the averaged second
+moment of $e^{-\phi t}\sum_i g(z_i(t))$ is bounded by
+\[
+   C\|f\|^2\left(e^{-(2\phi-2)t}
+          +\int_0^t e^{-(2\phi-2)s}e^{-2c(t-s)}\dd s\right).
+\]
+This decays exponentially. For the centered independent
+weight errors $V_i-f(z_i(t))$ the analogous bound follows
+from just the diagonal term with $\|f\|^2$ replaced by
+$D^2$. Finally the $L^2$ error of the normalized sum of
+$a(z_i(t))$ from $W_{z(0)}$ is $O(e^{-\phi t/2})$ by
+the martingale variance tail in Lemma~\ref{mart}.
+The triangle inequality proves Theorem~\ref{marks}.
+\qed
+\begin{thebibliography}{9}
+\bibitem{np} J.~Neveu and J.~Pitman,
+Renewal property of the extrema and tree property of
+the excursion of a one-dimensional Brownian motion,
+S\'eminaire de Probabilit\'es XXIII, Lecture Notes
+in Mathematics \textbf{1372} (1989), 239--247.
+\end{thebibliography}
+\end{document}

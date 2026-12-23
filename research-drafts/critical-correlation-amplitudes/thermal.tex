@@ -1,0 +1,649 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+\title{Thermal correlation lengths in random Ising systems\\
+\large A Robin spectrum for the entire disorder-moment crossover}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive a family of thermal spatial decay rates for the
+random transverse-field Ising chain and the McCoy--Wu
+cylinder. At criticality, writing $H=\log\beta$ for inverse
+temperature or cylinder height $\beta$, the typical inverse
+correlation length is asymptotic to $\sigma^2/(2H)$.
+The inverse length of every fixed positive disorder moment
+is asymptotic to $\pi^2\sigma^2/(8H^2)$. For moments of
+order $q/H$ the coefficient is the lowest eigenvalue
+of a diffusion on an interval with a Robin boundary
+condition. We also obtain a large-deviation principle
+and the corresponding laws throughout the thermal critical
+window. The proof bounds a full-line spin correlation
+by the partition function ratio of an interval with
+constant endpoint spins and then identifies its leading
+logarithm with the regulator of a doubly reflected walk.
+\end{abstract}
+
+\section{Models and results}
+
+Use either of the following zero-field ferromagnets with
+independent identically distributed pairs of coefficients,
+bounded above and bounded away from zero.
+\begin{itemize}
+\item For the transverse-field Ising chain on $\mathbb Z$
+at inverse temperature $\beta$, take
+\[
+    \mathcal H=-\tfrac12\sum_k(h_k X_k+j_k Z_k Z_{k+1}),
+              \qquad W_k=\log(j_k/h_k),
+\]
+where $X,Z$ denote Pauli flip and sign.
+\item On the classical cylinder $\mathbb Z\times
+(\mathbb Z/\beta\mathbb Z)$, $\beta$ an integer, take
+vertical couplings $J_k$ within column $k$ and horizontal
+couplings $b_k$ from $k$ to $k+1$, with
+$W_k=2J_k+\log\tanh b_k$.
+\end{itemize}
+Write $C_r$ for the equal-time spin correlation at
+distance $r$, in the limit of increasing free spatial
+intervals. All comparisons also cover finite spatial
+extensions. We consider $\beta\ge3$ and put $H=\log\beta$.
+The pair law may vary with $\beta$ subject to uniform
+bounds and
+\[
+         H\E W_k\longrightarrow \alpha\in\R,\qquad
+         \Var W_k\longrightarrow\sigma^2>0 .
+\]
+No density or nonlattice hypothesis is used. For each
+fixed law and $\beta$ define
+\[
+   \ell_{\rm typ}=\lim_{r\to\infty}\frac{-\log C_r}{r},
+       \qquad
+   \ell(p)=\lim_{r\to\infty}\frac{-\log\E C_r^p}{r}
+                   \quad(p\in\R).
+\]
+
+Define $\lambda(q)$ as the lowest eigenvalue on $[0,1]$ of
+\[
+  -\mathcal L f=-\tfrac12\sigma^2 f''+\alpha f',
+         \qquad f'(0)=0,\qquad f'(1)+q f(1)=0 ,
+\]
+where $q=\infty$ means $f(1)=0$.
+\begin{theorem}\label{thermal}
+Both limits defining the inverse lengths exist, the first
+almost surely and deterministic. In the indicated window,
+\begin{align*}
+       H\ell_{\rm typ}
+           &\longrightarrow \frac{\alpha}
+                              {e^{2\alpha/\sigma^2}-1},\\
+       H^2\ell(p_H)&\longrightarrow\lambda(q)
+                           &&\text{if }Hp_H\to q\in\R,\\
+       H^2\ell(p_H)&\longrightarrow\lambda(\infty)
+                           &&\text{if }Hp_H\to+\infty,\quad p_H=O(1).
+\end{align*}
+The first right side is $\sigma^2/2$ at $\alpha=0$.
+In that case for $0\le q<\infty$, $\lambda(q)=\sigma^2 k^2/2$
+where $0\le k<\pi/2$ solves $k\tan k=q$.
+In particular $\lambda(\infty)=\pi^2\sigma^2/8$ there.
+\end{theorem}
+
+\begin{theorem}\label{ldp}
+In any joint limit with $H\to\infty$ and $r/H^2\to\infty$,
+\[
+                    \frac{H}{r}\log(1/C_r)
+\]
+obeys the large-deviation principle with speed $r/H^2$
+and good rate function
+$I(z)=\sup_{q\in\R}\{\lambda(q)-qz\}$.
+In particular $I(0)=\lambda(\infty)$.
+\end{theorem}
+
+The proofs use exact finite spin identities developed
+also in the companion \texttt{bulk.tex}. We include the
+finite-temperature derivation and the comparisons needed
+here. In the quantum model the time coordinate is imaginary.
+The product formula with mesh $\delta$ on a circle of
+length $\beta$ gives classical temporal coupling
+$\frac12\log\coth(\delta h_k/2)$ and spatial coupling
+$\delta j_k/2$ by the matrix entries on one site.
+Griffiths inequalities therefore apply to spin products in
+both models, including monotonicity under spatial extension
+and under constraining columns to be constant by taking
+their temporal couplings to infinity. The latter amounts
+to setting $h=0$ on those sites in the quantum chain.
+
+\section{A thermal spin product between two endpoint conditions}
+
+Work on $n=r+1$ sites numbered $1,\ldots,n$. Use an upper
+bidiagonal $D$ with diagonal $d_k$ and superdiagonal $-u_k$.
+In the chain $d_k=h_k$, $u_k=j_k$. In the cylinder let
+$b_0=b_n=0$, $\tanh a_k=e^{-2J_k}$ and set
+\[
+ d_k=\sinh a_k\cosh b_{k-1},\qquad
+ u_k=\cosh a_k\sinh b_k .
+\]
+The ratios in both cases satisfy, uniformly on intervals,
+\begin{equation}\label{ratios}
+   \sum_{k=l}^{m}\log(u_k/d_k)=\sum_{k=l}^m W_k+O(1).
+\end{equation}
+In the classical case the change telescopes
+$\log\cosh b_k-\log\cosh b_{k-1}$.
+
+To require both endpoint spins constant, set the first
+and last $h$ or $a$ equal to zero. The matrix $D$ then
+has zero first column and last row. Delete these to get
+a lower bidiagonal $r$-by-$r$ matrix $M$ with diagonal
+$-\widetilde u_k$ and subdiagonal $d_k$ in row $k$.
+Here $\widetilde u_k=u_k$ except for $k=1$ on the
+cylinder, where $\widetilde u_1=\sinh b_1$. For a matrix
+$B$ write $s_l(B)$ for its singular values. Use
+\[
+  \varphi(s)=s\quad\text{or}\quad 2\operatorname{arsinh}s
+    \quad\text{respectively},\qquad
+  P_\beta(M)=\prod_{l=1}^r
+                  \tanh(\beta\varphi(s_l(M))/2).
+\]
+
+\begin{lemma}\label{pin}
+The correlation between two constant endpoint spins
+with their signs free is exactly $P_\beta(M)$. There is
+a uniform constant $K$ such that
+\[
+             e^{-K(1+H)} P_\beta(M)\le C_r\le P_\beta(M).
+\]
+The lower bound holds even on the free interval with
+these endpoints and the upper bound also for correlations
+at different imaginary times.
+\end{lemma}
+\begin{proof}
+For clarity we give the spin reduction. With
+$\gamma_{2k-1}=X_1\cdots X_{k-1}Z_k$,
+$\gamma_{2k}=\gamma_{2k-1}X_k$, the real generators
+anticommute at distinct indices, with squares $+I,-I$
+respectively and sign-adjusted transpose accordingly.
+In odd-then-even order write $\gamma(v)$ for a linear
+combination. Since consecutive products are $X_k$ and
+$Z_k Z_{k+1}$, conjugation by $e^{-\mathcal H}$ acts on
+coefficients by the exponential of
+$\left(\begin{smallmatrix}0&-D^T\\-D&0\end{smallmatrix}\right)$
+in the chain.
+
+In the classical case one step, up to normalization, is
+\[
+    \mathcal T=e^{\sum b_k Z_k Z_{k+1}/2}
+               e^{\sum a_k X_k}
+               e^{\sum b_k Z_k Z_{k+1}/2}.
+\]
+By the same two-coordinate commutators conjugation acts
+by $Q=L^T L$, where $L$ first applies the symmetric
+hyperbolic rotation with entries $\cosh b_k,\sinh b_k$
+to even $k$, odd $k+1$, then the one with parameter
+$-a_k$ to odd and even $k$. Its bottom block row is
+$[-D,G]$, with $G$ lower bidiagonal of diagonal
+$\cosh a_k\cosh b_k$ and subdiagonal
+$-\sinh a_k\sinh b_{k-1}$ in row $k$. Preservation of
+$\operatorname{diag}(I,-I)$ gives $GG^T=I+DD^T$ and
+\[
+         Q=\begin{pmatrix}
+         I+2D^TD&-2D^T G\\ -2G^T D&2G^TG-I
+         \end{pmatrix}.
+\]
+Write $A=DD^T$ and let $O=I$ for the chain and
+$O=G^T(I+A)^{-1/2}$ for the cylinder. This is orthogonal.
+
+For any singular pair $Dx_l=s_l y_l$, $D^T y_l=s_l x_l$,
+the span of $(x_l,0),(0,Oy_l)$ carries the hyperbolic
+rotation of parameter $-\varphi(s_l)$ in both models.
+Consequently $c_l=\gamma((x_l,-Oy_l))/2$ and its transpose
+are annihilation and creation operators for energy
+$\varphi(s_l)$. They satisfy the canonical anticommutation
+relations. In the normalized trace with inverse temperature
+$\beta$ or with $\mathcal T^\beta$, the pairing recursion
+follows by commuting each such operator through the
+remaining odd number of factors and cycling it through
+the weight. The final cyclic term is the negative of
+the original times $e^{-\beta\varphi(s_l)}$ for an
+annihilator, and times $e^{\beta\varphi(s_l)}$ for a
+creator, by conjugation. This gives the two contractions
+$\av{c_l c_l^T}=1/(1+e^{-\beta\varphi(s_l)})$ and
+$\av{c_l^T c_l}=1-\av{c_l c_l^T}$, and zero between
+distinct modes. Thus distinct generators of one parity
+have zero contraction. The even-odd contractions form
+the negative matrix
+\[
+      U_\beta=O\sum_l y_l x_l^T
+                       \tanh(\beta\varphi(s_l)/2).
+\]
+This derivation includes zero singular values with any
+orthonormal singular bases. Since $Z_1Z_n$ is the
+product of generators $2,\ldots,2n-1$, its expectation
+is the absolute determinant of the minor with rows
+$1,\ldots,n-1$ and columns $2,\ldots,n$ by the pairing
+recursion and nonnegativity.
+
+With both endpoints constant the last row is zero
+and $O$ preserves its orthogonal complement, since in
+the classical case $a_n=0$ also splits off the last
+entry of $G$. The minor therefore gives $P_\beta(M)$.
+Exterior free extensions do not change this value
+after fixing both columns constant. Indeed the partition
+function on each exterior given one endpoint sign is
+independent of that sign by global flip. The upper bound
+follows by ferromagnetic monotonicity, also at unequal
+times.
+
+For the lower bound take the free interval with its
+original positive couplings. By cofactors its end-to-end
+correlation is
+\[
+  \prod_l\tanh(\beta\varphi(s_l(D))/2)
+                      \big|(U_\beta^{-1})_{1n}\big|.
+\]
+Now $U_\beta^{-1}=D^T f_\beta(A)G$ with $G=I$ for the
+chain and
+\[
+ f_\beta(x)=
+ \begin{cases}
+    x^{-1/2}\coth(\beta\sqrt x/2),&\text{chain},\\
+    [x(1+x)]^{-1/2}\coth(\beta\operatorname{arsinh}\sqrt x),
+        &\text{cylinder}.
+ \end{cases}
+\]
+Both functions are positive sums of reciprocal shifts.
+Explicitly they are, respectively,
+\[
+ \frac2\beta\sum_{k\in\mathbb Z}
+               \frac1{x+(2\pi k/\beta)^2},\qquad
+ \frac1\beta\sum_{k=0}^{\beta-1}
+               \frac1{x+\sin^2(\pi k/\beta)}.
+\]
+The first follows by logarithmic differentiation of the
+sine product at imaginary argument, and the second by
+summing the Fourier series of
+$(\cosh(2u)-\cos t)^{-1}$ on the $\beta$-th roots of
+unity with $u=\operatorname{arsinh}\sqrt x$.
+The opposite corners of $(A+cI)^{-1}$ are positive for
+$c\ge0$ by the tridiagonal cofactor formula. The first
+row of $D^T$ and the last column of $G$ each have only
+their diagonal entry. Thus the zero shift gives
+\[
+     (U_\beta^{-1})_{1n}\ge
+       c\beta^{-1}(D^{-1})_{1n}
+      =c\beta^{-1}\frac{\prod_{k<n}u_k}{\prod_{k\le n}d_k}.
+\]
+Set $g_\beta(s)=\tanh(\beta\varphi(s)/2)/s$, extended
+continuously at zero. It decreases, with values between
+$c$ and $C\beta$ on the bounded singular range.
+Padding $M$ with the zero column and row gives a matrix
+differing from $D$ by bounded rank. Thus sums of
+$\log g_\beta$ over the two singular lists differ by
+$O(1+H)$ by singular value interlacing, including the
+cost of the zero. The products of singular values are
+the absolute triangular determinants $\prod d_k$ and
+$\prod\widetilde u_k$. Since the endpoint modification
+changes the latter by at most a constant factor, the
+claimed lower bound follows.
+\end{proof}
+
+\section{Exact interval optimization and its cost}
+
+First, $\log P_\beta(M)$ is additive up to $O(1+H)$
+under splitting a bond list into two consecutive lists.
+Indeed the original $M$ and the direct sum for the two
+lists differ in bounded rank, all changes being at the
+split and its neighboring endpoints. The determinant
+ratio is bounded above and away from zero by triangularity,
+and the argument for $\log g_\beta$ applies again. In
+the cylinder problem the shortened lists use the original
+$J_k,b_k$ on their bonds and reset their boundary convention.
+In particular $M$ on a list uses only the random pairs on
+that list. Its log product is bounded in magnitude by
+$O((1+H)r)$ for fixed $H$ by the same determinant
+calculation.
+
+These facts and independence give the asserted length
+limits at fixed $\beta$. For the mean log product and
+the log moment of the product at any fixed real power
+one has additivity with a bounded error at each split.
+Dividing into fixed-length blocks and a remainder gives
+convergence of the normalized sequence by letting the
+block length tend to infinity. The almost-sure logarithm
+has the same limit as its mean by applying the strong
+law at each fixed block length before increasing that
+length. Lemma~\ref{pin} transfers these limits to $C_r$.
+
+Put $X_k^{\rm w}=-W_k$, $S_j=\sum_{k=1}^j X_k^{\rm w}$
+and $S_0=0$. For $b>0$ denote the upward truncated
+variation by
+\[
+ U_b(r)=\max_{0\le l_1<t_1\le\cdots\le l_m<t_m\le r}
+              \sum_{j=1}^m(S_{t_j}-S_{l_j}-b),
+\]
+including the empty sum and using integer times.
+\begin{lemma}\label{optimization}
+For every fixed $0<\eta<1$ there exist $c_\eta>0$
+and $H_\eta$ such that for $H\ge H_\eta$,
+\[
+ U_{(1+\eta)H}(r)-K(1+H)\ \le\ -\log C_r
+ \ \le\ U_{(1-\eta)H}(r)+K(1+H)+r e^{-c_\eta H}.
+\]
+\end{lemma}
+\begin{proof}
+The inverse lower triangular entries of $M$ are
+\[
+    (M^{-1})_{ba}=-\mathbf1_{a\le b}
+                    \frac{\prod_{a<k\le b}d_k}
+                         {\prod_{a\le k\le b}\widetilde u_k}.
+\]
+Their nonzero log magnitudes are $S_b-S_{a-1}+O(1)$
+by \eqref{ratios}. Moreover the expression after the
+indicator factors into a row and a column function.
+The determinant of the indicator matrix for increasing
+row and column lists is one precisely if
+\[
+            a_1\le b_1<a_2\le b_2<\cdots<a_m\le b_m ,
+\]
+and zero otherwise. This follows by subtracting each
+preceding row, starting at the bottom. Thus the largest
+absolute minor of order $m$ has logarithm within $K m$
+of the largest sum $V_m$ of $m$ disjoint increments
+in the definition above before the charge $b$.
+The operator norm of the exterior power of $M^{-1}$
+is the product of its $m$ largest singular values.
+It is at least the largest absolute minor and at most
+$\binom rm$ times that minor by the Frobenius norm.
+Ordering $s_l(M)$ increasingly and setting
+$L_m=-\sum_{l\le m}\log s_l(M)$ we get
+\[
+         V_m-Km\le L_m\le V_m+Km+\log\binom rm.
+\]
+In particular
+\[
+        \sum_l(-\log s_l(M)-b)_+=\max_m(L_m-mb).
+\]
+The errors linear in $m$ are absorbed by a change of
+charge. For the combinatorial term use
+$\log\binom rm-\delta H m\le r\log(1+e^{-\delta H})$
+for every $\delta>0$.
+
+It remains to compare the soft factors in $P_\beta$
+with the displayed positive parts. Uniformly on the
+bounded singular range $\varphi(s)\asymp s$. Thus
+\[
+ \begin{split}
+ (-\log s-H-K)_+&\le-\log\tanh(\beta\varphi(s)/2)\\
+ &\le(-\log s-(1-\eta/3)H)_+
+                              +C e^{-c e^{\eta H/6}} .
+ \end{split}
+\]
+For the upper estimate, when $\beta s\le e^{\eta H/6}$
+the soft loss is at most $(-\log(\beta s))_++K$.
+Otherwise use the exponential tail of $\log\coth$.
+Combining the estimates, taking $\delta=\eta/3$ and
+increasing $H_\eta$ proves the result by Lemma~\ref{pin}.
+\end{proof}
+
+\subsection{Reflection and blocks}
+
+The same functional is exactly an accumulated regulator.
+Start $Y_0=0$, and for $j\ge1$ define
+\[
+  V_j'=Y_{j-1}+X_j^{\rm w},\qquad
+  Y_j=\min(b,\max(0,V_j')),\quad
+  \Delta U_j=(V_j'-b)_+,\qquad \Delta L_j=(-V_j')_+ .
+\]
+Then $U_b(r)=\sum_{j\le r}\Delta U_j$.
+To see this, let $A_j$ be the optimal value after $j$
+increments, and $B_j$ the best with a final interval
+left open up to $j$, charged only when closed, with a
+new open interval of length zero permitted. Then
+\[
+  A_j=\max(A_{j-1},B_{j-1}+X_j^{\rm w}-b),\qquad
+  B_j=\max(A_j,B_{j-1}+X_j^{\rm w}).
+\]
+With zero initial values their difference $B_j-A_j$
+is exactly $Y_j$, and $A_j-A_{j-1}=\Delta U_j$.
+For a split after $r_1$ increments with the remaining
+$r_2$ read as a fresh block, one has
+\begin{equation}\label{blocks}
+  U_b(r_1)+U_b^{\rm fresh}(r_2)
+ \le U_b(r_1+r_2)
+ \le U_b(r_1)+U_b^{\rm fresh}(r_2)+b .
+\end{equation}
+Concatenation proves the first inequality, and splitting
+one crossing interval at the cut proves the second.
+
+\section{Passage to reflected Brownian motion}
+
+Fix $h>0$ and put $b=hH$. For $m=\lfloor T H^2\rfloor$,
+the rescaled walk $S_{\lfloor H^2t\rfloor}/H$ with linear
+interpolation converges on $[0,T]$ to
+$B(t)=\sigma W(t)-\alpha t$, $W$ standard Brownian
+motion. This is the invariance principle for a uniformly
+bounded triangular array of i.i.d.\ increments with the
+specified limits. The path may be held constant after
+its last grid time without changing the limit.
+Let $Y=B+L-U$ be the reflection into $[0,h]$ starting
+at zero. Here $L,U$ are continuous nondecreasing processes
+starting at zero, increasing only at $Y=0,h$ respectively.
+Then
+\begin{equation}\label{conv}
+             U_{hH}(m)/H\ \Longrightarrow\ U(T)
+\end{equation}
+with convergence of means and all fixed exponential
+moments.
+
+We give details of path continuity and integrability.
+For continuous input one constructs the reflection by
+lower one-sided reflection until the upper boundary is
+reached, then upper one-sided reflection until the lower
+boundary, and so on. On each piece the active regulator
+is a running maximum of the excess beyond its boundary,
+with the other regulator fixed. A full traversal needs
+an input oscillation at least $h$, so only finitely many
+occur on a compact time interval by uniform continuity.
+The upward truncated variation equals $U(T)$. On any
+interval the input increment minus $h$ is at most the
+upper regulator increment since $Y$ stays in $[0,h]$
+and $L$ is nondecreasing. Conversely for each period
+of upper regulation use the interval from the last
+lower contact preceding the first upper hit to the
+last upper contact before the next lower hit or the
+observation time, using the final upper contact up to
+that time if the period is unfinished. The lower regulator
+is constant on this interval, $Y$ moves from zero to
+$h$ there, and these disjoint intervals collect every
+increase of $U$. The functional is continuous in the
+uniform topology at every continuous path. Indeed for
+a sufficiently small perturbation any interval contributing
+positively requires oscillation at least $h/2$ of the
+original input, so the number of contributing intervals
+is bounded by a common finite number. Their sums change
+by at most twice this number times the uniform error.
+For linear interpolation reflection on each monotone
+segment gives the discrete updates exactly. This proves
+\eqref{conv}.
+
+For uniform exponential integrability, squaring the
+discrete recursion gives
+\[
+       2hH U_{hH}(m)\le
+            2\sum_{j=1}^m Y_{j-1} X_j^{\rm w}
+                    +\sum_{j=1}^m (X_j^{\rm w})^2 .
+\]
+The two squared overshoots and the final square were
+dropped. Dividing by $H^2$, the second sum and the
+drift contribution are uniformly bounded for fixed
+$h,T$. The centered first sum divided by $H^2$ is a
+martingale sum with increments bounded by $C_h/H$,
+so its exponential moments of every fixed order are
+bounded uniformly by the conditional Hoeffding bound.
+This proves the asserted integrability.
+
+\subsection{The Robin boundary and the saturated moment}
+
+Let $\lambda_h(q)$ denote the eigenvalue in Section 1
+with right endpoint $h$ in place of one. Put
+$\rho(x)=e^{-2\alpha x/\sigma^2}$. The Rayleigh formula is
+\[
+ \lambda_h(q)=\frac{\sigma^2}2
+     \inf_{f\ne0}\frac{\displaystyle\int_0^h(f')^2\rho\,\dd x+
+                         q f(h)^2\rho(h)}
+                       {\displaystyle\int_0^h f^2\rho\,\dd x},
+\]
+over $H^1[0,h]$, with $f(h)=0$ and no boundary term
+at $q=\infty$. We recall the required elementary facts.
+The one-dimensional trace bound
+$|f(h)|^2\le\delta\int(f')^2+C_\delta\int f^2$
+gives compactness of normalized minimizing sequences
+in the continuous topology even for negative $q$.
+The minimizer can be taken nonnegative. Its Euler
+equation and uniqueness of the second-order initial
+value problem give strict positivity including both
+endpoints for finite $q$, and simplicity since $f'(0)=0$.
+These arguments give continuity in $h>0$ by rescaling
+to a fixed interval. As $q\to+\infty$ normalized
+minimizers are uniformly bounded in $H^1$ with
+$f(h)\to0$, so the eigenvalues increase to the
+Dirichlet value. The finite-$q$ eigenvalue is
+differentiable in $q$, by using the minimizers at
+two nearby parameters as trial functions at each
+other and the uniform convergence of normalized
+positive minimizers. In particular no differentiability
+assumption on a disorder generating function is needed.
+
+For finite $q$ use a positive eigenfunction $f$.
+It\^o's formula for
+$e^{\lambda_h(q)t-qU(t)} f(Y(t))$ has zero drift.
+The two reflection terms vanish by the boundary
+conditions, since the upper coefficient is
+$-f'(h)-q f(h)$. The martingale has constant expectation
+by boundedness of $f,f'$ and the exponential moment
+bounds above on any compact time interval. The maximum
+and positive minimum of $f$ therefore give
+\begin{equation}\label{robin}
+      -\lim_{T\to\infty}T^{-1}
+                  \log\E e^{-qU(T)}=\lambda_h(q).
+\end{equation}
+For the mean rate solve
+$\mathcal L g=c_h$ with $g'(0)=0$ and $g'(h)=1$.
+Integrating $(\rho g')'=2 c_h \rho/\sigma^2$ gives
+\[
+       c_h=\frac{\sigma^2 \rho(h)}{2\int_0^h\rho(x)\dd x}
+           =\frac{\alpha}{e^{2\alpha h/\sigma^2}-1},
+\]
+with the continuous value at zero drift. The same formula
+of It\^o now yields $\E U(T)=c_h T+O(1)$ from boundedness
+of $g$.
+
+For the limit of large positive moment parameters we
+need the probability of zero upper regulation. Fix
+$0<\epsilon<h$. Starting at $\epsilon$, use only lower
+reflection and require the path to stay strictly below
+$h$ through time $T$ and end below $\epsilon$. For all
+sufficiently large $T$ this probability is at least
+\begin{equation}\label{zerohit}
+               c_\epsilon e^{-\lambda_h(\infty)T}.
+\end{equation}
+Indeed the killed diffusion has generator $\mathcal L$
+with Neumann condition at zero and Dirichlet condition
+at $h$. One can test the endpoint condition by a
+nonnegative smooth function bounded by one, of compact
+support inside $(0,\epsilon)$ and positive integral.
+Its heat evolution has strictly positive leading
+coefficient in the first eigenfunction and a strictly
+larger decay rate on the orthogonal complement, by the
+regular Sturm--Liouville expansion in $L^2(\rho\,\dd x)$.
+For point evaluation the remainder has the same bound
+after reserving one unit of heat time. Indeed on the
+orthogonal complement its $H^1$ norm after that unit
+is bounded by a constant times the original $L^2$ norm
+by the spectral formula for the Dirichlet form, and
+$H^1$ embeds into the continuous functions. The heat
+evolution equals the killed expectation by It\^o's
+formula until the first upper hit. This proves
+\eqref{zerohit}.
+
+\section{Limits of the spatial rates}
+
+First replace $-\log C_r$ by $U_{hH}(r)$ for fixed $h$.
+For its mean use \eqref{blocks} with block length
+$m=\lfloor T H^2\rfloor$. The limiting mean per step
+multiplied by $H$ differs from
+$(H/m)\E U_{hH}(m)$ by at most $hH^2/m$.
+By \eqref{conv}, sending $H$ to infinity and then
+$T$ to infinity gives $c_h$.
+
+For finite $q=\lim H p_H$ set
+\[
+             F_r=-\log\E \exp[-p_H U_{hH}(r)].
+\]
+Independence and \eqref{blocks} show that
+$|F_{r+s}-F_r-F_s|\le |p_H|hH$. The thermodynamic
+limit of $H^2 F_r/r$ at fixed $H$ thus differs from
+$H^2 F_m/m$ by at most $|p_H|hH^3/m$. The same
+comparison holds up to $o(1)$ for any joint limit
+$r/H^2\to\infty$ at fixed $T$, since after division
+into $m$-blocks the remainder has $|F|$ bounded by
+a constant depending on $T,h$ and the bounded sequence
+$H p_H$. This follows by the uniform exponential moment
+bound, or by monotonicity in the length. By \eqref{conv}
+the block expression tends to
+$-T^{-1}\log\E e^{-q U(T)}$. The split error is
+$O(1/T)$ in the limit. Letting $T\to\infty$ proves
+convergence to $\lambda_h(q)$ by \eqref{robin}.
+
+If $H p_H\to+\infty$, monotonicity in the moment order
+gives a lower bound $\lambda_h(q)$ for every finite
+$q>0$, hence $\lambda_h(\infty)$. For the reverse
+bound use the open path event in \eqref{zerohit}.
+Convergence of the one-sided reflected walks follows
+immediately from the running minimum formula. Thus for
+large $H$ the discrete event from $\epsilon H$ has
+probability at least
+$(c_\epsilon/2)e^{-\lambda_h(\infty)T}$ on an $m$-block.
+Every starting height below $\epsilon H$ gives zero
+upper regulation and terminal height below $\epsilon H$
+on the same increments, by monotonicity of the one-sided
+recursion. Concatenate these independent block tests,
+including one extra full test for any final remainder.
+The resulting total $U$ vanishes. Taking the infinite
+length limit and then the two scale limits bounds the
+rate above by $\lambda_h(\infty)$. This step needs no
+moment-order bound for the reflected walk.
+
+Apply Lemma~\ref{optimization} with $h=1\pm\eta$.
+For fixed $\eta$ its linear error times $H$ for the
+mean or $H^2 |p_H|$ for the log moments vanishes. The
+endpoint error disappears in the thermodynamic limit,
+and for $H p_H$ bounded in the joint limit as well.
+For negative powers use the reversed inequalities
+for the exponential weights. Continuity in $h$ and
+$\eta\downarrow0$ now give Theorem~\ref{thermal}.
+At zero drift the elementary cosine solution with
+Neumann condition at zero gives the stated equation
+for $k$.
+
+In the joint limit the scaled cumulant generating
+function of $(H/r)\log(1/C_r)$ at parameter $s$ is
+\[
+       \lim_{H\to\infty}\frac{H^2}{r}\log\E C_r^{-s/H}
+                        =-\lambda(-s).
+\]
+It is finite and differentiable for every real $s$.
+The G\"artner--Ellis theorem on the full real line
+therefore yields the good rate function in
+Theorem~\ref{ldp}. Finally the supremum at zero equals
+the increasing limit $\lambda(\infty)$ proved above.
+\qed
+\end{document}

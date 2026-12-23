@@ -1,0 +1,729 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\csch}{\operatorname{csch}}
+\title{The near-critical random Ising crossover\\
+\large A Legendre equation and an exact spontaneous magnetization amplitude ratio}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive the log-time autocorrelation crossover through
+criticality and the leading amplitude of spontaneous
+bulk order in the random transverse-field Ising chain
+and the McCoy--Wu plane. Under a Brownian drift the rate
+of fragmentation of a surviving positive slope acquires
+a factor $(k/\sinh k)^2$. The expected intrinsic mass
+remains affine in the excess, and its two coefficients
+reduce to one Legendre equation. The ordered bulk
+measure is the decreasing limit of the positive
+surviving measures in the drifted potential.
+\end{abstract}
+
+\section{Definitions and results}
+
+Use the full-line models of \texttt{field.tex}.
+The transverse-field Ising chain with Pauli $X,Z$
+has terms $-(h_i X_i+j_i Z_i Z_{i+1})/2$. The
+McCoy--Wu plane has vertical $J_i$ in column $i$
+and horizontal $b_i$ to the next column. In both,
+pairs are independent and identically distributed
+in a compact positive rectangle. Start at a fixed
+critical law,
+\[
+  W_i=\log(j_i/h_i)\quad\text{or}\quad
+          W_i=2J_i+\log\tanh b_i,\qquad
+         \E W_i=0,\quad\Var W_i=\sigma^2>0 .
+\]
+Perturb $h_i$ to $e^{-\delta}h_i$ or $J_i$ to
+$J_i+\delta/2$, giving increments $W_i+\delta$.
+Denote by $C_i^\delta(t)$ the ground-state
+imaginary-time autocorrelation or the classical
+vertical two-spin expectation at displacement $t$,
+using free spatial limits and integer rounding as
+appropriate. Write $m_i^+(\delta)$ for the
+magnetization with plus pins sent to infinity at
+both ends, and let $M_i^\delta(a)$ denote the
+first-range one-pin observable of \texttt{field.tex}.
+For the latter stop the two outward walks from $i$
+at their first integer ranges at least $a$, use a
+free left endpoint and fix the right endpoint to plus.
+
+Put $\phi=(1+\sqrt5)/2$, $\nu=2-\phi$. Use the
+critical constants $c_p>0$ characterized by
+\[
+              \lim_{H\to\infty} H^\nu\E M_0^0(H)^p
+                    =c_p\,\sigma^2(1+\phi)/2 .
+\]
+For $\alpha\in\R$ let $B_\alpha(x)=\sigma B(x)+\alpha x$
+with $B$ a two-sided standard Brownian motion.
+For $h>0$ apply the intrinsic surviving measure
+construction of \texttt{support.tex} to $B_\alpha$,
+with identical normalization, to obtain $\mu_h^\alpha$.
+This is well defined locally by absolute continuity
+on bounded intervals and the almost-sure existence
+of the finite-range witnesses. In fact Brownian
+motion with constant drift still has arbitrarily
+large excursions of either sign on each infinite ray
+by independent blocks. Let $\mu_\infty^\alpha$
+be the decreasing limit as $h\to\infty$.
+
+For $k>0$ let $U$ solve
+\[
+        U''(k)=\csch^2(k)U(k),\qquad U(k)\sim k^\phi
+                                             \quad(k\downarrow0).
+\]
+Use
+\[
+        A_\phi=\frac{2^\phi\Gamma(\phi+1/2)}
+                           {\sqrt\pi\,\Gamma(\phi)} .
+\]
+Define
+\begin{equation}\label{intensity}
+ \mathcal I_\alpha(h)=\frac{\sigma^2}{2}
+        \left(\frac{|\alpha|}{\sigma^2}\right)^\nu
+          \left(\frac{U(k)}{\sinh^2 k}
+               +\frac{\exp(\operatorname{sgn}(\alpha) k)}
+                         {\sinh k} U'(k)\right),
+             \qquad k=\frac{|\alpha| h}{\sigma^2},
+\end{equation}
+using the continuous value
+$\mathcal I_0(h)=\sigma^2(1+\phi)h^{-\nu}/2$.
+The limits at $h=\infty$ are
+\[
+       \mathcal I_\alpha(\infty)=
+         \sigma^2 A_\phi(\alpha_+/\sigma^2)^\nu .
+\]
+
+\begin{theorem}\label{law}
+Let $H\to\infty$ and $H\delta_H\to\alpha$. For
+each $p,h>0$, with $\delta=\delta_H$,
+\begin{align*}
+ H^\nu\E M_0^\delta(hH)^p &\longrightarrow c_p\mathcal I_\alpha(h),\\
+ H^\nu\E C_0^\delta(e^{hH})^p &\longrightarrow c_{2p}\mathcal I_\alpha(h),\\
+ H^\nu\E m_0^+(\delta)^p &\longrightarrow c_p\mathcal I_\alpha(\infty).
+\end{align*}
+The corresponding spatial random measures, assigning
+$H^{-\phi}$ times the indicated powers at locations
+$i/H^2$, converge jointly in distribution to
+$c_p\mu_h^\alpha$, $c_{2p}\mu_h^\alpha$ and
+$c_p\mu_\infty^\alpha$, respectively. The convergence
+includes the rescaled potential of increments
+$W_i+\delta$ and any finite list of observations.
+\end{theorem}
+
+\begin{corollary}\label{ratio}
+The following ratio is the same for every $p>0$ and
+for both systems:
+\[
+ \frac{\displaystyle\lim_{\delta\downarrow0}
+          (\sigma^2/\delta)^\nu \E m_0^+(\delta)^p}
+      {\displaystyle\lim_{t\to\infty}(\log t)^\nu
+                              \E C_0^0(t)^{p/2}}
+                =\frac{2 A_\phi}{1+\phi}.
+\]
+\end{corollary}
+
+\section{The Palm law with drift}
+
+The definitions and the renewal construction in
+\texttt{support.tex} use positive and negative slopes
+between successive $h$-extrema. Their marked relative
+paths are independent in the Palm list begun at an
+$h$-minimum, with alternating laws. The same is true
+at drift $\alpha$, by the independent successful rise
+and preceding failed pieces in the stopped construction.
+We compute the precise change of each slope law.
+
+For a slope of sign $\epsilon=\pm1$ let $h(1+z)$
+be the absolute height and $h^2 L/\sigma^2$ the
+duration. At drift zero, $z$ is standard exponential
+and the conditional transform is
+\begin{equation}\label{lap}
+       F_k(z)=\E_0[e^{-k^2 L/2}\mid z]
+          =\frac{k}{\sinh k}\exp[-z(k\coth k-1)]
+\end{equation}
+by the renewal lemma of \texttt{support.tex}. Put
+$\theta=\alpha h/\sigma^2$ and $k=|\theta|$.
+At drift $\alpha$ the density of the \emph{entire
+relative slope path} with respect to its critical
+law is
+\begin{equation}\label{tilt}
+          \exp[\epsilon\theta(z-1)-k^2 L/2] .
+\end{equation}
+Indeed on a stopping rule ending at the first rise
+by $h$ above a running minimum the Brownian change
+of drift multiplies the law by the exponential of
+$\alpha/\sigma^2$ times total displacement minus
+$\alpha^2/(2\sigma^2)$ times duration. This follows
+at the unbounded stopping time by restriction to
+each finite time horizon and almost-sure finiteness
+under either drift. It factors between the failed
+pre-minimum process and the successful rise. Similarly
+for the sign-reversed stopping rule. A positive
+slope is one successful rise followed by the failed
+part of the next rule, and likewise in reverse signs.
+Its relative path law thus changes proportionally
+to $\exp[\epsilon\theta(1+z)-k^2 L/2]$. Integration
+of \eqref{lap} gives normalizing factor $e^{2\epsilon\theta}$
+because
+\[
+       r_\epsilon=k\coth k-\epsilon\theta
+               = k e^{-\epsilon\theta}/\sinh k .
+\]
+This proves \eqref{tilt}. In particular the excess
+is now exponential of rate $r_\epsilon$ and, given
+the excess, the path is tilted just by duration.
+
+Differentiating \eqref{lap} shows the conditional
+mean of $L$ at drift $\alpha$ is
+\[
+   -\frac{\partial_k\log F_k(z)}k
+     =\frac{\coth k}{k}-\frac1{k^2}
+        +z\left(\frac{\coth k}{k}-\csch^2 k\right).
+\]
+Add the means for one slope of each sign, using
+$1/r_++1/r_-=2\sinh k\cosh k/k$. The intensity of
+positive starts, the reciprocal mean pair length,
+is consequently
+\begin{equation}\label{starts}
+                  n_h^\alpha=\frac{\sigma^2}{2h^2}
+                                         \frac{k^2}{\sinh^2 k}.
+\end{equation}
+All formulas extend continuously at zero.
+
+\section{The fragmentation equation}
+
+In the critical Palm law at height $h$ given excess
+$z$, read the positive surviving descendants at
+scale $h e^{-t}$ as particles. By Theorem 3.1 in
+\texttt{support.tex}, an excess grows by $\dot z=1+z$
+between splits, splits at rate $z$, and is uniformly
+divided between two daughters. A negative middle
+constituent is discarded at a split. The intrinsic
+mass of the original slope is $h^\phi W_z$, where
+$W_z$ is given by the almost-sure limit
+\[
+              W_z=\lim_{t\to\infty}
+                   e^{-\phi t}\sum_j (1+\phi z_j(t)).
+\]
+This limit holds in every finite moment under the
+critical conditional law. It persists under the
+duration tilt for fixed $k,z$ by \eqref{lap} and
+boundedness of the conditional density by $1/F_k(z)$.
+
+\begin{lemma}\label{driftbranch}
+At drift $\alpha$ the growth and uniform division
+rules are unchanged. At time $t$ each particle of
+excess $z$ splits independently at rate
+\[
+           R(k e^{-t}) z,\qquad R(v)=v^2/\sinh^2 v.
+\]
+\end{lemma}
+\begin{proof}
+Conditional on the complete list of finer heights
+the duration weight factors over the finer relative
+paths, including the discarded ones. Conditional on
+their own heights the retained paths therefore remain
+independent, with tilt parameter at the finer scale.
+This statement holds for the history of heights
+without lengths, by exactly the disintegration of
+the Palm list in Section 3 of \texttt{support.tex}.
+For an infinitesimal decrease of scale from $h$,
+the two positive children at a split have excesses
+$u z,(1-u)z$ and the intervening negative one has
+excess zero, in the infinitesimal limit. The relative
+weight of this transition, after integration over
+the three durations, tends to
+\[
+        \frac{F_k(uz)F_k(0)F_k((1-u)z)}{F_k(z)}
+                            =R(k).
+\]
+It is independent of $u$. The probability of two or
+more splits remains second order by the conditional
+density bound at the parent. Equivalently the no-split
+probability down to log time $t$ from one parent is
+\[
+  \exp[t-(1+z)(e^t-1)]
+              \frac{F_{ke^{-t}}((1+z)e^t-1)}{F_k(z)}
+\]
+by the no-split law and the duration tilt.
+Differentiation gives the stated hazard. These
+computations restart at every current height by
+the conditional product law.
+\end{proof}
+
+\subsection{An affine mean and a Legendre function}
+
+The mean of $W_z$ under the conditional duration
+tilt is affine in $z$. Indeed the finite-time
+expectations of the number of particles and total
+excess solve
+\[
+        \dot N= R(k e^{-t}) Z,\qquad \dot Z=N+Z
+\]
+with initial values $1,z$, by Lemma~\ref{driftbranch}.
+This follows first by stopping at bounded total
+weight and then by integrability, or by domination
+of the finite-time moments by the critical moments
+times $1/F_k(z)$. Thus the finite-time normalized
+mean is affine, and so is its pointwise limit.
+Write it as $A(k)+B(k)z$. In particular $A(0)=1$,
+$B(0)=\phi$. The coefficients are continuous at zero
+and differentiable for $k>0$ by
+\[
+      A(k)+B(k)z=
+       \frac{\E_0[W_z e^{-k^2 L/2}\mid z]}{F_k(z)} .
+\]
+It suffices to use this formula at two distinct
+excesses of full conditional regularity, since
+$W_z$ has finite first moment there.
+
+The mass is the sum of the masses of all retained
+descendants at any smaller scale. Using
+Lemma~\ref{driftbranch} for an infinitesimal time
+step gives
+\[
+          k A'=B-\phi A,\qquad
+          k B'=(1-\phi)B+R(k)A .
+\]
+Equivalently apply the finite-time mean system to
+$e^{-\phi t}[A(k e^{-t})N(t)+B(k e^{-t})Z(t)]$,
+which is constant as a function of $t$ when $N,Z$
+are the expectations. Therefore $U(k)=k^\phi A(k)$
+has $U'=k^{\phi-1} B(k)$ and solves the stated
+equation $U''=\csch^2(k)U$.
+
+The change of variable $x=\coth k$ gives
+$(x^2-1)U_{xx}+2xU_x-U=0$, the Legendre equation
+of degree $\phi-1$. Its needed solution has the
+elementary integral representation
+\begin{equation}\label{integral}
+         U(k)=A_\phi\int_0^\infty
+          \left(\frac{\sinh k}{\cosh k+\cosh t}\right)^\phi\dd t .
+\end{equation}
+Indeed for the integrand $g$, differentiation gives
+\[
+     \partial_k^2 g-\csch^2(k)g
+          =-\phi\,\partial_t\left(
+                \frac{g\sinh t}{\cosh k+\cosh t}\right)
+\]
+by $\phi(\phi-1)=1$. Both boundary terms vanish.
+The coefficient at zero is normalized by
+$\int_0^\infty (1+\cosh t)^{-\phi}\dd t=A_\phi^{-1}$
+by the beta integral. Uniqueness at zero follows
+by reduction of order, since a second solution is
+proportional to this solution times its integrated
+inverse square, of order $k^{1-\phi}$ there. At large
+$k$ the integral divided by $k$ tends to one by the
+change $t=k u$, since the integrand tends to
+$\mathbf1_{u<1}$ and has a uniform integrable bound
+for $k\ge1$. Convexity then gives $U'(k)\to A_\phi$.
+
+Multiply the positive-slope intensity \eqref{starts}
+by its mean mass $h^\phi(A(k)+B(k)/r_+)$. The result
+is precisely \eqref{intensity}, proving that
+$\mathcal I_\alpha(h)$ is the intensity of $\mu_h^\alpha$.
+The zero-drift value follows either from the critical
+Palm law or the small-$k$ asymptotics. Taking $h$ to
+infinity uses $U'(k)\to A_\phi$ and $U(k)=O(1+k)$.
+The measures decrease under restriction and have
+finite mass in mean on compacts at each fixed height,
+so the corresponding intensity of $\mu_\infty^\alpha$
+is the stated limit. This derivation does not interchange
+an infinite-height limit with a microscopic scaling
+limit. We prove the needed latter comparison separately.
+
+\section{Uniformity at centered triangular laws}
+
+The next issue is that deterministic drift changes
+the physical couplings even for atomic disorder.
+We use an exponential change of \emph{probability
+law} to center the shifted couplings, with the
+deterministic change kept in the observables.
+
+Write $\Lambda(t)=\log\E e^{tW}$ for the original
+centered increment. With $\delta=\delta_H$, let
+$\theta_H$ solve $\Lambda'(\theta_H)=-\delta$ near
+zero. Thus $\theta_H=-\delta/\sigma^2+O(\delta^2)$.
+On the original pair variables let $\mathbb Q_H$
+be the product law with one-pair likelihood
+$e^{\theta_H W-\Lambda(\theta_H)}$ relative to the
+original $\PP$. Under $\mathbb Q_H$ the physical
+increments $W+\delta$ are centered, with variances
+$\sigma_H^2=\Lambda''(\theta_H)\to\sigma^2$.
+
+\begin{lemma}\label{centered}
+Under $\mathbb Q_H$, the joint positive-measure
+conclusions of Theorem 1.1 in \texttt{field.tex}
+for $M_i^\delta(hH)^p$ hold with the original constants
+$c_p$ and limiting variance $\sigma^2$. Moreover
+\[
+    a^\nu\E_{\mathbb Q_H} M_0^\delta(a)^p\le C_{p,C}
+                    \qquad(2\le a\le C H).
+\]
+For the two-pin fixed-radius estimate of
+\texttt{signed.tex}, Lemma 3.1, the constants are
+uniform for radii up to $C H^2$. One may replace either
+of these fixed-radius ends by the nearer of that end
+and its first range $hH$ stop, for any fixed $h>0$.
+\end{lemma}
+\begin{proof}
+We give the uniformity details for the argument of
+\texttt{field.tex}. At a working height $a\le C H$,
+all uses of the strong approximation in its Sections
+3--5 can be confined to $N\le C_K a^2\log a$ steps
+on each ray, at cost $O(a^{-K})$ for any fixed $K$.
+Indeed an independent block of length of order $a^2$
+has probability bounded below of absolute displacement
+at least a fixed multiple of $a$ under the centered
+laws. This follows uniformly from boundedness and
+the variance lower bound by the central limit theorem,
+or the fourth-moment bound and Cauchy--Schwarz with
+sufficiently large block constant. The same holds
+for Brownian paths. The larger safety length $a^4$
+used in the fixed-law proof is only needed there
+as a polynomial bound for deterministic trace costs.
+For the two-pin upper exponent invoked in the marked
+second moment argument, the radii needed are at most
+$b^2(\log b)^2$ with $b=a^{24/25}$, hence at most
+$a^2$ for large $a$.
+
+Here is a direct transfer of the required strong
+approximation estimates using only the original
+fixed-law coupling. Under $\PP$ couple the unshifted
+partial sums $S_j$ and variance-$\sigma^2$ Brownian
+path $B_j$ on this time window, with sup error at
+most $C'_K\log a$ except with probability $O(a^{-K'})$.
+One may also require $|B_N|\le C'_K a\log a$ with
+the same exception by the Gaussian tail. Compare
+the two likelihoods on this coupling,
+\[
+       L_W=e^{\theta_H S_N-N\Lambda(\theta_H)},\qquad
+       L_B=e^{-\delta B_N/\sigma^2-N\delta^2/(2\sigma^2)} .
+\]
+Their second moments are at most $a^{C''_K}$ because
+$|\delta|\le C'/a$. Thus by first fixing the time
+window constant and then choosing $K'$ sufficiently
+large, the bad coupling costs $O(a^{-K})$ under
+either likelihood. On the good event
+\[
+         |\log L_W-\log L_B|
+            \le C_K\big(|\delta|\log a+
+                    \delta^2 a\log a+N|\delta|^3\big)
+            \le C_K(\log a)/a .
+\]
+Under $L_B$ the path $B_j+\delta j$ is centered
+Brownian. Consequently probabilities of walk tests
+that on the good coupling imply a centered Brownian
+event are bounded above by that event's probability
+times $\exp(C_K(\log a)/a)$ plus $O(a^{-K})$.
+The reverse bound applies to sufficient events.
+Use the product of the likelihoods on independent
+rays. No discrepancy of order $1/a$ has to be
+added to a rare probability in this argument.
+
+In particular the small-surplus estimate (the
+gray-band bound) of \texttt{field.tex}, Section 3,
+is uniform with bound $C(\log a)^2/b$ for intermediate
+heights $b\ge a^{1/2}$. Also the bulk one-pin upper
+bound in Section 5 of \texttt{bulk.tex} is uniform on
+the required lengths $n\le C a^2$. Indeed use the
+likelihood comparison at working height $\sqrt n$
+on the two finite rays. The deterministic tolerance
+is $O(\log n)$ there and the Brownian persistence
+probability is $n^{-\nu/2+o(1)}$. The two-pin version
+uses the same subadditivity. These are the only
+rare-event upper inputs needed for the marked second
+moment and locality estimates.
+
+For clarity we track the rest of the approximation.
+The spin bounds of Section 2 in \texttt{field.tex}
+are uniform on the common compact coupling ranges.
+The discrete Palm intensity has relative error
+$O(b^{-1})$ from $\sigma_H^2/(2b^2)$ by the same
+bounded-overshoot calculation. In either sign there
+is uniformly positive probability of a first step
+bounded away from zero, so the geometric failure-count
+coupling errors, the exponential duration tails
+and the comparison of alternating sums in Section 4
+there are uniform. In particular the normalized
+marked second moment is $b^{o(1)}$ uniformly and
+the error probability of coarsening is $O(a^{-1/16})$.
+The Brownian height branching operator and its
+spectral gap have no dependence on variance rate.
+Thus the calibration argument of Section 5 there
+gives, for some fixed $c>0$, uniformly in the present
+laws and all large $a\le CH$,
+\begin{equation}\label{uniform}
+ \sup_{a\le r\le 2a}
+ \left|r^\nu \E_{\mathbb Q_H} M_0^\delta(r)^p
+       -\frac{\sigma_H^2(1+\phi)}2\,c_H(b)\right|
+                                              \le C a^{-c}.
+\end{equation}
+Here $c_H(b)$ is the projection of the new marked
+conditional mean by the same functional $\pi$,
+with $b=a^{24/25}$. This estimate uses the
+calibration identity before its fixed-law limit
+argument. In particular it compares any two
+heights in $[a,2a]$ with a power error.
+
+To fix the normalization, choose a large deterministic
+$A$ avoiding the countable set of atoms of the finite
+walk ranges at all integer times under the original
+law. Then
+$\E_{\mathbb Q_H}M_0^\delta(A)^p\to\E M_0^0(A)^p$.
+Indeed truncate the two stopping rules at a large
+fixed length with uniformly negligible tails.
+The finite likelihood tends uniformly to one,
+the chosen stopping indices stabilize almost surely
+at this continuity height, and finite pin magnetizations
+are continuous in their positive couplings.
+Sum \eqref{uniform} over doublings from $A$ up to any
+tested height, including an intermediate last step.
+The total error is at most $C'A^{-c}$. Taking first
+$H$ and then $A$ to infinity gives the original
+critical constants at all heights comparable to $H$,
+as well as the asserted uniform bound for the
+normalized means. In particular $c_H(H^{24/25})\to c_p$.
+
+The spatial matching argument of Section 6 in
+\texttt{field.tex} now applies with the same uniform
+errors. In that coupling the Brownian variance rate
+is $\sigma_H^2$. One may realize these limiting
+comparison paths by the horizontal coordinate change
+$x\mapsto(\sigma_H/\sigma)^2 x$ in a single
+variance-$\sigma^2$ path. Heights are unchanged
+and the intrinsic measure is transported under the
+inverse coordinate change by its definition. This
+gives joint convergence to the stated centered law.
+
+Finally the dyadic argument of Lemma 3.1 in
+\texttt{signed.tex} uses only the first-range
+moment bound, its two-pin version from the uniform
+small-surplus estimate, and independent blocks.
+For the clipped version start the dyadic heights
+at $a_0=c'\sqrt r$ for fixed $c'$ small enough that
+$a_0\le hH$. The successful pair of pins in that
+argument is then at least as near as either of the
+clipped ends. This proves the stated bounds.
+\end{proof}
+
+\section{Returning to the shifted physical model}
+
+For a compact rescaled test window and finite heights
+$h$, first work on a larger spatial window
+$[-R H^2,R H^2]$ rounded to sites. The reverse
+likelihood on its $N$ bonds is
+\[
+    \frac{\dd\PP}{\dd\mathbb Q_H}
+       =\exp\left[-\theta_H\sum (W_i+\delta)
+                         +N(\Lambda(\theta_H)+\theta_H\delta)\right].
+\]
+Under the centered limit in Lemma~\ref{centered} this
+converges jointly with the measures to
+\[
+     \exp\left[\frac{\alpha}{\sigma^2}
+            (B_0(R)-B_0(-R))-\frac{2R\alpha^2}{2\sigma^2}\right],
+       \qquad B_0=\sigma B.
+\]
+All fixed likelihood moments are bounded for fixed $R$
+by Taylor expansion. The limiting density puts
+constant drift $\alpha$ on this window. The observables
+$M_i^\delta(hH)$ use only the window when their
+first ranges occur there. The probability of any
+failure in a fixed inner compact set tends uniformly
+to zero as $R\to\infty$ under either relevant microscopic
+law. Indeed it suffices for each buffer beyond the
+inner region to attain range larger than all the
+tested heights, which follows by independent blocks
+of order $H^2$ also in the shifted law. Absolute
+displacement larger than a fixed multiple of $H$
+has probability bounded below by the central limit
+theorem with bounded drift after scaling. The
+analogous Brownian limits have the same property.
+On this event the restriction of the limiting
+measure is determined by the window: all its
+range tests through $h$ are determined there,
+and the calibrated length approximation of
+Theorem 1.2 of \texttt{support.tex} recovers the
+measure from those tests. Equivalently apply the
+likelihood comparison to bounded observables with
+a continuous cutoff on the two buffer ranges, equal
+to one when the buffers exceed twice the largest
+threshold and zero unless they strictly exceed it.
+Remove this cutoff by sending $R$ to infinity.
+This proves joint convergence in distribution of
+the first-range measures under $\PP$.
+
+Here and below their total masses on fixed compact
+sets are uniformly integrable under $\PP$. The
+same holds for the measures of $m_i^+(\delta)^p$.
+To check it, dominate either observable by the
+magnetization with two plus pins at distances
+$\lfloor H^2\rfloor$ clipped if needed by the
+nearer first-range stops. These upper bounds
+depend only on one fixed enlarged window. Under
+$\mathbb Q_H$ all fixed positive integer moments of
+their total masses after normalization are bounded.
+In the expansion at $k$ sites add pins at the nearer
+of the present ends and disjoint windows of radii
+one quarter of the lesser neighboring spatial gap,
+also clipped at $\lfloor H^2\rfloor$. The resulting
+bounds are independent for distinct separated sites
+because each pin choice is decided within its own
+window. For bounded gaps use one. By
+Lemma~\ref{centered} the product expectation is at
+most $C^k\prod_l(1+D_l)^{-\nu/2}$ where $D_l$
+is the lesser adjacent gap, with constants depending
+on the compact test region. Summing these powers
+of gaps gives $O_k(H^{k\phi})$ before normalization,
+since each gap receives at most exponent $\nu<1$,
+as in Section 3 of \texttt{signed.tex}. For $k=1$
+use the single clipped bound. Cauchy--Schwarz and
+the bounded second moment of the reverse likelihood
+on the enlarged window prove the assertion under
+$\PP$. Applying it to a unit spatial interval and
+using stationarity and nonatomicity of the limit
+gives the first mean in Theorem~\ref{law}.
+
+The comparison of time correlations to the squared
+first-range magnetization in Section 3 of
+\texttt{field.tex} is deterministic off the small
+surplus and late-hit errors. For the shifted walk
+at any fixed $a=hH$ these still have probability
+$O((\log H)^2/H)$. Indeed couple the original sums
+to Brownian motion and add the deterministic drift.
+The maximum at first range $a$ has density bounded
+by $C/a$ when $|\delta|a$ is bounded. For $0<u<a$
+the upper-tail probability is the chance of exit
+from $(u-a,u)$ at the upper end, namely
+\[
+       \frac{1-e^{-2\delta(a-u)/\sigma^2}}
+            {1-e^{-2\delta a/\sigma^2}},
+\]
+with the continuous zero-drift value. Differentiation
+gives the density bound, and the two sides are
+independent. The approximation error is logarithmic
+and late hits again have arbitrarily small polynomial
+tails on windows of $O(H^2\log H)$ steps. Hence
+\[
+ H^\nu \E\left|C_0^\delta(e^{hH})^p
+                   -M_0^\delta(hH)^{2p}\right|\to0 .
+\]
+This proves all the finite-height assertions by
+stationarity on compact windows.
+
+\section{The infinite-height comparison}
+
+Suppose first $\alpha>0$. Fix a compact spatial
+window and let $a=hH$ with $h$ large and fixed for
+now. With probability tending to one in the order
+$H\to\infty$ and then $h\to\infty$, both outward
+paths at \emph{every} site in the window satisfy
+\begin{equation}\label{lower}
+       S_\pm(k)\ge \frac{\alpha k}{4H}-\frac{hH}{8}
+                                     \qquad(k\ge0),
+\end{equation}
+where the paths use the shifted increments.
+Indeed on a fixed enlarged window of radius $R H^2$
+covering the given one, the maximal absolute sum
+from a central origin divided by $H$ is tight.
+The deterministic linear corrections there are
+bounded on that scale. For the two exterior rays
+starting at its endpoints, subtract $\alpha/(4H)$
+per step. The increments still have mean bounded
+below by $c/H$. Their negative exponential with
+parameter $c'/H$ is a supermartingale multiplier
+for sufficiently small $c'>0$, by the uniform
+boundedness. Thus the chance that either ray ever
+goes below $-hH/16$ is at most $2 e^{-c''h}$.
+Using the interior bound with the other half of
+the allowance proves \eqref{lower} simultaneously.
+
+On \eqref{lower}, the first-range stops of height $a$
+are within $C_\alpha h H^2$ steps, and the sum of
+their two range maxima minus $a$ is at least $3a/4$.
+We compare $M_i^\delta(a)$ to any two-pin magnetization
+with both pins farther away. Their prefixes through
+range $a-O(1)$ agree. The high-frequency determinant
+comparison in \texttt{field.tex}, Lemma 2.1, with
+cutoff $\Gamma=3a/4$ therefore costs $O(e^{-c a})$
+uniformly in the distances of the two pins. For
+the measurement $M_i^\delta(a)$ the later trace
+loss is exponentially small by its finite lengths,
+the surplus margin, and the same first-range tail
+bound used there.
+
+For the two distant pins both boundary responses
+$r_\pm(\omega)$ in \texttt{field.tex} are bounded
+above by their zero-frequency resistances. These
+are sums of weighted $e^{-2S_\pm(k)}$ on the two
+pinned prefixes with uniformly bounded factors.
+The isolated zero coordinate resulting from the
+left pin has no weight at the cut and is omitted.
+Thus \eqref{lower} bounds each resistance by
+$C_\alpha H e^{a/4}$ independently of the total
+length. For $\Gamma\ge3a/4$ the integrand in the
+trace loss is then bounded by a constant times
+\[
+             H^2 e^{a/2-2\Gamma}.
+\]
+Its integral is exponentially small. This proves a
+uniformly exponentially small difference of the two
+magnetizations, also after taking the farther pins
+to infinity and after taking fixed positive powers.
+
+On the compact spatial window we consequently have
+a comparison tending to zero in probability in the
+two-scale limit between the normalized measures of
+$m_i^+(\delta)^p$ and $M_i^\delta(hH)^p$. The first
+step is uniform for fixed large $h$ outside the
+explicit exceptional event in \eqref{lower}. The
+second measure converges to $c_p\mu_h^\alpha$
+jointly with all finite-height measurements.
+Taking $h\to\infty$ and using local monotone
+convergence of the Brownian measures proves the
+infinite-height distributional assertion. The
+uniform integrability proved in Section 5 gives
+the mean assertion as well.
+
+For $\alpha<0$ the mean shift is eventually negative
+and $m_i^+=0$ almost surely by the vanishing argument
+of \texttt{bulk.tex}, Section 9, or by comparison
+to the critical law before the deterministic shift.
+For $\alpha=0$ use monotonicity under the shift
+and dominate by any fixed $\alpha'/H$ with $\alpha'>0$.
+After the established positive-drift limit send
+$\alpha'\downarrow0$ using \eqref{intensity} at
+infinity. This gives vanishing normalized means
+and hence vanishing measures on compact sets in
+probability. Theorem~\ref{law} follows, and
+Corollary~\ref{ratio} follows by taking
+$H=1/\delta$ in the ordered limit and the original
+critical autocorrelation normalization.
+\qed
+
+\begin{thebibliography}{9}
+\bibitem{bulk} Companion manuscript, \texttt{bulk.tex},
+The golden-ratio bulk exponent in the random Ising
+chain and the layered Ising plane.
+\bibitem{support} Companion manuscript, \texttt{support.tex},
+A random measure on the surviving set of Brownian slopes.
+\bibitem{field} Companion manuscript, \texttt{field.tex},
+The continuum field of surviving Ising spins.
+\bibitem{signed} Companion manuscript, \texttt{signed.tex},
+The critical Ising spin field as a signed Brownian cluster series.
+\end{thebibliography}
+\end{document}

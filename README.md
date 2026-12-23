@@ -6,6 +6,10 @@ Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 [Read the paper (PDF, 47 pp.)](papers/infinite-randomness-quantum-ising-criticality/Infinite-Randomness-Quantum-Ising-Criticality.pdf) · [LaTeX source](papers/infinite-randomness-quantum-ising-criticality/Infinite-Randomness-Quantum-Ising-Criticality.tex) · [Proof audit](papers/infinite-randomness-quantum-ising-criticality/PROOF-AUDIT.md) · [Lean 4.36.0 library](Lean/InfiniteRandomnessIsing.lean) · [Axiom audit](Lean/AXIOM-AUDIT.txt)
 
+## Research draft companion
+
+- [Critical correlation amplitudes](research-drafts/critical-correlation-amplitudes/README.md) develops the stronger pointwise leading equivalent at every positive disorder moment, with the precise microscopic and Brownian normalizations. It includes the original manuscript and its proof dependencies, as a research draft separate from the formalization below.
+
 ## The results
 
 All five main theorems are unconditional:

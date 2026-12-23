@@ -1,0 +1,744 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\title{The critical Ising spin field as a signed Brownian cluster series}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the equal-time spin field of the random
+transverse-field Ising ground state and a row of the
+classical McCoy--Wu plane at criticality. Its proposed
+continuum description assigns independent signs to the
+positive Brownian slopes at the scales where they
+disappear. Earlier mergers determine which parts of the
+intrinsic surviving measure share each sign. We derive
+the scaling limit by comparing conditional spin moments,
+using free-interval slow states for the lower bounds
+and fixed columns for upper bounds. The signed series
+converges against compactly supported test functions,
+whereas the total positive mass accumulated over all
+small scales need not remain bounded.
+\end{abstract}
+
+\section{Setup and claim}
+
+Use the assumptions and normalizations of
+\texttt{field.tex}. On the full line use the random
+transverse-field Ising Hamiltonian with terms
+$-(h_i X_i+j_i Z_i Z_{i+1})/2$, or the classical plane
+with vertical couplings $J_i$ in column $i$ and horizontal
+couplings $b_i$ to column $i+1$. Coupling pairs are
+i.i.d.\ on a compact subrectangle of $(0,\infty)^2$.
+The increments
+\[
+       W_i=\log(j_i/h_i)\quad\text{or}\quad
+                 W_i=2J_i+\log\tanh b_i
+\]
+respectively have mean zero and variance $\sigma^2>0$.
+Use $P(0)=0$, $P(i+1)-P(i)=W_i$ with linear interpolation
+and $P_H(x)=P(H^2 x)/H$. Use increasing free spatial
+limits. Draw $Z_i\in\{-1,1\}$ jointly by the ground-state
+measurement in the sign basis, or by observing one row
+of the classical model. Denote conditional spin expectation
+at fixed disorder by $\av{\cdot}$ and disorder expectation
+by $\E$.
+
+Put $\phi=(1+\sqrt5)/2$, $\nu=2-\phi$, $x=\nu/2$ and
+\[
+               \Phi_H(g)=H^{-\phi}\sum_i g(i/H^2) Z_i
+\]
+for real continuous compactly supported $g$. We first
+specify the limiting law. For a two-sided Brownian motion
+$B$ of variance rate $\sigma^2$ take the measures $\mu_s$
+of \texttt{support.tex}. Positive $s$-slopes run from an
+$s$-minimum to the next $s$-maximum. The finite family
+meeting any compact set changes by merging three
+successive slopes into one as the threshold is raised.
+The middle slope is deleted when its absolute height
+is passed. The new slope has the sign of the two outer
+constituents. The measure $\mu_s$ is supported on points
+lying in positive slopes all the way down to arbitrarily
+small scales. From any finer scale it is obtained by
+retaining precisely the positive slopes with no
+intervening change of sign.
+
+For each positive $s$-slope $J$, follow its ancestors
+as the threshold increases. Denote by $D(J)$ the first
+positive slope in this chain deleted as the middle
+of a merger. The label is the deleted interval itself.
+Assign independent fair signs $\epsilon_D$ to these
+labels given the Brownian path. Use the same signs at
+all starting scales. With $c_1$ the positive microscopic
+constant of Theorem 1.1 in \texttt{field.tex}, put
+\begin{equation}\label{truncated}
+          \Phi_s^B(g)=c_1\sum_{J\ {\rm positive\ at}\ s}
+                       \epsilon_{D(J)}\int_J g\,\dd\mu_s .
+\end{equation}
+Only finitely many terms meet the support of $g$.
+We will show that $\Phi^B(g)=\lim_{s\downarrow0}\Phi_s^B(g)$
+exists in mean square with respect to path and signs.
+One may use just dyadic $s$.
+
+\begin{theorem}\label{static}
+Jointly with $P_H\Longrightarrow B$, the conditional
+laws of $(\Phi_H(g_1),\ldots,\Phi_H(g_l))$ for any
+fixed finite set of tests converge in distribution
+as random probability measures to the conditional law
+of $(\Phi^B(g_1),\ldots,\Phi^B(g_l))$ given $B$.
+All fixed conditional mixed moments converge jointly
+in distribution as well. The corresponding annealed
+moments converge.
+\end{theorem}
+
+The inputs from the companion manuscripts are the Palm
+slope laws and intrinsic measure of \texttt{support.tex},
+the uniform spin and gap bounds of \texttt{bulk.tex},
+and the continuum amplitude theorem and determinant
+localization of \texttt{field.tex}. The equal-time spin
+sampling and the independent signs in \eqref{truncated}
+are additional to the positive amplitude fields there.
+
+\section{The independent-sign series}
+
+We recall the properties used from \texttt{support.tex}.
+The intensity of positive $s$-slopes is $\sigma^2/(2s^2)$.
+At a typical positive start, sampled by counting such
+starts per unit length (Palm law), the relative slope
+paths form an independent alternating renewal list.
+The duration divided by $s^2$ has an exponential tail.
+Each positive slope has mass
+$s^\phi W_z$ with strictly positive $W_z$ having all
+finite moments under the Palm law. The measures are
+nonatomic and
+$\E\mu_s(K)=\sigma^2(1+\phi)s^{-\nu}|K|/2$ for
+intervals $K$ of length $|K|$.
+
+For each fixed starting scale every positive slope
+is eventually deleted as a positive ancestor, almost
+surely. Otherwise its entire strictly positive mass
+would remain in a fixed bounded interval for all
+larger scales, contrary to the mean intensity tending
+to zero and monotonicity by restriction. Use countably
+many compact intervals and dyadic scales. Thus all
+labels used above exist and form a countable family.
+They can be enumerated measurably by the dyadic
+starting scales and the ordered slopes in bounded
+windows. In passing from $s$ down to $s/2$ the old
+terms of \eqref{truncated}, grouped by label, remain
+unchanged. The only new terms have their first
+deletion in $[s/2,s]$.
+
+Here is a moment bound for the new labels on a
+compact window $K$. Every newly deleted slope lies
+inside an $s$-slope, of either sign. The sum of
+squares of the corresponding unsigned coefficients
+for a test supported in $K$ is at most
+\begin{equation}\label{dominated}
+     c_1^2\|g\|_\infty^2
+       \sum_{J\ {\rm at}\ s,\ J\cap K\ne\varnothing}\mu_{s/2}(J)^2 .
+\end{equation}
+Indeed the fine slopes contributing to distinct labels
+are disjoint. Under the Palm law at an $s$-start of
+either sign, $\mu_{s/2}(J)/s^\phi$ has moments of
+every order bounded independently of $s$. To verify
+this, the number of $s/2$-slopes in $J$ has an
+exponential tail. A list of $k$ such slopes requires
+either $|J|>c k s^2$ or a sum of $k$ successive
+smaller-scale durations at most $c k s^2$. The first
+case has an exponential bound. For the second, counting
+starts at $s/2$ instead of $s$ costs an intensity ratio
+four, and for small $c>0$ independence and the Laplace
+transform of the durations give an exponential bound.
+At each specified position the moment of the corresponding
+fine mass is bounded by the same intensity comparison.
+Cauchy--Schwarz and summation of the tail, or Minkowski
+on the individual masses with the indicator of reaching
+that position, give the claim.
+
+The $L^p$ norm of the sum in \eqref{dominated} is at
+most $C_{p,K}s^{2\phi-2}$ for $p\ge1$ and $s\le1$.
+For example, split $K$ across $O_K(s^{-2})$ intervals
+of length $s^2$. By scaling each such interval gives
+a bound $C_p s^{2\phi}$ by the unit-scale estimate.
+For that estimate the number of slopes meeting the
+unit interval has an exponential tail by the same
+renewal argument. The expectation of the sum of any
+fixed powers of the masses there is finite by the
+Palm formula with factor at most $1+|J|$ and the
+preceding moment bound. Cauchy--Schwarz applied to
+the finite sum and the count gives the required
+higher moments. Thus the conditional Rademacher
+moment inequality gives
+\[
+       \|\Phi_{s/2}^B(g)-\Phi_s^B(g)\|_{L^p}
+                 \le C_{p,K}\|g\|_\infty s^{\phi-1}
+                    \qquad(2\le p<\infty).
+\]
+At scale one all moments are finite by the same
+bounds. This proves convergence in every finite
+$L^p$. The argument applies to an intermediate
+scale between $s/2$ and $s$ as well. For almost every
+path the sum of squares of all coefficients is finite,
+so the conditional series is subgaussian for each test
+and its law is determined by its moments.
+
+For later use, the conditional even joint moments
+of the signed measures in \eqref{truncated} are
+nonnegative measures on the product of the spatial
+lines. They keep a product term precisely when every
+label occurs an even number of times. They increase
+as the scale decreases, since all old coefficients
+are preserved as measures and the new labels are
+independent. The expected masses on compacts are
+uniformly bounded by the moment estimates for window
+indicators. Therefore along the dyadic sequence they
+increase to locally finite moment measures almost
+surely and in mean on each compact. They give zero
+mass to any pairwise diagonal, since each term is a
+product of nonatomic measures and the limit is
+monotone. All odd moments vanish.
+
+\section{Controlling the diagonals of the lattice field}
+
+For center $i$ and deterministic radius $r\ge2$ let
+$m_i^{++}(r)$ be its magnetization with both endpoints
+at distance $r$ fixed plus. The following version of
+the fixed-end bound has a constant uniform in $r$.
+
+\begin{lemma}\label{uniform}
+For each $p>0$,
+\[
+                    \E\,m_i^{++}(r)^p\le C_p r^{-x}.
+\]
+\end{lemma}
+\begin{proof}
+For the two outward paths $P(i)-P(i-u)$ and
+$P(i+u)-P(i)$ let $Y_i(a)$ be the sum of the two
+maxima at first range $a$ minus $a$. Write $M_i(a)$
+for the magnetization with the first integer range
+stops on the two sides as endpoints, left free and
+right fixed plus. Theorem 1.1 of \texttt{field.tex}
+gives $\E M_i(a)^p\le C_p a^{-\nu}$ for $a\ge2$.
+Use $m_i^{++}[a]$ to denote instead two plus pins at
+these same stops. It satisfies the same upper bound.
+In fact on $|Y_i(a)|>20(\log a)^2$ with both stops
+within $a^4$ steps the two magnetizations agree up
+to an error smaller than any inverse power. For a
+negative value both are negligible by the one-frequency
+determinant estimate. For a positive value use their
+common prefixes through range $a-O(1)$ and negligible
+tails below frequency $\exp(-a+3(\log a)^2)$ by
+the high-frequency lemma and the trace estimate of
+\texttt{field.tex}. The remaining events have probability
+$O((\log a)^2/a)$ by its gray-band estimate and the
+duration bounds. The two-pin observable is a function
+of the increments and marks through the stops, since
+the terminal plus pin makes the last column's vertical
+coupling irrelevant.
+
+Set $a_j=2^{-j}\sqrt r$, $l_j=\lfloor r\,2^{-j-2}\rfloor$,
+starting at $j=0$. Use the first $j$ for which both
+stops at $a_j$ occur within $l_j$ steps, testing down
+to the last $a_j\ge2$. On success adding these nearer
+pins bounds the given magnetization above by
+$m_i^{++}[a_j]$. For $j\ge1$ the previous test failed,
+so on some side the fresh increments after its current
+stop and through step $l_{j-1}$ did not reach range
+$2a_j$ even on their own. Given the two current
+stopped histories this costs probability at most
+$C e^{-c 2^j}$ by independent blocks of length of
+order $a_j^2$, since $l_{j-1}-l_j\ge c r 2^{-j}$
+for large $r$. The estimate is uniform also for
+bounded $a_j\ge2$ by nondegeneracy. Failure of the
+last test alone has probability at most
+$C e^{-c\sqrt r}$. Hence the expectation is bounded
+by
+\[
+        C e^{-c\sqrt r}+
+         C\sum_{j:a_j\ge2} e^{-c'2^j} a_j^{-\nu}
+                  \le C' r^{-\nu/2},
+\]
+as claimed.
+\end{proof}
+
+For any ordered sites $i_1\le\cdots\le i_k$,
+$k\ge2$ even, let $d_l$ denote the lesser adjacent gap
+to $i_l$ with missing gaps ignored. Fix plus columns
+on disjoint windows around each site having $d_l\ge8$,
+of radius $\lfloor d_l/4\rfloor$. Pin the remaining
+sites themselves to plus. Griffiths' inequalities,
+factorization at the pins and independence on disjoint
+windows give
+\begin{equation}\label{sing}
+       0\le\E\av{\prod_l Z_{i_l}}
+              \le C^k\prod_l (1+d_l)^{-x}.
+\end{equation}
+This includes repeated sites. The product on the right
+is bounded by a sum over choices of one adjacent gap
+per site, with each chosen gap to power $-x$ or $-2x$
+after adding one. The sum of positive exponents is $kx$,
+and each exponent is below one. On a compact rescaled
+window of length $O(1)$ the sum over sites, multiplied
+by $H^{-k\phi}$, is therefore uniformly bounded for
+fixed $k$. Indeed there are $O(H^2)$ choices for the
+first site and for a gap of exponent $\delta$ one
+uses $\sum_{j\le C H^2}(1+j)^{-\delta}\le C' H^{2-2\delta}$.
+If at least one gap is at most $\eta H^2$, the
+normalized sum has limsup bounded by $C_k\eta^{1-\nu}$.
+This proves negligibility in expectation of the
+pairwise diagonals and gives uniform higher moments
+of $\Phi_H(g)$ for bounded tests on fixed windows.
+
+\section{How a merger fixes a spin correlation}
+
+We detail the lower estimate that preserves the
+amplitude of the sign field. Use a finite free interval
+$J=[l,r]$ and a height $a$ comparable with $H$. Its
+potential is the original $P$. Suppose $P$ attains
+its minimum on $J$ at $l$ and maximum at $r$. Write
+$L=P(r)-P(l)$, $D$ for the largest drop
+$\max_{l\le j\le k\le r}(P(j)-P(k))$. Assume
+\[
+           L\ge a+\delta H,\qquad D\le a-\delta H,
+                   \qquad |J|\le C H^2
+\]
+for some fixed $\delta>0$. For the two outward paths
+from sites of interest assume that the full paths up
+to first ranges $a$ use at most $C H^2$ steps on
+either side. We may also use a uniformly $o(H)$
+perturbation of $P$ on the window in any of the
+geometric tests below, provided the extrema assumptions
+on $P$ itself are retained up to $o(H)$. All strict
+margins proportional to $H$ will absorb this error.
+
+We first give a simple time comparison. On a free
+interval, at nonnegative imaginary time $t$ or a
+vertical integer displacement, one has
+\begin{equation}\label{reflection}
+             \av{Z_i Z_j}\ge\av{Z_i(0)Z_j(t)}.
+\end{equation}
+For the classical model use an even temporal period
+greater than $2t$ and reflect across the midpoint
+of the two rows, exchanging them. In one half of
+this reflection pair write a spin and its mirror
+as $s+d,s-d$. Exactly one of $s,d$ is zero and the
+other is a sign. Paired bonds contribute twice the
+coupling times $ss'+dd'$. A bond to a fixed vertex
+couples only to $s$, and a bond between mirror vertices
+depends only on which of $s,d$ is zero. Thus given
+the nonzero sets the $d$ signs form a zero-field
+ferromagnetic Ising system. The expectation of the
+product of the two differences across the reflection
+is nonnegative, giving \eqref{reflection} by invariance.
+This applies also to the time meshes in the quantum
+product formula. Taking mesh and infinite-period
+limits gives the stated inequality.
+
+\begin{lemma}\label{merge}
+Suppose $J$ as above is a positive slope at height
+$a$ of a continuous comparison path uniformly $o(H)$
+from $P$ in the relevant window. Fix $b$ with
+$0<b\le a$, $b$ comparable with $H$. At each of two
+sites $i,j$ interior to $J$ suppose the comparison
+path has
+\[
+              \inf_{b\le u\le a} Y_i(u)\ge\delta H,
+        \qquad \inf_{b\le u\le a} Y_j(u)\ge\delta H .
+\]
+Here the test uses full outward paths. The endpoints
+of a continuous slope can be rounded by a grid step
+if the resulting path discrepancies are $o(H)$.
+In the original full system
+\[
+              \av{Z_i Z_j}\ge M_i(b)M_j(b)-O(e^{-cH})
+\]
+for constants uniform with the indicated margins
+and length bounds.
+\end{lemma}
+\begin{proof}
+We recall the needed free-state argument with the
+full gap separation. The free interval hopping matrix
+has diagonal and negative superdiagonal $d_k,-u_k$
+as in Section 2 of \texttt{field.tex}. Its inverse has
+entries
+\[
+       \mathbf1_{p\le q}
+           \frac{\exp(T(q)-T(p))}{d_q},
+       \qquad
+       T(k)=\sum_{l\le v<k}\log(u_v/d_v),
+\]
+and $T(k)=P(k)-P(l)+O(1)$ by the bounded telescoping
+change. Dropping the indicator gives rank one with
+error at most $C|J|e^D$ in operator norm. The entry
+from $l$ to $r$ is at least $c e^L$. Thus the first
+excitation energy $e_1$ is at most $C e^{-L}$ and
+the next $e_2$ at least $c|J|^{-1} e^{-D}$ by
+the free-fermion spectrum of \texttt{bulk.tex},
+Sections 2, 7 and 11. This uses
+$2\operatorname{arsinh} d\asymp d$ for the classical
+transfer energies. In particular the first excited
+vector $\psi_1$ is simple.
+
+We verify for each specified $i$ that
+\begin{equation}\label{over}
+         \big||\av{\psi,Z_i\psi_1}|-M_i(b)\big|
+                            \le C e^{-cH}
+\end{equation}
+where $\psi$ is the normalized free ground state or
+top transfer vector. The free-interval projected
+state $\xi_i$ in Section 2 of \texttt{field.tex}
+uses the null vector on the right of $i$. The
+geometric argument in its Lemma 3.2 gives a common
+prefix of range
+\[
+    T_*=\min\{a,\ \operatorname{range}(P|_{[l,i]}),
+                      \operatorname{range}(P|_{[i,r]})\}
+                          \ge\delta H-o(H).
+\]
+On $[T_*,a]$ both finite free outward maxima agree
+with the full ones up to $o(H)$ and the full $Y_i$
+there is at least $Y_i(a)-o(H)$. Indeed on a positive
+slope once an outward window has reached the corresponding
+endpoint its maximum stays fixed through range $a$.
+On $[b,a]$ we already have the assumed margin. At
+range $a$ the left free maximum plus the right minimum
+through $r$ is also at least $Y_i(a)-o(H)$, since a
+subsequent drop of $a$ within the positive slope is
+impossible. These statements are exact for the
+comparison path and transfer by uniform continuity
+of the range functions.
+
+Use the high-frequency localization lemma of
+\texttt{field.tex} with common range
+$\min(b,T_*)-O(1)$ and logarithmic cutoff a sufficiently
+small fixed multiple of $H$ before that range.
+The overlap $|\av{Z_i\psi,\xi_i}|$ has the unprojected
+free determinant above the cutoff by the projected
+identity there. The prefactor error in the plane is
+exponentially small since the null vector at $i$ has
+magnitude at most $C\exp[-P(r)+P(i)+o(H)]$ and
+$P(r)-P(i)\ge\delta H-o(H)$. Below the cutoff the
+trace loss is exponentially small through range $a$
+on the free chain by the margins just proved. Beyond
+$a$ the projected response is at most
+$C|J|^2\exp[-2Y_i(a)+o(H)]$ by the projected tail
+estimate. For $M_i(b)$ use the same margin through
+$b$ and the first-range terminations thereafter.
+The determinant difference is therefore $O(e^{-cH})$.
+
+Extend the right null vector to $l$ by the backwards
+recurrence of \texttt{field.tex}, Section 2.
+The extra norm is at most
+\[
+       C\sqrt{|J|}\exp\!\left[
+                 \max_{l\le k\le i} P(k)-P(r)+o(H)\right]
+                         \le C e^{-cH}.
+\]
+For the last inequality the maximum to the left
+within the slope is no larger than the maximum on
+the left first-range window at $a$, up to $o(H)$.
+If that window terminates inside the slope, any
+still earlier larger value would give a drop of
+$a$ to the minimum in that window. If it extends
+past the left endpoint this is immediate. The
+right maximum on the corresponding window is at
+most $P(r)+o(H)$, and the difference of the two
+window maxima is $Y_i(a)$. The residual energy of
+the extended state is at most $C e^{-L+o(H)}$
+by the endpoint recurrence. The same bounds hold
+after the classical triangular factor, as in
+\texttt{field.tex}. The extended unit state has
+odd flip parity and is thus within $C e^{-cH}$ of
+$\psi_1$ up to sign by division of its residual
+norm by $e_2$. This proves \eqref{over}.
+
+At time $t=e^a$ (integer part in the plane), the
+spectral expansion of $\av{Z_i(0)Z_j(t)}$ is the
+product of the two first matrix elements times
+$1+O(e^{-cH})$ up to an additive $e^{-t e_2}$.
+The product is nonnegative by Griffiths positivity
+as $t\to\infty$ and simplicity of the leading mode,
+including the case of a zero matrix element. Use
+\eqref{reflection} and spatial extension to conclude.
+\end{proof}
+
+\section{Different labels and the geometry at a deletion}
+
+For a positive slope $J$ at fixed starting height $s$
+and an interior compact subinterval $K_J\subset J^\circ$,
+the range test $Y_y(u)$ of the Brownian path is
+strictly positive for $y\in K_J$ from $u=s$ to every
+fixed scale before its first deletion. Here the
+subscript $y$ denotes spatial location. We give some
+details about exceptional scales. On finite windows
+the range functions are jointly continuous in position
+and scale as long as both first ranges are reached
+within the windows. This follows from the minimax
+formula and uniform continuity of translated paths.
+At regular scales positivity follows from the positive
+slope test in \texttt{support.tex}. Between a fixed
+positive scale and a bounded larger one, only finitely
+many mergers affect a compact window, since the initial
+extrema are locally finite and the first-range windows
+can be taken in a common compact enlargement. At a
+merger deleting the middle negative slope of height
+$u$, the new positive interval has larger total height,
+and its sole drawdown of height $u$ is between the
+deleted endpoints. In fact each positive outer interval
+has largest drop strictly less than $u$, and the
+negative interval has unique extremal endpoints.
+For a point interior to an outer interval the two
+windows therefore still have $Y_y(u)>0$. If both
+windows lie within the new interval, equality would
+require a drawdown of $u$ straddling the point. If
+either goes beyond the new interval, strict positivity
+follows from the strict outer endpoints and total
+height greater than $u$, as in the slope test.
+This covers the scale of a sign-preserving merger.
+Other changes away from the point leave the same
+test, since its positive slope still has no reverse
+excursion of height $u$ and the neighboring slopes
+provide the necessary witnesses. Thus on the compact
+subinterval and a closed range of heights before
+deletion the surplus has a uniform positive minimum.
+
+For two starting slopes with different labels, choose
+the earlier deletion. Heights at distinct deletions
+are almost surely distinct by the continuous joint
+height densities in the initial renewal list and
+the strict growth of height when a slope merges with
+a shorter neighbor. Just before the earlier deletion
+the two points lie in different positive intervals.
+Choose a regular height $v$ just above that deletion,
+below the heights of its two neighboring negative
+slopes and before any further merger there. The first
+positive interval has been swallowed into a negative
+one, and the second point lies outside. At all points
+in $K_J$ of the swallowed starting slope, $Y_y(v)$
+is strictly negative, uniformly by compactness.
+Both first ranges $v$ occur before reaching the far
+ends of the two previous neighboring negative slopes
+because each of those spans more than $v$. One may
+include a strictly positive margin in the spans.
+
+On any sequence of rescaled potentials converging
+uniformly on compacts to this Brownian path, fix
+plus pins at the lattice points nearest those two
+far ends. The first range tests at $vH$ in the pinned
+interval thus agree up to $o(H)$ with $H Y_y(v)$
+on the compact subsets. The Green function bounds
+and the one-frequency pin comparison of
+\texttt{field.tex} make the first site's magnetization
+at most $C e^{-cH}$. The other site lies outside the
+pinned interval, so Griffiths monotonicity and the
+splitting at the pins give
+\begin{equation}\label{different}
+                     \av{Z_i Z_j}\le C e^{-cH}.
+\end{equation}
+This argument handles any two distinct labels, even
+if still earlier mergers took place inside one of
+their constituent intervals. It is important that
+the comparison is made at the \emph{first} deletion
+of the two labels.
+
+For two starting slopes with the same label, choose
+a regular scale $u$ after their merger into a common
+positive ancestor and before its deletion. The two
+points now lie on the same positive $u$-slope. Its
+absolute height is strictly greater than $u$ and its
+largest drop is strictly less than $u$. The previous
+positivity argument gives a uniform margin from $s$
+through $u$ on the two compact subintervals. Apply
+Lemma~\ref{merge} with $a=uH$, $b=sH$ and this
+Brownian comparison interval to obtain
+\begin{equation}\label{same}
+               \av{Z_i Z_j}\ge
+                     M_i(sH)M_j(sH)-C e^{-cH}.
+\end{equation}
+If the two starting slopes coincide the same argument
+uses an initial scale before deletion. For any fixed
+finite collection of these compact subintervals all
+constants may be chosen simultaneously. In applying
+these statements the Brownian path is vertically
+multiplied by $H$ and its spatial coordinate by $H^2$,
+and the first-range windows exist in some fixed
+rescaled compact enlargement by unboundedness of the
+Brownian paths in either direction. The constants
+may depend on the limiting path.
+
+We use also the zero-field pairing bound on products
+of distinct sites:
+\begin{equation}\label{pairing}
+ \av{\prod_{i\in A} Z_i}\le
+         \sum_{\mathcal P}\prod_{\{i,j\}\in\mathcal P}
+                                      \av{Z_i Z_j},
+\end{equation}
+where $|A|$ is even and $\mathcal P$ ranges over
+pairings. To recall the proof on a finite classical
+graph, put
+$Z(A)=\sum_{\partial n=A}\prod_e J_e^{n_e}/n_e!$
+for nonnegative integer edge counts with odd vertices
+$A$. Expanding exponentials gives the expectation as
+$Z(A)/Z(\varnothing)$. In the product
+$Z(A)Z(\varnothing)$ the sum of the two count
+configurations connects a specified $i\in A$ to
+some $j\in A\setminus\{i\}$ by parity. Bound by the
+sum over these choices of $j$. On the connection
+event exchange colors along a fixed path in the
+total multigraph, with the two configurations the
+two colors. Given the total counts all colorings
+of labelled copies have equal weight by the factorials.
+This bijection toggles $i,j$ in both source sets,
+so the corresponding sum is at most
+$Z(A\setminus\{i,j\})Z(\{i,j\})$. Induction proves
+\eqref{pairing}. The classical strip and quantum
+product-formula limits preserve the inequality.
+
+\section{Convergence of the conditional moments}
+
+Fix $k$ even and a continuous product test supported
+on a bounded spatial window $K$. Multiply it first
+by a continuous cutoff which vanishes when any two
+arguments are within $\eta$ and equals one when
+all pairwise distances are at least $2\eta$. Call
+the resulting test $G$. The omitted part of the
+normalized conditional spin sum has uniformly small
+mean as $\eta\downarrow0$ by \eqref{sing}. The same
+is true in the limiting series by the zero diagonal
+mass of the increasing moment measures of Section 2.
+
+Fix a small dyadic $s>0$. Theorem 1.1 of
+\texttt{field.tex} gives joint convergence of the
+rescaled potential and the positive measure
+\[
+            \mathcal M_{H,s}
+        =H^{-\phi}\sum_i M_i(sH)\delta_{i/H^2}
+                 \ \Longrightarrow\ c_1\mu_s .
+\]
+Use a representation with almost-sure convergence
+along any given sequence $H\to\infty$, retaining
+the original conditional laws of all other environment
+variables given these two quantities. The path and
+measure spaces have their usual Polish topologies
+of local uniform and vague convergence. We may pass to
+further subsequences for auxiliary errors converging
+in probability. This use of a coupling is only to
+prove distributional assertions.
+
+With probability tending to one as $s\downarrow0$,
+every Brownian window in $K$ of one-sided length
+$\eta/8$ reaches range $2s$ in its specified direction.
+Indeed the minimum oscillation on all such windows
+is positive almost surely by compactness and absence
+of constant segments. On this event, for all large
+$H$, each site's first ranges $sH$ occur within
+distance $\eta H^2/7$ on both sides, by uniform
+potential convergence. Hence the corresponding
+windows at the distinct arguments of $G$ are disjoint.
+By adding plus pins at their endpoints,
+\begin{equation}\label{productbound}
+      0\le\av{\prod_l Z_{i_l}}
+                      \le\prod_l m_{i_l}^{++}[sH].
+\end{equation}
+The measure obtained by using $m_i^{++}[sH]$ in
+$\mathcal M_{H,s}$ has the same limit, with the
+difference tending to zero in total variation on
+$K$ in probability. In fact the comparison in
+Lemma~\ref{uniform} bounds the expected total
+absolute difference by
+$C H^\nu(\log H)^2/(sH)+o(1)$ at fixed $s$.
+
+There are only finitely many positive $s$-slopes
+meeting $K$. Keep compact subintervals of their
+interiors, removing successively smaller neighborhoods
+of the endpoints. This loses arbitrarily little of
+$\mu_s$ on $K$ by nonatomicity. The remaining parts
+of $K$ outside these intervals give a correspondingly
+small contribution to the conditional sum in the
+limit by \eqref{productbound} and convergence of
+the positive measures. One can take $K$ an interval
+strictly larger than the support of the tests.
+All interval endpoints are continuity sets even
+if chosen from the limiting path, by pathwise
+nonatomicity.
+
+On these compact subintervals, group the $k$ sites
+according to their deletion labels. If all group
+sizes are even, pair within groups. Griffiths'
+second inequality and \eqref{same} give a lower
+bound by $\prod_l M_{i_l}(sH)-C_k e^{-cH}$. If a
+group size is odd, every pairing has a pair with
+different labels. Thus \eqref{pairing} and
+\eqref{different} bound the entire spin moment
+by $C_k e^{-cH}$. The exponential errors are
+negligible after summation over polynomially many
+tuples. Together with \eqref{productbound} and the
+total variation comparison, this identifies the
+limiting conditional integral of $G$ on the stated
+high-probability event as the integral against
+the conditional $k$-th moment measure of
+\eqref{truncated}. Indeed that measure uses precisely
+the even-label rule, and on each finite product
+of the chosen compact subintervals the weight
+integrals converge by weak convergence of products
+of finite positive measures. The comparison for
+signed tests follows by bounding the absolute error
+using their sup norm.
+
+For precision about the order of limits, at fixed
+$\eta,s$ these coupled discrepancies converge to zero
+on the Brownian window event, or equivalently their
+limsup probability of exceeding any positive tolerance
+is bounded by the complement probability. This holds
+also jointly for a fixed list of tests and orders.
+Let $s\downarrow0$ along dyadic heights. The complement
+probability tends to zero and the limiting moment
+measures converge by Section 2. Then send $\eta$
+to zero using the two diagonal estimates. This proves
+joint convergence in distribution of the conditional
+moments and potential by bounded Lipschitz tests on
+their joint laws. Odd products vanish throughout.
+Uniform higher moment bounds following \eqref{sing}
+give uniform integrability of each conditional moment
+by conditional Cauchy--Schwarz, hence convergence of
+annealed moments.
+
+Finally the countable list of all conditional mixed
+moments of any fixed finite test vector converges
+jointly in distribution in the product topology,
+by finite-list convergence and tightness of each
+coordinate. Use an almost-sure representation of
+this convergence together with the conditional laws
+sampled given the moment lists. Bounded second moments
+on a convergent sample give tightness of its conditional
+laws, and all higher moments ensure every subsequential
+limit realizes the limiting list. Almost surely the
+conditional independent-sign series is subgaussian in
+every direction for this finite vector by square
+summability of its coefficient vectors. Thus its
+moments determine its law, by the one-dimensional
+moment generating functions and the Cram\'er--Wold
+criterion. This proves Theorem~\ref{static}.
+\qed
+
+\begin{thebibliography}{9}
+\bibitem{bulk} Companion manuscript, \texttt{bulk.tex},
+The golden-ratio bulk exponent in the random Ising
+chain and the layered Ising plane.
+\bibitem{support} Companion manuscript, \texttt{support.tex},
+A random measure on the surviving set of Brownian slopes.
+\bibitem{field} Companion manuscript, \texttt{field.tex},
+The continuum field of surviving Ising spins.
+\end{thebibliography}
+\end{document}

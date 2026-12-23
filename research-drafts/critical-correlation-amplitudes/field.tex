@@ -1,0 +1,1165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\title{The continuum field of surviving Ising spins\\
+\large From microscopic autocorrelations to a Brownian random measure}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We identify a spatial scaling limit for the imaginary-time
+autocorrelation field of the critical random transverse-field
+Ising chain and for the vertical autocorrelation field of
+the classical layered Ising plane. Every positive power
+gives the same Brownian measure up to a deterministic
+microscopic constant. The scaling limit is joint in the
+rescaled random potential and in finitely many logarithmic
+times. A spatial localization estimate for a spin determinant
+allows microscopic spin weights to be attached to independent
+walk slopes. An exact refinement law for Brownian slopes
+then determines how these weights combine.
+\end{abstract}
+
+\section{Models and the limiting field}
+
+Use either model of the companion \texttt{bulk.tex},
+on the full line of sites or columns with free spatial
+limits. On the transverse-field Ising chain with Pauli
+flip and sign $X,Z$ put
+\[
+ \mathcal H=-\tfrac12\sum_k(h_k X_k+j_k Z_k Z_{k+1}),
+ \qquad W_k=\log(j_k/h_k),\qquad
+ C_i(t)=\av{Z_i e^{-t(\mathcal H-E_0)} Z_i}
+\]
+in the ground state, writing the formula first on finite
+intervals with least energy $E_0$. In the classical
+McCoy--Wu plane use vertical coupling $J_k$ along column
+$k$ and horizontal coupling $b_k$ to column $k+1$.
+Then $W_k=2J_k+\log\tanh b_k$ and $C_i(t)$ is the
+two-spin expectation in column $i$ at integer separation
+$t$. Round all times down in this case. The pairs in
+either model are independent identically distributed
+in a fixed compact subrectangle of $(0,\infty)^2$,
+with
+\[
+                 \E W_k=0,\qquad \Var W_k=\sigma^2>0.
+\]
+Let $P(0)=0$, $P(k+1)-P(k)=W_k$, with linear interpolation,
+and put $P_H(x)=P(H^2 x)/H$.
+
+Throughout $\phi=(1+\sqrt5)/2$ and $\nu=2-\phi$.
+For Brownian motion $B$ on the line of variance rate
+$\sigma^2$, let $\mu_h$ be the random measure constructed
+in \texttt{support.tex}. For clarity, start with positive
+$h$-slopes between consecutive Brownian $h$-extrema.
+At all finer scales retain only descendants having
+positive ancestors throughout the intervening scales.
+Assign to a retained slope of height $a(1+z)$ at
+scale $a$ weight $a^\phi(1+\phi z)$. As $a$ decreases
+to zero the resulting measures, with the weights at
+any points of their respective slopes, converge to
+$\mu_h$. Its support has dimension $\phi/2$ and its
+mean per unit length is $\sigma^2(1+\phi)h^{-\nu}/2$.
+
+Define also a spatial measurement $M_i(a)$ at scale
+$a$. Starting at $i$ read the paths $P(i)-P(i-k)$
+and $P(i+k)-P(i)$ for $k\ge0$. On each side stop
+at the first integer step with running range at least
+$a$. Use the finite interval from the left stop to
+the right stop, with free left end and the last spin
+or column fixed plus. Let $M_i(a)$ be the magnetization
+at $i$ in this interval.
+
+\begin{theorem}\label{field}
+For each $p>0$ there is a constant $c_p\in(0,\infty)$
+depending on the microscopic law and the model such that
+jointly with $P_H\Longrightarrow B$,
+\begin{align*}
+       H^{-\phi}\sum_{i\in\mathbb Z} M_i(hH)^p\,
+                   \delta_{i/H^2}&\Longrightarrow c_p\mu_h,\\
+       H^{-\phi}\sum_{i\in\mathbb Z} C_i(e^{hH})^p\,
+                   \delta_{i/H^2}&\Longrightarrow c_{2p}\mu_h .
+\end{align*}
+These limits hold jointly for any finite list of
+$h,p>0$, using the vague topology on locally finite
+measures and local uniform convergence for the potential.
+The constants are characterized by
+\[
+ \lim_{H\to\infty} H^\nu \E M_0(H)^p
+            =\frac{\sigma^2(1+\phi)}2\,c_p,\qquad
+ \lim_{H\to\infty} H^\nu \E C_0(e^H)^p
+            =\frac{\sigma^2(1+\phi)}2\,c_{2p}.
+\]
+\end{theorem}
+
+The following sections use two prior results of this
+series. From \texttt{bulk.tex} we use the exact finite
+spin and projected slow-state formulas, the one-frequency
+upper bound, and the fixed-end moment exponent, all
+including their classical versions. From
+\texttt{support.tex} we use the Palm renewal, the
+backward branching rule and its quantitative weight
+averaging theorem. We detail the new locality, coupling
+and normalization arguments.
+
+\section{Locality of a spin determinant}
+
+At an observed site $i$ write $S_-(k)=P(i)-P(i-k)$ and
+$S_+(k)=P(i+k)-P(i)$. For a path $S$ starting at zero,
+let $A_{\rm f}(S,\Gamma)$ be the running maximum at
+first range $\Gamma$, or at the end if earlier. Write
+$A_{\rm p}(S,\Gamma)$ for $\Gamma$ plus the running
+minimum at that same time. The two are equal if the
+range is attained. Both are nondecreasing, $1$-Lipschitz
+in $\Gamma$ and $1$-Lipschitz in uniform path error
+by the minimax formulas of \texttt{bulk.tex}, Section 3.
+On two indefinite paths put
+\[
+            Y_i(\Gamma)=A(S_-,\Gamma)+A(S_+,\Gamma)-\Gamma .
+\]
+On an interval with a right pin and left free end use
+$A_{\rm f}$ on the left and $A_{\rm p}$ on the right.
+With two pins both are pinned. In all cases $Y_i$ is
+$1$-Lipschitz in $\Gamma$.
+
+We record the required formulas. The bidiagonal hopping
+matrix in the spin determinant has diagonal $d_k$ and
+negative superdiagonal $-u_k$. These are $h_k,j_k$ in
+the quantum case and
+\[
+       d_k=\sinh a_k\cosh b_{k-1},\qquad
+       u_k=\cosh a_k\sinh b_k,\qquad \tanh a_k=e^{-2J_k}
+\]
+on the cylinder or plane with unused outside bonds zero.
+Logs of $u_k/d_k$ agree with $W_k$ up to a bounded
+telescoping correction. At a fixed endpoint set the
+corresponding $h$ or $a$ to zero. The right pin deletes
+a zero last row. With the split after row $i-1$ and
+column $i$ write the remaining matrix as
+\[
+      D=\begin{pmatrix}D_L&0\\ d_i e_R e_L^T &D_R\end{pmatrix}.
+\]
+Here the coordinate vectors are at the cut, last on the
+left and first on the right. Use $A_L=D_L^T D_L$,
+$A_R=D_R D_R^T$,
+\[
+   F_\pm=(A_{L,R}+\omega^2 I)^{-1},\quad
+   r_\pm=e_{L,R}^T F_\pm e_{L,R},\qquad
+   R=d_i^2\omega^2 r_- r_+,\qquad \omega=e^{-\Gamma}.
+\]
+The subscript $-$ denotes the left side. The variational
+bounds in \texttt{bulk.tex} give, on a chain with at
+most $n$ sites and $\Gamma\ge0$,
+\begin{equation}\label{green}
+       c n^{-2}e^{-2Y_i(\Gamma)}\le R\le
+                       C n^2e^{-2Y_i(\Gamma)} .
+\end{equation}
+In the two-pin case the isolated zero column on the left
+is omitted, leaving precisely the pinned endpoint form.
+The difference of at most one step in using paths through
+the physical endpoints costs a bounded factor.
+
+Let $f(x)=x^{-1/2}$ or $[x(1+x)]^{-1/2}$, respectively,
+and let $\rho(\omega)=2/\pi$ in the quantum case,
+$\rho(\omega)=(2/\pi)(1-\omega^2)^{-1/2}\mathbf1_{0<\omega<1}$
+in the classical case. The spin determinant from the
+Schur complement is
+\begin{equation}\label{op}
+ \begin{split}
+ m&=\kappa\det(I-\mathcal D),\\
+ \mathcal D&=\int_{\R}\rho(\omega)\frac{R}{1+R}\,
+                                  v_\omega v_\omega^T\,\dd\Gamma,
+   \qquad
+ v_\omega=\sqrt{\omega/r_+}\,f(A_R)^{-1/2}F_+ e_R ,
+ \end{split}
+\end{equation}
+with $\kappa=1$ or $\sqrt{1+R(1)}$ where $R(1)$ uses
+frequency one. Here $0\le\mathcal D\le I$ and
+$\|v_\omega\|\le C$ by
+$\sqrt x/(x+\omega^2)\le1/(2\omega)$. These formulas
+also hold when the other end is pinned, as follows
+by taking the field there to zero. The row block $D_R$
+remains invertible, and the two ground sectors at
+the limit have equal signs by the gap and positivity
+argument in Section 8 of \texttt{bulk.tex}. In either
+case
+\begin{equation}\label{onefreq}
+           m\le C/\sqrt{1+R(\omega)}\qquad (0<\omega\le1).
+\end{equation}
+The contribution to $\tr\mathcal D$ from a frequency
+interval is bounded by the integral of
+$C\rho R/(1+R)$ on that interval in $\Gamma$. On
+$0<\omega\le \omega_0$ it is also at most
+$n\sup_{\omega\le\omega_0}R$, by the relative rank-one
+resolvent bound before integration.
+
+\subsection{Common prefixes}
+
+Order each half outward from the cut. Its squared
+operator has the form $A=J^T J$ with $J$ the difference
+matrix
+\[
+              (Jv)_k=d'_k(v_k-e^{S_k-S_{k+1}}v_{k+1})
+\]
+on internal links, with free or pinned terminal term,
+up to harmless row signs. Here $d'_k$ are bounded
+above and below, and $S$ is the corresponding actual
+path within a bounded uniform error of the nominal one.
+In the classical case changing an external endpoint can
+alter the last coefficients, so take a common prefix
+omitting the final two steps. For a pinned prefix cut
+inside a chain let $r^0_\omega$ and $u^0_\omega$ be
+its first diagonal resolvent and first resolvent column,
+the latter extended by zeros. Use $r_\omega,u_\omega$
+without superscript for the longer chain.
+
+The spatial estimate from \texttt{entropy.tex}, Section 7,
+applies verbatim with either termination. If the common
+prefix has range at least $T$ then
+\begin{equation}\label{spatial}
+ \begin{split}
+  \|J(u_\omega-u_\omega^0)\|^2+
+                  \omega^2\|u_\omega-u_\omega^0\|^2
+     &=r_\omega-r_\omega^0\\
+     &\le C r_\omega e^{-2(T-\Gamma)} .
+ \end{split}
+\end{equation}
+For convenience, the equality follows by completing
+the square, since the prefix operator is a principal
+section. The shunt and link conductances after the
+substitution $v_k=e^{S_k}w_k$ are
+$\omega^2 e^{2S_k}$ and $(d'_k)^2 e^{2S_k}$.
+At a prefix low point the admittance error from the
+rest is at most its link conductance. If a high point
+precedes it, propagate the absolute error back to
+the high point and divide by its shunt. If the high
+point comes later, the resistance error there is at
+most the reciprocal shunt. Propagate back to just
+beyond the low point and add its link resistance.
+These give the same relative bound in either case,
+since the series and parallel recursions on resistances
+or admittances are $1$-Lipschitz for absolute errors
+and preserve multiplicative bounds.
+
+\begin{lemma}[High-frequency locality]\label{high}
+Suppose two cut problems with the same middle coefficients
+share prefixes of range at least $T$ on both sides.
+For $D_0\ge1$ and $T\ge D_0$, their determinants in
+\eqref{op}, restricted in the integral to
+$\Gamma\le T-D_0$, differ by at most
+\[
+                          C(1+T)e^{-cD_0}.
+\]
+The classical prefactors also differ by at most
+$C e^{-cT}$. The determinant comparison applies also
+when the right end is free, defining the operator by
+\eqref{op} with the value of $f^{-1/2}$ at zero set
+to zero.
+\end{lemma}
+\begin{proof}
+We need simultaneous control of the fractional matrix
+power in all the vectors $v_\omega$. Write $A=J^T J$
+on the right side and $F_s=(A+s^2 I)^{-1}$ in this
+proof. A common Hilbert space representation of these
+vectors, preserving all Gram products, follows from
+\[
+ f(x)^{-1}
+     =c_* x+\int_0^\infty w(s)
+            \frac{x}{x+s^2}\dd s,\qquad
+ \frac{x}{x+s^2}=\frac{x^2+s^2x}{(x+s^2)^2}.
+\]
+Use $c_*=0,w=2/\pi$ for the chain and
+$c_*=1,w=(2/\pi)\sqrt{(1-s^2)_+}$ for the plane.
+The latter identity follows by multiplying the integral
+for $f(x)$ by $x(1+x)$. Thus replace $v_\omega$ by
+\[
+   \sqrt{\omega/r_\omega}
+   \left(\sqrt{c_*}\,J u_\omega,\ 
+      \sqrt{w(s)}(A F_s u_\omega,\ s J F_s u_\omega)_{s>0}\right)
+\]
+in the direct sum of a sequence space and an
+$L^2(\dd s)$ space with values in two sequence spaces.
+Extend every finite vector by zeros from the cut. By
+equality of Gram products all nonzero eigenvalues in
+\eqref{op} are preserved.
+
+We compare the displayed vectors to the same construction
+on a common pinned prefix. Throughout $\Gamma\le T-D_0$
+the change of the normalizing $r_\omega$ is relatively
+$O(e^{-2D_0})$ by \eqref{spatial}. The direct component
+is controlled by the same estimate since $\omega\le1$
+when $c_*\ne0$ and $\rho$ is nonzero. For the integral
+component first discard $s<\delta\omega$ and
+$|s/\omega-1|<\delta$ with $\delta=e^{-D_0/4}$.
+This costs at most $C\sqrt{\delta}$ in norm on either
+side, by $\|A F_s\|\le1$, $\|s J F_s\|\le1/2$ and
+$\|u_\omega\|\le\sqrt{r_\omega}/\omega$.
+
+Elsewhere use the identities
+\[
+  A F_s u_\omega=\frac{\omega^2 u_\omega-s^2u_s}
+                                    {\omega^2-s^2},\qquad
+  s J F_s u_\omega=\frac{s J(u_s-u_\omega)}
+                                    {\omega^2-s^2}.
+\]
+The right-hand numerators change by at most
+$C e^{-3D_0/4}(\omega+s)\sqrt{r_\omega}$ in norm.
+Indeed \eqref{spatial} applies also at $s$ with
+$T+\log s\ge3D_0/4$, using
+$s\sqrt{r_s}\le\max(s,\omega)\sqrt{r_\omega}$
+by the spectral theorem. The prefix $J^0 u_s^0$
+agrees with $J u_s^0$ after extension since the last
+prefix link is a pin. After normalizing, the squared
+error integrates to at most
+\[
+         C e^{-3D_0/2}
+            \int_{|s-\omega|\ge\delta\omega}
+                    \frac{\omega\,\dd s}{(s-\omega)^2}
+                  \le C e^{-3D_0/2}/\delta .
+\]
+Thus the common-space vectors differ by $C e^{-cD_0}$
+uniformly and have bounded norms.
+
+The scalar $R$ changes by a relative $O(e^{-2D_0})$
+on using both common prefixes. Therefore so does
+$R/(1+R)$, and $R\le C/\omega^2$ for $\omega\ge1$.
+Integrating the rank-one differences in trace norm
+gives $C(1+T)e^{-cD_0}$, including the integrable
+endpoint singularity of the classical weight.
+For positive contractions $\mathcal D_1,\mathcal D_2$
+the absolute difference of the determinants of their
+complements is at most $\|\mathcal D_1-\mathcal D_2\|_1$.
+This follows by differentiating along the segment, as
+the adjugate of a positive contraction has norm at most
+one. All spaces here reduce to the finite joint span
+of the two sets of embedded vectors. The contraction
+property in the right-free case follows also from the
+projected identity below, or by regularization and
+restriction away from the zero eigenspace. The prefactor
+claim follows at $\omega=1$.
+\end{proof}
+
+\subsection{The projected identity and a slow state}
+
+On a free finite chain use the cut matrix with rectangular
+right block $F_R$ as in Section 6 of \texttt{bulk.tex}.
+Write $v$ for the unit vector in $\ker F_R^T$ on the
+right, with $v_i>0$. Its entries are proportional to
+$\exp(S_+(k))$ up to the bounded endpoint changes. The
+overlap of $Z_i\psi$ with the real unit state
+$\xi=\gamma((0,v))\psi$ in the chain is taken in
+absolute value, where $\psi$ is the ground state and
+$\gamma$ denotes the odd-then-even generators of
+\texttt{bulk.tex}. In the plane replace $v$ in the
+state by $G_R^T v/\|G_R^Tv\|$ using its Section 11,
+where $G$ is the lower Cholesky factor of $I+DD^T$
+for the free square hopping matrix and $G_R$ its
+suffix block. Extend all right vectors by zeros.
+For both systems the projected formula there gives
+the following exact simplification.
+
+Use the unprojected right-free operator $A_R=F_RF_R^T$
+in \eqref{op}. Moving the null direction to the left
+in the determinant changes the left response to
+$r'_-=r_-/(1+d_i^2 v_i^2 r_-)$ by adding the one row
+$d_i v_i e_L^T$. It changes the right to
+$r'_+=r_+-v_i^2/\omega^2$ by removing the atom. Put
+$R'=d_i^2\omega^2 r'_-r'_+$. Then
+\[
+  1+R'=\frac{1+R}{1+d_i^2 v_i^2 r_-},\qquad
+       \frac{R'}{(1+R')r'_+}=\frac{R}{(1+R)r_+}.
+\]
+Since $f(A_R)^{-1/2}$ kills the removed eigenvector,
+the full operator in \eqref{op} on the free chain
+is exactly the projected one extended by zero.
+The prefactor for the absolute overlap is $1$ or
+$\sqrt{1+R'(1)}$. In the plane this follows from
+$\|G_R^Tv\|^2=1+d_i^2v_i^2 r_-(1)$ and the triangular
+minor formula. In particular all the trace bounds
+apply using $R'$ for low frequencies. At high frequencies
+the operator uses the unprojected $R$ exactly.
+
+Consider a free interval with both endpoints chosen
+by the first ranges $a$ of the two paths. Write
+$A_\pm=A(S_\pm,a)$ and $Y=Y_i(a)=A_-+A_+-a$.
+For all $\Gamma\ge a$ the projected response satisfies
+\begin{equation}\label{projected}
+               R'\le C n^2 e^{-2Y}.
+\end{equation}
+This is the tail estimate of Lemma 6.2 in
+\texttt{bulk.tex}. Indeed $r'_+\le Cn\exp(-2\min S_+)$
+by solving $F_R u=e_R-v_i v$ and summing its weighted
+rows. Also $\omega^2r'_-\le Cn e^{-2A_-}$ by the
+left prefix estimate, and $\min S_+=A_+-a+O(1)$ on
+this interval.
+
+When $Y$ is large, a more accurate approximate
+stationary state is available. Extend the right
+null vector backwards from site $i$ along the
+recurrence $d_k v_k=u_{k-1}v_{k-1}$ to a site on
+the left where $S_-$ attains its maximum. Use zero
+beyond that site and normalize the result, writing
+$\widehat v$ for the whole vector. The extra entries
+are at most $C\exp(-A_+-\min S_-)\le C e^{-Y}$
+in magnitude, since $v_i\le C e^{-A_+}$. The residual
+of $D^T$ is confined to the last extended site and
+has size at most $C e^{-A_--A_+}$. Consequently there
+is a unit state $\widehat\xi$ with
+\begin{equation}\label{slow}
+   \|\widehat\xi-\xi\|\le C\sqrt n e^{-Y},\qquad
+   \|\mathcal Q\widehat\xi\|\le C e^{-a-Y},
+\end{equation}
+where $\mathcal Q$ is the excitation Hamiltonian or
+the negative log of the normalized transfer matrix.
+In the chain use $\widehat v$ directly and the
+generator commutator. In the plane use the normalized
+$G^T\widehat v$. Its difference from the right-only
+choice costs in addition at most $C v_i$ from the
+single crossing entry of $G$, and $A_+\ge Y$.
+The transfer energy bound in \texttt{bulk.tex} gives
+at most $2\|D^T G G^T\widehat v\|$ before division
+by a norm at least one. This is at most
+$C\|D^T\widehat v\|$ since $GG^T=I+DD^T$.
+
+\section{Scale comparisons and rare errors}
+
+Use $H\to\infty$, $D_0=(\log H)^2$. All constants
+in the next estimates may depend on fixed positive
+moment orders. We ignore exceptional events of probability
+$O(H^{-K})$ with $K$ arbitrarily large. The first ranges
+of order at most $C H$ on each side of a specified site
+occur within $H^4$ steps except for such errors, by the
+central limit theorem in independent blocks of order
+$H^2$. Uniform polynomial costs in $H$ times
+$\exp(-cD_0)$ are also smaller than every inverse power.
+
+For $b\le a$ with $a\le C H$ and $b\ge H^{1/2}$,
+\begin{equation}\label{gray}
+  \PP\left(\left|\min_{b\le\Gamma\le a}Y_i(\Gamma)\right|
+                            \le 20 D_0\right)\le C D_0/b .
+\end{equation}
+In fact the Koml\'os--Major--Tusn\'ady approximation on
+the first $H^4$ steps gives each Brownian path with
+uniform error $O_K(\log H)$ except with probability
+$O(H^{-K})$. For the Brownian functional, conditional
+on the two orientations at $b$, the future increments
+of $Y$ in the range parameter are independent of the
+two maxima at $b$, by the strong Markov property. The
+law of the starting $Y$ restricted to any given pair
+of orientations has density bounded by $1/b$, by
+the two independent uniform maxima at first range $b$.
+Adding the minimum of the future increments preserves
+this density bound for each subprobability. Summing
+the four cases and applying path Lipschitz continuity
+proves \eqref{gray}, including $a=b$.
+
+\begin{lemma}\label{time}
+For each $p>0$,
+\[
+                 \E|C_i(e^H)^p-M_i(H)^{2p}|\le C_p D_0/H .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{gray} we may work outside $|Y_i(H)|\le20 D_0$.
+First suppose $Y_i(H)>20 D_0$. On the free interval
+of first ranges $H$ the overlap $|\av{Z_i\psi,\xi}|$
+differs from $M_i(H)$ by less than every inverse power
+of $H$. Indeed restrict both integrals to
+$\Gamma\le H-3D_0$ and use Lemma~\ref{high}, including
+the projected prefactor formula with $v_i\le C e^{-20D_0}$.
+For $H-3D_0\le\Gamma\le H$ the two nominal first
+ranges agree, and $Y_i(\Gamma)\ge17D_0$. Thus both
+remaining traces here are negligible by \eqref{green}
+and $R'\le R$. For $\Gamma\ge H$ use \eqref{projected}
+in the free problem and the same estimate for $R$ in
+the one-pin problem, where the finite range functions
+give $Y_i(H)+O(1)$ throughout. The small-frequency
+supremum trace bound finishes the comparison.
+
+Spatial extension increases two-spin expectations by
+Griffiths' inequalities, using the imaginary-time
+product formula in the chain. Hence by \eqref{slow}
+and spectral calculus, with $t=e^H$ or its integer part,
+\[
+   C_i(t)^{1/2}\ge \|e^{-t\mathcal Q/2} Z_i\psi\|
+       \ge |\av{Z_i\psi,\xi}|-\|\widehat\xi-\xi\|
+                          -\tfrac t2\|\mathcal Q\widehat\xi\| .
+\]
+This proves the lower comparison.
+
+For the upper estimate fix both endpoints to plus
+at first ranges $a=H-D_0$. This increases the correlation
+by Griffiths' inequalities, using positive longitudinal
+fields to impose the pins. The gap in this sector is
+bounded below by
+\begin{equation}\label{gap}
+             c n^{-1} \exp[-\max(a,a-Y_i(a))]
+\end{equation}
+for $n$ sites in the chosen interval. Indeed Section 8
+of \texttt{bulk.tex} bounds it below by a constant
+times the least singular value of the lower bidiagonal
+with diagonal $-u_k$ and subdiagonal $d_k$. Its inverse
+entries are bounded by a constant times the exponential
+of the largest drop of $P$ on the interval. Each half
+has range $a+O(1)$, while a drop crossing the middle
+is at most $-\min S_--\min S_+=a-Y_i(a)+O(1)$.
+The gap times $t$ thus grows faster than any power of
+$H$. The two-pin correlation is at most its magnetization
+squared plus the exponential gap remainder. The two-pin
+magnetization differs from $M_i(H)$ by less than every
+inverse power, by the common prefixes through range
+$a-O(1)$ and the same high and low frequency split.
+For $\Gamma\ge a$ the two-pin $Y$ is at least
+$Y_i(a)-O(1)$ by the bounded overshoots and pinned
+termination.
+
+Finally suppose $Y_i(H)<-20 D_0$. The one-pin measurement
+is negligible by \eqref{onefreq}. For the two-pin
+upper bound choose $a$ with
+$a-Y_i(a)=H-D_0$. The left side as a function of $a$
+is continuous nondecreasing and $2$-Lipschitz, zero
+at zero, and above $H+20D_0$ at $H$. Thus we can take
+$(H-D_0)/2\le a\le H-10D_0$, so that $Y_i(a)\le-9D_0$.
+Equation \eqref{gap} again gives negligible gap remainder
+and \eqref{onefreq} at $\Gamma=a$ gives negligible
+two-pin magnetization. The comparison holds for powers
+by uniform H\"older continuity on $[0,1]$ with exponent
+$\min(1,p)$ and by the probability bound on the discarded
+event.
+\end{proof}
+
+\subsection{Weights on intermediate slopes}
+
+We use a small continuous perturbation solely to select
+the extrema in a walk with possible ties. Fix an auxiliary
+scale $b=H^{24/25}$ and form
+$\widetilde W_k=W_k+b^{-20}\zeta_k$ with independent
+uniform $[-1,1]$ variables also independent of the
+couplings. Write $\widetilde P$ for the resulting
+interpolated potential. On the windows of length
+$O(H^4)$ used above its increments over intervals
+differ from those of $P$ by $o(1)$. These perturbed
+increments are bounded centered i.i.d.\ with variance
+$\sigma^2+O(b^{-40})$. The physical couplings are
+unchanged.
+
+For every positive $b$-slope $J=[l,r]$ of $\widetilde P$
+let $m_{i,J}$ be the actual one-pin magnetization in
+the interval $[l,r]$ with the right endpoint fixed
+plus. Use only the interior sites $l<i<r$. This
+choice makes the whole list of weights
+$m_{i,J}^p$ a function of the pairs on the bonds
+$l,\ldots,r-1$, including in the plane where the
+fixed column's vertical energy is immaterial. Let
+$A_i$ denote this weight when $i$ is in such an
+interior and zero otherwise. For $a\ge b$ say a
+positive $b$-slope is retained to $a$ if all its
+containing slopes at the intermediate scales are
+positive. Let $A_i(a)$ be the weight $A_i$ when the
+slope is retained and zero otherwise.
+
+\begin{lemma}\label{markloc}
+Uniformly for $b\le a\le C H$,
+\[
+          \E |M_i(a)^p-A_i(a)|\le C_p D_0/b .
+\]
+\end{lemma}
+\begin{proof}
+The geometry of Lemma 1.1 in \texttt{support.tex}
+is deterministic for paths with unique extrema
+and without ties, in particular for the present
+interpolation at any fixed regular scale. At an
+extremal site itself the range test gives equality
+zero. By continuity in scale, outside the event in
+\eqref{gray} the following alternatives exhaust the
+possibilities. If the minimum there is negative below
+$-20D_0$, the site cannot be in a retained interior.
+The full test for $\widetilde P$ is also negative on
+some regular scale by uniform closeness. Equation
+\eqref{onefreq} makes $M_i(a)$ negligible because its
+two paths reach all ranges through $a$. If the minimum
+is above $20D_0$, the site is in a retained slope.
+The perturbed geometry at scales up to $C H$ uses
+only windows reaching those ranges, within $H^4$
+steps except with probability smaller than any inverse
+power. We may further assume that the containing
+$b$-slope has length at most $H^4$, by the renewal
+tail estimate in Section 4 below.
+
+In the latter case let $J$ be this positive $b$-slope.
+For the following geometric argument use $\widetilde P$.
+Take the left and right windows at $i$ of first
+range $b$, with original-coordinate minima
+$l_-,l_+$ as in \texttt{support.tex}. Write $Y(b)$
+for the perturbed test, so $Y(b)=l_+-l_->19D_0$.
+The left prefix inside $J$ has maximum outward
+displacement at least $A(S_-,b)$, and the corresponding
+right prefix at least $A(S_+,b)$, using the perturbed
+paths. Indeed these maxima at scale $b$ are attained
+in the slope, by its endpoint extrema and the
+neighboring slopes. Both are therefore at least
+$Y(b)$. Write $T$ for the lesser of $b$ and the two
+prefix ranges inside $J$, so $T>19D_0$.
+
+From $T$ to $b$ the unrestricted test stays at least
+$Y(b)$. If $T<b$, one outward maximum is already
+constant through this range, since that window has
+reached its slope endpoint. The other is $1$-Lipschitz.
+In the interval problem the left free maximum is still
+the same and pinning on the right only raises its
+range function. For $\Gamma\ge b$ the left free maximum
+cannot decrease. The right pinned value minus $\Gamma$
+is bounded below by the minimum of the right path
+within $J$, which is at least $l_+-\widetilde P(i)$.
+To see the last inequality, if the right window at
+$b$ stays inside $J$, after achieving its maximum it
+can never subsequently drop by $b$ within the positive
+slope. If the window extends beyond the slope the
+claim holds by inclusion. Thus the finite $Y$ within
+$J$ remains at least $Y(b)$ for all $\Gamma\ge b$.
+In the measurement at scale $a$ we have positivity
+with the same slack through $a$ by assumption, and
+thereafter by the bounded overshoots and terminations.
+
+Returning to the actual couplings costs at most $O(1)$
+in the range estimates. We can compare the two
+determinants above the frequency cutoff
+$\Gamma=T-3D_0$ by Lemma~\ref{high}. The omitted
+lower-frequency traces are negligible by the uniform
+bounds just proved, \eqref{green}, Lipschitz continuity
+and the small-frequency supremum bound. This makes
+the difference smaller than every inverse power on
+the good event. The probability of the other cases
+gives the claim.
+\end{proof}
+
+\section{A renewal coupling at a growing intermediate scale}
+
+The next step avoids any independence assumption on
+a strong approximation of a whole environment. We
+couple independent \emph{marked slopes} at one
+intermediate height $b$ to Brownian slopes there.
+The marks inside one slope may have an arbitrary
+dependence on its own height and duration.
+
+\subsection{The discrete Palm lists}
+
+The extrema of the perturbed walk at height $b$ are
+defined as in \texttt{support.tex}. The perturbation
+ensures unique extrema on finite integer intervals
+and no ties in the comparisons at a given deterministic
+threshold, almost surely. Read a slope with the
+entire list of pairs and perturbations on its bonds.
+Under the discrete Palm law at a positive start
+(condition on a positive $b$-slope starting at zero)
+the successive marked slopes in either direction are
+independent with alternating positive and negative
+laws. Here are details and quantitative estimates.
+
+Starting from a deterministic point, stop at the
+first rise of $b$ from a running minimum. At each
+strict descending record try to hit height at least
+$b$ above that record before going below it. By the
+strong Markov property applied also to the marks,
+the list of failed trials is independent of the
+successful trial. The number of failures has geometric
+tail $(1-p_b)^k$ for at least $k$ failures, and given
+the count the failed paths are i.i.d.\ with their
+failure law. Restart the reversed-sign procedure at
+confirmation of the rise, and alternate. As for the
+Brownian renewal, each complete slope consists of
+a successful trial and the failed list of the next
+rule. The extrema after the incomplete initial piece
+are the turning points of this construction. Indeed
+there is no reverse drop of $b$ on an upward slope
+and the endpoints have the required witnesses, with
+reversed statements downwards. Consequently the
+complete marked slopes are independent. As in the
+proof of the Brownian Palm lemma, empirical averages
+over positive starts identify the two-sided Palm law
+with the independent alternating lists by stationarity
+and the strong law. Counts per unit length are bounded
+in the discrete case. The slope containing a deterministic
+site instead has the usual length bias.
+
+For either rule the duration $\tau$ has
+$\PP(\tau>t b^2)\le C e^{-ct}$ by independent test
+blocks and the central limit theorem, uniformly as
+$b\to\infty$. The same bound with changed constants
+holds for a whole slope as it uses parts of two such
+durations. The $b$-slope containing a deterministic
+site has length greater than $t b^2$ with probability
+at most $C e^{-c't}$ for $t\ge1$ by length bias and
+the intensity computed next. For the reflected walk
+$Y_j=(Y_{j-1}+\widetilde W_j)_+$ starting at zero
+with increments reindexed and using the appropriate
+sign, write $\Delta L_j=(-Y_{j-1}-\widetilde W_j)_+$.
+Then $\E\sum_{j\le\tau}\Delta L_j=\E Y_\tau=b+O(1)$
+by bounded overshoots and optional stopping. Squaring
+the recursion and using bounded $\Delta L_j$ gives
+\[
+   (\sigma^2+O(b^{-40}))\E\tau
+          =\E Y_\tau^2+\E\sum_{j\le\tau}(\Delta L_j)^2
+          =b^2+O(b).
+\]
+The sum of mean lengths of one slope of each sign
+is the sum of mean durations of the two rules. Thus
+the intensity of positive starts is
+\begin{equation}\label{intensity}
+             n_b=\frac{\sigma^2}{2b^2}(1+O(b^{-1})).
+\end{equation}
+These arguments also prove the length assertions used
+in Lemma~\ref{markloc}.
+
+\begin{lemma}\label{couple}
+Each discrete marked slope of either sign can be
+coupled to a standard exponential variable $z$ so its
+absolute height differs from $b(1+z)$ by at most
+$C_K\sqrt b\,(\log b)^2$ except with probability
+$O(b^{-K})$, for any prescribed $K$. The couplings
+can be used independently in a Palm list.
+\end{lemma}
+\begin{proof}
+The successful trial contributes height $b+O(1)$.
+For the next rule let $R$ denote the absolute undershoot
+of one failed trial, with conditional mean $m_b$.
+It is bounded, with $m_b$ bounded away from zero by
+a first step in a fixed negative interval of positive
+probability. Optional stopping of the centered walk in
+a single trial gives
+$(1-p_b)m_b=p_b(b+O(1))$. In particular
+$p_b\asymp1/b$ and
+$m_b/[-\log(1-p_b)]=b+O(1)$. Couple the failure
+count to $\lfloor z/[-\log(1-p_b)]\rfloor$. This
+can be done by sampling $z$ conditionally on the
+actual count. On $z\le C_K\log b$ the sum of the
+independent undershoots differs from its conditional
+mean by at most $C_K\sqrt b(\log b)^2$ except with
+the stated error by the bounded-increment exponential
+inequality. The conditional mean differs from $b z$
+by $O(1+z)$. This proves the claim.
+\end{proof}
+
+\subsection{Moment bounds for the marked sum}
+
+For a positive discrete $b$-slope $J$ put
+\[
+             V_b=b^{-\phi}\sum_{l<i<r} m_{i,J}^p .
+\]
+The sign-specific Palm laws refer throughout to
+interior sites, so no shared endpoint spin is counted.
+\begin{lemma}\label{second}
+For every fixed $p>0$ we have
+$\E_{\rm Palm} V_b^2\le b^{o(1)}$.
+\end{lemma}
+\begin{proof}
+By counting pairs in the same positive slope,
+\[
+ n_b b^{2\phi}\E_{\rm Palm} V_b^2
+   =\sum_{j\in\mathbb Z}\E\big[A_0 A_j
+        \mathbf1_{\{0,j\text{ in the same positive slope}\}}\big].
+\]
+We can truncate to $|j|\le L=b^2(\log b)^2$ with
+negligible error by the length-biased tail. By
+Lemma~\ref{markloc} at $a=b$ we may bound each
+remaining term by
+$\E[M_0(b)^p M_j(b)^p]+O((\log b)^2/b)$.
+
+Let $l=\lfloor\min(|j|/4,b^2/(\log b)^2)\rfloor$.
+For $l\ge2$ neither measurement interval reaches its
+ends in fewer than $l$ steps from its center except
+with probability smaller than every power of $b^{-1}$,
+by the centered maximal inequality on the four paths.
+Thus both magnetizations are bounded above by those
+with plus pins at distances $l$, on disjoint centered
+intervals. This comparison follows by adding pins,
+and then uses independence of the deterministic
+intervals without imposing any conditioning. By the
+two-pin moment upper bound in Section 8 of
+\texttt{bulk.tex}, the product moment is at most
+$l^{-\nu+o(1)}$ plus the exceptional probability.
+For bounded $l$ use one. The resulting sum is at most
+$b^{2-2\nu+o(1)}$, since $\nu<1/2$ makes the total
+replacement error smaller. Equation \eqref{intensity}
+and $\phi=2-\nu$ give the desired conclusion.
+\end{proof}
+
+\subsection{Stability of coarsening}
+
+Construct a Brownian Palm list at height $b$ of
+variance rate $\sigma^2$ by using the exponential
+variables of Lemma~\ref{couple} as its successive
+excesses, adding the Brownian relative paths given
+their heights independently. In particular the
+discrete $V_b$ are conditionally independent marks
+of the positive Brownian $b$-slopes given the height
+list, with kernel depending only on their own excess.
+Write
+\[
+                  f_b(z)=\E[V_b\mid z],\qquad c(b)=\pi(f_b),
+\]
+where $\pi$ is the positive functional of
+the weight averaging theorem in \texttt{support.tex},
+namely
+\[
+   \pi(f)=\frac{\int_0^\infty f(z)w(z)e^{-z}\dd z}
+                {\int_0^\infty (1+\phi z)w(z)e^{-z}\dd z},
+       \qquad w(z)=\frac{z(z+2\phi-2)}{(1+z)^\phi}.
+\]
+In particular $0\le c(b)\le b^{o(1)}$ by
+Lemma~\ref{second}.
+
+Use lists of length at most
+\[
+                  M=\left\lceil (H/b)^2(\log H)^2\right\rceil
+\]
+times a fixed constant. For a fixed finite collection
+of heights $a$ comparable to $H$, with probability
+at least $1-O(H^{-1/16})$ the two lists give the
+same coarsening decisions through each of these
+heights wherever the list contains the requisite
+witnesses on both sides. This includes retention of
+a central Palm slope using lists extending $M$ slopes
+in either direction. We verify the estimate.
+
+On the coupling event, every alternating sum of
+consecutive absolute heights changes by at most
+$C M\sqrt b\,(\log b)^2$. All merged heights are
+such sums, with the first sign positive. Comparisons
+needed in merging consist of testing such a sum
+against a threshold or comparing two disjoint sums.
+Indeed remove the shortest available slope when
+below the threshold and merge the three consecutive
+slopes into one, as justified by the geometry in
+Section 3 of \texttt{support.tex}. These decisions
+depend only on the heights. The Brownian difference
+in each nontrivial comparison has density at most
+$1/b$ by conditioning on all but one exponential
+with coefficient $\pm b$. A union bound over $O(M^4)$
+comparisons gives error at most
+\[
+          C M^5 b^{-1/2}(\log b)^2+O(M b^{-K})
+                       =O(H^{-1/16})
+\]
+on using $b=H^{24/25}$. This particular exponent
+leaves room for the logarithms.
+
+To make the finite-list convention explicit, replace
+each individual slope by a monotone segment between
+its endpoints and continue the alternating list at
+each end by a slope of height greater than twice
+all tested thresholds. Interior $b$-extrema and all
+coarser extrema are unchanged by straightening where
+the two-sided witnesses are available. Within a
+$b$-slope every reverse excursion is less than $b$,
+so no extra coarser extremum can arise there, and
+the interval extrema across lists are decided by
+endpoint values. The added boundary slopes cannot
+be deleted before the thresholds and only increase
+when merged with a shorter neighboring slope and
+its other neighbor. Thus the comparisons above
+suffice. The sign at an interior point at every
+scale up to the thresholds is independent of these
+artificial continuations if each of the two available
+outward lists attains the largest required range.
+This follows directly from the two first-range
+windows of Lemma 1.1 in \texttt{support.tex}.
+For a central slope this range condition holds with
+failure probability smaller than every power of
+$H^{-1}$. In fact in each block of order $(H/b)^2$
+Brownian slopes the difference of the sums of the
+two signs has probability bounded below to exceed
+any fixed multiple of $H$ in absolute value, by the
+central limit theorem for paired exponentials. Use
+independent blocks and take a multiple larger than
+the required one. The same range condition then
+holds in the discrete list on the height coupling
+event.
+
+\section{Existence and positivity of the microscopic constant}
+
+Fix $p$ for now. For $a$ comparable with $H$,
+stationarity, counting the marked sites per retained
+slope, and Lemma~\ref{markloc} give
+\[
+ \E M_0(a)^p=n_b b^\phi
+       \E_{\rm Palm}\!\left[V_b\,
+              \mathbf1_{\{\text{retained to } a\}}\right]
+                + O((\log H)^2/b),
+\]
+where the indicator denotes retention to height $a$.
+By the coupling just proved we can use the Brownian
+retention event inside this expectation at a cost
+$O(H^{-1/32+o(1)})$ there, by Cauchy--Schwarz and
+Lemma~\ref{second}. After multiplication by
+$a^\nu n_b b^\phi=O((H/b)^\nu)$ this is still
+$O(H^{-c})$ for some $c>0$ since $\nu/25<1/32$.
+
+We now count the same Brownian marked slopes from
+their positive parents at height $a$. The expected
+sum of retained weights per unit length is the same
+by either counting convention. More explicitly each
+retained $b$-start has exactly one positive $a$-parent
+and the stationary marked process can transport the
+weight from one start to the other. Integrating the
+translate of a unit-integral test function over possible
+starting positions in the Palm formula gives equality
+of the intensities. The intensity ratio is $(b/a)^2$,
+so
+\[
+ \E_{{\rm Palm},b}[V_b\mathbf1_{\rm retained}]
+   =(b/a)^2\,\E_{{\rm Palm},a}
+                              \sum_{\text{retained }b\text{-slopes}} V_b .
+\]
+The Brownian process with the independent kernels
+given heights is meant on both sides. The weight
+averaging theorem in \texttt{support.tex} at
+$t=\log(a/b)$ and Lemma~\ref{second} give
+\[
+  \E_{{\rm Palm},a}\sum V_b
+     =(a/b)^\phi
+       \left((1+\phi)c(b)+O((b/a)^{c_0}b^{o(1)})\right)
+\]
+for some absolute $c_0>0$. Here $1+\phi$ is the
+mean of the additive martingale limit under a Palm
+parent. Combining with \eqref{intensity} proves,
+uniformly for $a/H$ in any compact positive interval,
+\begin{equation}\label{calibration}
+     a^\nu \E M_0(a)^p=
+            \frac{\sigma^2(1+\phi)}2 c(b)+O(H^{-c_1})
+\end{equation}
+for some $c_1>0$. The same $b$ and same marked kernel
+work throughout such an interval. In particular the
+left side differs between any two arguments in
+$[H,2H]$ by $O(H^{-c_1})$. Summing over dyadic doublings
+and then comparing arbitrary intervening arguments
+proves convergence to a finite constant with a
+power error. Thus $c(b)$ also converges, to a number
+we call $c_p$.
+
+We check positivity because normalization alone could
+give a zero field. The lower-bound construction of
+Section 5 in \texttt{bulk.tex} gives
+\begin{equation}\label{positive}
+                \E M_0(H)^p\ge H^{-\nu-o(1)} .
+\end{equation}
+Here is the adaptation to the first-range stops. Set
+$B=C\log H$ with $C$ large. Require each walk to reach
+$B$ before dropping below zero within $B^4$ steps, of
+probability at least $c/B$ per walk by the bounded
+overshoot martingale and the independent-block tail.
+Couple the fresh walks to Brownian motions starting
+at $B$ with preloaded range $[0,B]$, absorbing the
+bounded overshoots into a sup error at most $C'\log H$
+on $H^4$ steps. For the range functions the initial
+piece may be replaced by a straight rise, since it
+reaches each range at the maximum with minimum zero.
+Require the sum of the two Brownian range maxima minus
+$\Gamma$ to remain above $B/2$ through scales $B$ to
+$H+B$. By the shifted survival lemma of Section 4 in
+\texttt{bulk.tex} this costs probability at least
+$c(B/H)^\nu$, starting with normalized shifted surplus
+$1/2$ in the upper orientation on both sides. Subtract
+the negligible errors for coupling or late hits. Taking
+$C$ large gives $Y_i\ge B/3$ on $[B,H]$ for the actual
+walk, and both ranges are reached by $H^4$ steps.
+Up to $B$ the two nonnegative prefixes give
+$R\le C'' B^8 e^{-2\Gamma}$ by the prefix comparison.
+The determinant lower bound there gives
+$M_0(H)\ge\exp[-O((\log B)^2)]$ by the trace estimate,
+with later frequencies negligible by the surplus.
+This proves \eqref{positive}. A zero limit would
+contradict the power error in \eqref{calibration}.
+The mean claims in Theorem~\ref{field} now follow
+also for the time field by Lemma~\ref{time}.
+
+\section{Joint spatial convergence}
+
+Fix finitely many tested heights $a=hH$, powers $p$,
+and a compact window of rescaled space. In every
+comparison below the same coupling is used for all
+these tests. By Lemma~\ref{markloc} the expected total
+absolute discrepancy between the first field in
+Theorem~\ref{field} and
+\[
+             H^{-\phi}\sum_i A_i(a)\,\delta_{i/H^2}
+\]
+on the window is $O(H^\nu(\log H)^2/b)=o(1)$.
+The time field uses the same comparison with order
+$2p$ by Lemma~\ref{time}.
+
+\subsection{A spatially aligned coupling}
+
+Start the discrete turning-point construction at
+$-\lceil H^2\log H\rceil$ on the line and the Brownian
+construction at the corresponding unscaled time.
+Use an ordinary two-sided Brownian motion $\mathcal B$
+of variance rate $\sigma^2$, with vertical origin reset
+at time zero. Equivalently start independent increments
+from the anchor in both directions and then subtract
+the value at zero. Discard the initial incomplete
+piece up to the second minimum of the successive
+rise, fall, rise procedure on each side of the coupling.
+The positive slope starting at this second minimum
+and all later slopes have the independent Palm-list
+laws. They are independent of the initial piece in
+their relative coordinates by independence of successful
+trials from the preceding failed lists. Couple the
+successive complete slopes by Lemma~\ref{couple} and
+the conditional Brownian construction in Section 4.
+One may generate the complete Brownian motion first,
+then sample the corresponding discrete lists from
+the conditional kernels of the coupling, using an
+independent initial discrete piece. This preserves
+each marginal path law.
+
+With probability tending to one the first $M$ complete
+slopes cover our compact window with room on both
+sides in both constructions. Their corresponding
+endpoints have horizontal discrepancies $o_{\PP}(H^2)$
+uniformly over the list. Indeed the initial lengths
+are $O_{\PP}(b^2)$, and the duration differences over
+pairs of slopes are independent with means $O(b)$
+by \eqref{intensity} and variances $O(b^4)$ by the
+tails. The maximal inequality gives cumulative error
+$O_{\PP}(\sqrt M b^2+M b)$ on the pairs, which is
+$o_{\PP}(H^2)$. Individual lengths are
+$O_{\PP}(b^2\log H)$ uniformly by the exponential
+tails. The expected covered length is of order
+$H^2(\log H)^2$ and the same estimates give the
+coverage assertion.
+
+Relative heights at matched endpoints differ by at
+most $O_{\PP}(b)+O_{\PP}(M\sqrt b(\log b)^2)=o_{\PP}(H)$
+before vertical recentering, by the height coupling
+and the initial turning pieces. The latter have
+height span $O_{\PP}(b)$ by their duration tails and
+the maximal inequality. Individual absolute slope
+heights are $O_{\PP}(b\log H)$ uniformly. The
+Brownian modulus of continuity on each rescaled
+compact set, including a neighborhood of zero,
+therefore gives
+\[
+         \sup_{x\in K}|P_H(x)-\mathcal B(H^2x)/H|
+                        \longrightarrow 0
+                           \quad\text{in probability}
+\]
+for every fixed compact $K$. Here the added perturbation
+is negligible on the list with high probability by
+its deterministic size and the length estimate.
+
+The retention decisions agree for every relevant
+slope with probability tending to one. Indeed the
+height-comparison event in Section 4 already covers
+all choices of disjoint sublists in these first $M$
+slopes. For the outside witnesses use the two buffers
+of length at least $H^2(\log H)/2$ on the two sides
+of the window. They attain the largest required range
+with probability tending to one by independent test
+blocks on each original path. One can use a fixed
+slightly larger window and require the same buffers
+outside that window, since the maximal displacement
+of matched endpoints on the rescaled coordinates
+tends to zero. This ensures the finite-list decisions
+are independent of any artificial endpoints.
+
+\subsection{Carrying the mass to the Brownian tree}
+
+On the Brownian path attach $V_b$ to each corresponding
+positive $b$-slope, sampling auxiliary marks elsewhere
+with the same conditional kernel independently. For
+several powers take the whole vector of marks from a
+common discrete slope. Conditional on the Brownian
+list its marks on the coupled complete slopes are
+independent and depend only on the respective excesses.
+The selection of the first complete slope uses the
+initial turning pieces. Sampling auxiliary marks on
+all other slopes therefore gives the same conditional
+kernel everywhere. Place each retained mass
+$(b/H)^\phi V_b$ at the rescaled left endpoint of
+its Brownian slope. Denote this measure by $\eta_{H,h}$.
+The preceding coupling moves the discrete site masses
+onto these points by a distance tending uniformly to
+zero in probability in each fixed window. Thus for
+a continuous compactly supported test function the
+resulting integration error tends to zero in probability.
+Indeed the discrete total masses on a slightly larger
+window are tight by \eqref{calibration} and
+Lemma~\ref{markloc}. We use this bound only on the
+event of agreement of the lists, whose complement
+has vanishing probability.
+
+Write $B_H(x)=\mathcal B(H^2x)/H$, which has the
+same law for every $H$ as the specified $B$. We claim
+that for each continuous compactly supported $g$,
+\begin{equation}\label{transfer}
+       \int g\,\dd\eta_{H,h}
+        -c_p\int g\,\dd\mu_h(B_H)
+                              \longrightarrow 0
+                               \quad\text{in probability}.
+\end{equation}
+In scaled coordinates take an intermediate deterministic
+height $s<h$. For every positive $s$-slope consider
+its descendant mass from height $b/H$ up to $s$,
+whether or not it survives from $s$ to $h$. At a
+Palm $s$-slope the weight averaging theorem of
+\texttt{support.tex} gives the $L^2$ bound
+\[
+        C s^\phi (b/(sH))^{c_0} b^{o(1)}
+\]
+on the error from $c(b)$ times its intrinsic mass,
+by Lemma~\ref{second}. This tends to zero for fixed
+$s$, and $c(b)\to c_p$. Retaining or discarding
+whole $s$-slopes according to their later survival
+does not increase the sum of absolute errors.
+The expected sum of these errors over slopes meeting
+a fixed compact interval tends to zero by the Palm
+counting formula and Cauchy--Schwarz, since the
+length-biased counting factor is bounded by a constant
+times one plus the length, of finite second moment.
+Consequently we can use constant values of $g$ on
+each such slope in \eqref{transfer}. The maximal
+diameter of slopes meeting the compact interval tends
+to zero in probability as $s\downarrow0$ by the
+duration tail and the intensity formula. The total
+masses on slightly larger windows are tight uniformly
+as $H\to\infty$, for instance by the same comparison
+at one fixed $s$ and local finiteness of $\mu_h$.
+Uniform continuity of $g$ proves \eqref{transfer}.
+
+These finite lists of observations can be compared
+simultaneously. The rescaled Brownian potential and
+all its intrinsic measures have a fixed joint law,
+and the discrepancies tend to zero in probability
+on each compact set and each continuous compactly
+supported test. A countable determining family gives
+the asserted joint convergence, finishing
+Theorem~\ref{field}.
+\qed
+
+\begin{thebibliography}{9}
+\bibitem{bulk} Companion manuscript, \texttt{bulk.tex},
+The golden-ratio bulk exponent in the random Ising
+chain and the layered Ising plane.
+\bibitem{entropy} Companion manuscript, \texttt{entropy.tex},
+Entanglement of a random Ising ground state.
+\bibitem{support} Companion manuscript, \texttt{support.tex},
+A random measure on the surviving set of Brownian slopes.
+\bibitem{kmt} J.~Koml\'os, P.~Major and G.~Tusn\'ady,
+An approximation of partial sums of independent RV's and
+the sample DF. II, Z.\ Wahrscheinlichkeitstheorie verw.\
+Gebiete \textbf{34} (1976), 33--58.
+\end{thebibliography}
+\end{document}
