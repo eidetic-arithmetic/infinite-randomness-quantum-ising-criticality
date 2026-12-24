@@ -16,7 +16,7 @@ b99c95cefee4a85e1e62799d06c62b78b0dead1533f0a13e927d9a5d0ed31280  ./Lean/Infinit
 185d963c37c8672cff09b5a64b44bf8eebe08f340f11507d99213fa6398a4a87  ./Lean/lake-manifest.json
 cf5b42e6662c6666e62af2e237cfd09f4e5ec9e8bc2f2d1b18f4d99ddcc80c24  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-9044ac5f7e1cbf2300c4a1dae93fd8dfdc8ba3dc728787d99162aa7fb7d9e81a  ./README.md
+d4e2b52dc37bcbe4b06b3093c53ae52b4681eebb62008b653e9a2c7c41489dfe  ./README.md
 e2d9c5a726a6c6ec0d341e135c7929314f213d7c232f8af083c65a7dbe132c60  ./papers/infinite-randomness-quantum-ising-criticality/Infinite-Randomness-Quantum-Ising-Criticality.pdf
 81fee581e18be3cd5c536a80786f92f1da9028f9c0b4f12612654827cec5c12f  ./papers/infinite-randomness-quantum-ising-criticality/Infinite-Randomness-Quantum-Ising-Criticality.tex
 080e5b25ff0a45d903350f4a52414e0227fa87351e230db2bc6c7fb431383820  ./papers/infinite-randomness-quantum-ising-criticality/PROOF-AUDIT.md
